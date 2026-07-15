@@ -60,10 +60,6 @@ public:
     // 返回值：匹配的单词数量
     int getSearchCount(const QString &keyword);
 
-    // 获取词库中所有不重复的等级标签（用于筛选器动态生成）
-    // 返回值：去重后的 tag 列表（已按字母序排序，排除空值）
-    QVector<QString> getDistinctTags();
-
     // ========== 分页查询 ==========
 
     // 获取分页单词列表
@@ -117,6 +113,27 @@ public:
     // 参数：userId — 用户 ID
     // 返回值：用户今日标记认识/不认识的单词数量
     int getTodayStudyCount(int userId);
+
+    // ========== 测试功能 ==========
+
+    // 从 words 表随机获取 count 个单词
+    // 参数：count — 需要获取的单词数量
+    // 返回值：随机单词列表（可能少于 count，若词库不足）
+    QVector<Word> getRandomWords(int count);
+
+    // 获取用户不认识的单词（study_log 中 is_known=0 的单词）
+    // 参数：
+    //   userId — 用户 ID
+    //   count  — 需要获取的单词数量
+    // 返回值：不认识的单词列表
+    QVector<Word> getUnknownWords(int userId, int count);
+
+    // 从 words 表随机获取 count 个单词，排除指定 ID 列表
+    // 参数：
+    //   count      — 需要获取的单词数量
+    //   excludeIds — 要排除的单词 ID 列表（如正确答案的 ID）
+    // 返回值：随机单词列表
+    QVector<Word> getRandomWordsExclude(int count, const QVector<int> &excludeIds);
 };
 
 #endif // WORDMANAGER_H

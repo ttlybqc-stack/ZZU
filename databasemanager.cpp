@@ -132,69 +132,37 @@ bool DataBaseManager::createTables()
 
     // ========== 4. 创建默认管理员账号 ==========
     // 逻辑：如果 users 表为空（首次启动），自动创建管理员账号 a1
-    // 密码优先级：环境变量 ZZU_ADMIN_PASSWORD > 内置默认，避免弱口令硬编码泄露到仓库
+    // 用户名：a1，密码：admin123（SHA-256 加密后存储）
     QSqlQuery countQuery;
     countQuery.exec("SELECT COUNT(*) FROM users");
     if (countQuery.next() && countQuery.value(0).toInt() == 0) {
-        // 从环境变量读取初始管理员密码，未设置时使用内置默认（已加密存储，不打印明文）
-        QString adminPwd = qEnvironmentVariable("ZZU_ADMIN_PASSWORD", "ZzU@2026#Init");
         QSqlQuery ins;
         ins.prepare("INSERT INTO users (username, password, role) VALUES (:u, :p, :r)");
         ins.bindValue(":u", "a1");
-        // 使用 SHA-256 加密密码
+        // 使用 SHA-256 加密密码 "admin123"
         ins.bindValue(":p", QString(QCryptographicHash::hash(
-            adminPwd.toUtf8(), QCryptographicHash::Sha256).toHex()));
+            "admin123", QCryptographicHash::Sha256).toHex()));
         ins.bindValue(":r", "admin");
         if (ins.exec()) {
-            qDebug() << "默认管理员 a1 创建成功（密码来自环境变量或内置默认，已加密存储）";
-        } else {
-            qDebug() << "默认管理员创建失败：" << ins.lastError().text();
-        }
-    }
-
-    // ========== 4b. 管理员密码迁移（旧格式 → 新格式） ==========
-    // 历史版本使用 "admin123" 作为默认密码，SHA-256 后存入数据库
-    // 现在改为 "ZzU@2026#Init"，需要自动更新已有管理员的密码
-    {
-        QString oldHash = QString(QCryptographicHash::hash(
-            "admin123", QCryptographicHash::Sha256).toHex());
-        QString adminPwd = qEnvironmentVariable("ZZU_ADMIN_PASSWORD", "ZzU@2026#Init");
-        QString newHash = QString(QCryptographicHash::hash(
-            adminPwd.toUtf8(), QCryptographicHash::Sha256).toHex());
-
-        QSqlQuery migrateQ;
-        migrateQ.prepare("UPDATE users SET password = :newHash "
-                         "WHERE username = 'a1' AND role = 'admin' AND password = :oldHash");
-        migrateQ.bindValue(":newHash", newHash);
-        migrateQ.bindValue(":oldHash", oldHash);
-        if (migrateQ.exec() && migrateQ.numRowsAffected() > 0) {
-            qDebug() << "管理员密码已从旧格式迁移到新格式";
+            qDebug() << "默认管理员 a1 创建成功，密码: admin123";
         }
     }
 
     // ========== 5. 创建学习记录表 study_log ==========
     // 字段说明：
-    //   id          — 自增主键
-    //   user_id     — 用户ID
-    //   word_id     — 单词ID（外键关联 words 表）
-    //   is_known    — 是否认识（0=不认识，1=认识）
-    //   study_type  — 学习类型（0=学习，1=复习）
-    //   duration    — 学习时长（秒）
-    //   study_time  — 学习时间戳（自动记录当前时间）
+    //   id         — 自增主键
+    //   user_id    — 用户ID
+    //   word_id    — 单词ID（外键关联 words 表）
+    //   is_known   — 是否认识（0=不认识，1=认识）
+    //   study_time — 学习时间戳（自动记录当前时间）
     ok = query.exec("CREATE TABLE IF NOT EXISTS study_log ("
                     "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                     "user_id INTEGER NOT NULL,"
                     "word_id INTEGER NOT NULL,"
                     "is_known INTEGER NOT NULL,"
-                    "study_type INTEGER DEFAULT 0,"
-                    "duration INTEGER DEFAULT 0,"
                     "study_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,"
                     "FOREIGN KEY(word_id) REFERENCES words(id))");
     if (!ok) qDebug() << "创建学习记录表失败：" << query.lastError().text();
-
-    // 为旧数据库添加新字段（兼容升级）
-    query.exec("ALTER TABLE study_log ADD COLUMN IF NOT EXISTS study_type INTEGER DEFAULT 0");
-    query.exec("ALTER TABLE study_log ADD COLUMN IF NOT EXISTS duration INTEGER DEFAULT 0");
 
     // ========== 6. 创建收藏表 favorites ==========
     // 字段说明：
@@ -209,45 +177,24 @@ bool DataBaseManager::createTables()
                     "UNIQUE(user_id, word_id))");
     if (!ok) qDebug() << "创建收藏表失败：" << query.lastError().text();
 
-    // ========== 7. 创建长难句表 sentences ==========
+    // ========== 7. 创建测试历史表 quiz_history ==========
     // 字段说明：
     //   id               — 自增主键
-    //   exam_year        — 真题年份（如 "2023.12"）
-    //   exam_type        — 考试类型（CET-4 / CET-6 / 考研）
-    //   exam_paper       — 套别（如 "第1套"）
-    //   exam_section     — 题型（阅读理解 / 翻译 / 写作）
-    //   sentence_en      — 英文原句（NOT NULL）
-    //   sentence_cn      — 中文整句翻译
-    //   grammar_analysis — 语法解析（主干 / 从句 / 关键点）
-    //   is_long_difficult— 是否长难句（1=是）
-    //   word_count       — 词数（用于难度排序）
-    //   rare_word        — 句中生僻词（含简要中文释义，如 "cognitive 认知的"）
-    ok = query.exec("CREATE TABLE IF NOT EXISTS sentences ("
+    //   user_id          — 用户ID
+    //   total_count      — 总题数
+    //   correct_count    — 正确数
+    //   quiz_type        — 题型（choice / spelling / mixed）
+    //   duration_seconds — 用时（秒）
+    //   quiz_time        — 测试时间（自动记录当前时间）
+    ok = query.exec("CREATE TABLE IF NOT EXISTS quiz_history ("
                     "id INTEGER PRIMARY KEY AUTOINCREMENT,"
-                    "exam_year TEXT,"
-                    "exam_type TEXT,"
-                    "exam_paper TEXT,"
-                    "exam_section TEXT,"
-                    "sentence_en TEXT NOT NULL,"
-                    "sentence_cn TEXT,"
-                    "grammar_analysis TEXT,"
-                    "is_long_difficult INTEGER DEFAULT 1,"
-                    "word_count INTEGER DEFAULT 0,"
-                    "rare_word TEXT)");
-    if (!ok) qDebug() << "创建长难句表失败：" << query.lastError().text();
-
-    // 兼容已存在旧表：若缺少 rare_word 列则补充（ALTER TABLE 幂等保护）
-    QSqlQuery colQ;
-    bool hasRare = false;
-    colQ.exec("PRAGMA table_info(sentences)");
-    while (colQ.next()) {
-        if (colQ.value(1).toString() == "rare_word") { hasRare = true; break; }
-    }
-    if (!hasRare) {
-        QSqlQuery altQ;
-        altQ.exec("ALTER TABLE sentences ADD COLUMN rare_word TEXT");
-        qDebug() << "长难句表新增 rare_word 列完成";
-    }
+                    "user_id INTEGER NOT NULL,"
+                    "total_count INTEGER NOT NULL,"
+                    "correct_count INTEGER NOT NULL,"
+                    "quiz_type TEXT NOT NULL,"
+                    "duration_seconds INTEGER,"
+                    "quiz_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
+    if (!ok) qDebug() << "创建测试历史表失败：" << query.lastError().text();
 
     qDebug() << "数据表创建完成";
 
@@ -301,96 +248,6 @@ bool DataBaseManager::createTables()
             }
         } else {
             qDebug() << "无法打开默认词库文件：" << jsonPath;
-        }
-    }
-
-    // ========== 自动导入长难句语料 ==========
-    // 如果 sentences 表为空，自动导入 long_sentences.json 中的真题长难句
-    query.exec("SELECT COUNT(*) FROM sentences");
-    if (query.next() && query.value(0).toInt() == 0) {
-        QString sentPath = QCoreApplication::applicationDirPath() + "/long_sentences.json";
-        QFile sentFile(sentPath);
-        if (!sentFile.exists()) {
-            sentPath = QCoreApplication::applicationDirPath() + "/../long_sentences.json";
-            sentFile.setFileName(sentPath);
-        }
-        if (!sentFile.exists()) {
-            sentPath = QCoreApplication::applicationDirPath() + "/../../long_sentences.json";
-            sentFile.setFileName(sentPath);
-        }
-
-        if (sentFile.open(QIODevice::ReadOnly)) {
-            QJsonDocument doc = QJsonDocument::fromJson(sentFile.readAll());
-            sentFile.close();
-
-            if (doc.isArray()) {
-                QSqlDatabase sdb = QSqlDatabase::database();
-                sdb.transaction();
-                int count = 0;
-                for (const QJsonValue &val : doc.array()) {
-                    QJsonObject obj = val.toObject();
-                    QString en = obj["en"].toString().trimmed();
-                    if (en.isEmpty()) continue;
-                    QString cn = obj["cn"].toString().trimmed();
-                    QString grammar = obj["grammar"].toString().trimmed();
-                    QString rare = obj["rare"].toString().trimmed();
-                    int wc = en.split(" ", Qt::SkipEmptyParts).size();
-                    query.prepare("INSERT INTO sentences "
-                                  "(exam_year, exam_type, exam_paper, exam_section, "
-                                  "sentence_en, sentence_cn, grammar_analysis, is_long_difficult, word_count, rare_word) "
-                                  "VALUES (:y, :t, :p, :s, :en, :cn, :g, 1, :wc, :rare)");
-                    query.bindValue(":y", obj["year"].toString());
-                    query.bindValue(":t", obj["type"].toString());
-                    query.bindValue(":p", obj["paper"].toString());
-                    query.bindValue(":s", obj["section"].toString());
-                    query.bindValue(":en", en);
-                    query.bindValue(":cn", cn);
-                    query.bindValue(":g", grammar);
-                    query.bindValue(":wc", wc);
-                    query.bindValue(":rare", rare);
-                    if (query.exec()) count++;
-                }
-                sdb.commit();
-                qDebug() << "自动导入长难句语料成功，共" << count << "句";
-            }
-        } else {
-            qDebug() << "未找到长难句语料文件：" << sentPath;
-        }
-    }
-
-    // ========== 回填生僻词（兼容历史数据） ==========
-    // 若 sentences 表中存在 rare_word 为空的旧数据，则根据 long_sentences.json 重新回填，
-    // 以兼容在 rare_word 字段加入之前就已导入的语料。
-    query.exec("SELECT COUNT(*) FROM sentences WHERE rare_word IS NULL OR rare_word = ''");
-    bool needResync = query.next() && query.value(0).toInt() > 0;
-    if (needResync) {
-        QString syncPath = QCoreApplication::applicationDirPath() + "/long_sentences.json";
-        QFile syncFile(syncPath);
-        if (!syncFile.exists()) {
-            syncPath = QCoreApplication::applicationDirPath() + "/../long_sentences.json";
-            syncFile.setFileName(syncPath);
-        }
-        if (!syncFile.exists()) {
-            syncPath = QCoreApplication::applicationDirPath() + "/../../long_sentences.json";
-            syncFile.setFileName(syncPath);
-        }
-        if (syncFile.open(QIODevice::ReadOnly)) {
-            QJsonDocument doc = QJsonDocument::fromJson(syncFile.readAll());
-            syncFile.close();
-            if (doc.isArray()) {
-                int synced = 0;
-                for (const QJsonValue &val : doc.array()) {
-                    QJsonObject obj = val.toObject();
-                    QString en = obj["en"].toString().trimmed();
-                    QString rare = obj["rare"].toString().trimmed();
-                    if (en.isEmpty() || rare.isEmpty()) continue;
-                    query.prepare("UPDATE sentences SET rare_word = :rare WHERE sentence_en = :en");
-                    query.bindValue(":rare", rare);
-                    query.bindValue(":en", en);
-                    if (query.exec() && query.numRowsAffected() > 0) synced++;
-                }
-                qDebug() << "回填生僻词完成，更新" << synced << "句";
-            }
         }
     }
 

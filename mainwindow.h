@@ -9,6 +9,7 @@
 class PageHome;
 class PageWords;
 class PageImport;
+class PageQuiz;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -41,6 +42,7 @@ private:
     PageHome  *m_pageHome;
     PageWords *m_pageWords;
     PageImport *m_pageImport;
+    PageQuiz  *m_pageQuiz;
 };
 
 #endif // MAINWINDOW_H

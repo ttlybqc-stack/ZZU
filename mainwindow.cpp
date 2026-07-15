@@ -3,9 +3,7 @@
 #include "page_home.h"
 #include "page_import.h"
 #include "page_words.h"
-#include "page_review.h"
-#include "page_stats.h"
-#include "page_dev.h"
+#include "page_quiz.h"
 #include <QMessageBox>
 
 // ================================================================================
@@ -89,38 +87,11 @@ void MainWindow::init()
     ui->pageWords->layout()->setContentsMargins(0, 0, 0, 0);
     ui->pageWords->layout()->addWidget(m_pageWords);
 
-    // 复习巩固页面
-    PageReview *pageReview = new PageReview(m_currentUser.id, QString(), this);
-    ui->pageReview->setLayout(new QVBoxLayout);
-    ui->pageReview->layout()->setContentsMargins(0, 0, 0, 0);
-    ui->pageReview->layout()->addWidget(pageReview);
-
-    // 学习统计页面
-    PageStats *pageStats = new PageStats(m_currentUser.id, this);
-    ui->pageStats->setLayout(new QVBoxLayout);
-    ui->pageStats->layout()->setContentsMargins(0, 0, 0, 0);
-    ui->pageStats->layout()->addWidget(pageStats);
-
-    // 待开发功能页面
-    PageDev1 *pageDev1 = new PageDev1(this);
+    // 单词测试页面
+    m_pageQuiz = new PageQuiz(m_currentUser.id, this);
     ui->pageDev1->setLayout(new QVBoxLayout);
     ui->pageDev1->layout()->setContentsMargins(0, 0, 0, 0);
-    ui->pageDev1->layout()->addWidget(pageDev1);
-
-    PageDev2 *pageDev2 = new PageDev2(this);
-    ui->pageDev2->setLayout(new QVBoxLayout);
-    ui->pageDev2->layout()->setContentsMargins(0, 0, 0, 0);
-    ui->pageDev2->layout()->addWidget(pageDev2);
-
-    PageDev3 *pageDev3 = new PageDev3(this);
-    ui->pageDev3->setLayout(new QVBoxLayout);
-    ui->pageDev3->layout()->setContentsMargins(0, 0, 0, 0);
-    ui->pageDev3->layout()->addWidget(pageDev3);
-
-    PageDev4 *pageDev4 = new PageDev4(this);
-    ui->pageDev4->setLayout(new QVBoxLayout);
-    ui->pageDev4->layout()->setContentsMargins(0, 0, 0, 0);
-    ui->pageDev4->layout()->addWidget(pageDev4);
+    ui->pageDev1->layout()->addWidget(m_pageQuiz);
 
     statusBar()->showMessage("点击表格中的单词行，可以查看单词详情。");
 }
@@ -248,7 +219,7 @@ void MainWindow::applyMainStyle()
 
         QPushButton#navHomeBtn, QPushButton#navReviewBtn,
         QPushButton#navWordsBtn, QPushButton#navImportBtn,
-        QPushButton#navStatsBtn {
+        QPushButton#navStatsBtn, QPushButton#navDev1Btn {
             background-color: transparent;
             color: #475569;
             border: none;
@@ -260,13 +231,13 @@ void MainWindow::applyMainStyle()
         }
         QPushButton#navHomeBtn:hover, QPushButton#navReviewBtn:hover,
         QPushButton#navWordsBtn:hover, QPushButton#navImportBtn:hover,
-        QPushButton#navStatsBtn:hover {
+        QPushButton#navStatsBtn:hover, QPushButton#navDev1Btn:hover {
             background-color: #eef4ff;
             color: #1d4ed8;
         }
         QPushButton#navHomeBtn:checked, QPushButton#navReviewBtn:checked,
         QPushButton#navWordsBtn:checked, QPushButton#navImportBtn:checked,
-        QPushButton#navStatsBtn:checked {
+        QPushButton#navStatsBtn:checked, QPushButton#navDev1Btn:checked {
             background-color: #2563eb;
             color: #ffffff;
         }
@@ -283,9 +254,8 @@ void MainWindow::onNavButtonClicked(int index)
     ui->stackedWidget->setCurrentIndex(index);
     if (index == 2) {
         m_pageWords->refreshWordsPage();
-    }
-    if (index == 3) {
-        m_pageImport->refresh();
+    } else if (index == 5) {
+        m_pageQuiz->refresh();
     }
 }
 

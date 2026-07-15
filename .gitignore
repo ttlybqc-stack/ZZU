@@ -11,14 +11,3 @@ backup/
 *.log
 *.tmp
 *.bak
-# SQLite 数据库文件（含用户密码hash和学习记录，禁止入库）
-*.db
-*.sqlite
-*.sqlite3
-# Qt Creator 用户配置（编译器路径/构建套件等本地环境相关）
-*.pro.user*
-*.user
-# CMake 用户预设
-CMakeUserPresets.json
-# clangd 编译数据库
-compile_commands.json

@@ -25,50 +25,11 @@ PageImport::PageImport(int userId, QWidget *parent)
             this, &PageImport::onImportBtnClicked);
     connect(ui->exportBtn, &QPushButton::clicked,
             this, &PageImport::onExportBtnClicked);
-
-    // 绑定导出选项切换事件（更新统计数据）
-    connect(ui->exportAllBtn, &QRadioButton::toggled,
-            this, &PageImport::onExportOptionChanged);
-    connect(ui->exportFavoritesBtn, &QRadioButton::toggled,
-            this, &PageImport::onExportOptionChanged);
-
-    // 初始刷新统计数据
-    refresh();
 }
 
 PageImport::~PageImport()
 {
     delete ui;
-}
-
-// ============================================================
-// 刷新导出统计数据
-// ============================================================
-void PageImport::refresh()
-{
-    WordManager wm;
-    UserManager um;
-
-    int totalWords = wm.getWordCount();
-    int favoritesCount = um.getFavoriteWords(m_userId).size();
-
-    ui->statTotalValue->setText(QString::number(totalWords));
-    ui->statFavValue->setText(QString::number(favoritesCount));
-
-    // 根据当前选中的导出范围更新"待导出"数量
-    if (ui->exportAllBtn->isChecked()) {
-        ui->statExportValue->setText(QString::number(totalWords));
-    } else {
-        ui->statExportValue->setText(QString::number(favoritesCount));
-    }
-}
-
-// ============================================================
-// 导出范围切换时更新统计数据
-// ============================================================
-void PageImport::onExportOptionChanged()
-{
-    refresh();
 }
 
 // ============================================================
@@ -111,17 +72,13 @@ void PageImport::onImportBtnClicked()
 
     // 检查导入结果
     if (count < 0) {
-        ui->statusLabel->setStyleSheet("font-size: 13px; color: #dc2626; padding-left: 4px;");
-        ui->statusLabel->setText("导入失败：文件格式不正确，或导入过程中出现错误。");
+        QMessageBox::warning(this, "导入失败", "文件格式不正确，或导入过程中出现错误。");
         return;
     }
 
-    // 刷新统计数据
-    refresh();
-
-    // 内联提示导入成功（不再弹模态框）
-    ui->statusLabel->setStyleSheet("font-size: 13px; color: #059669; padding-left: 4px;");
-    ui->statusLabel->setText(QString("已成功导入 %1 个单词。").arg(count));
+    // 提示导入成功
+    QMessageBox::information(this, "导入成功",
+                             QString("已成功导入 %1 个单词。").arg(count));
 
     // 发出信号通知主窗口刷新
     emit importCompleted();
@@ -162,8 +119,7 @@ void PageImport::onExportBtnClicked()
 
     // 检查是否有可导出的单词
     if (words.isEmpty()) {
-        ui->statusLabel->setStyleSheet("font-size: 13px; color: #dc2626; padding-left: 4px;");
-        ui->statusLabel->setText("导出失败：没有可导出的单词。");
+        QMessageBox::warning(this, "导出失败", "没有可导出的单词。");
         return;
     }
 
@@ -204,7 +160,7 @@ void PageImport::onExportBtnClicked()
     doc.setHtml(html);
     doc.print(&printer);
 
-    // 内联提示导出成功（不再弹模态框）
-    ui->statusLabel->setStyleSheet("font-size: 13px; color: #059669; padding-left: 4px;");
-    ui->statusLabel->setText(QString("PDF 已导出：%1").arg(filePath));
+    // 提示导出成功
+    QMessageBox::information(this, "导出成功",
+                             QString("PDF 文件已导出到：\n%1").arg(filePath));
 }

@@ -274,6 +274,105 @@ int WordManager::getWordCount()
     return 0;
 }
 
+// ============================================================================
+// ======================== 测试功能 ==========================================
+// ============================================================================
+
+// 从 words 表随机获取 count 个单词
+// 使用 SQLite 的 ORDER BY RANDOM() 实现随机抽取
+QVector<Word> WordManager::getRandomWords(int count)
+{
+    QVector<Word> list;
+    QSqlQuery query;
+    query.prepare("SELECT id,word,phonetic,meaning,tag FROM words ORDER BY RANDOM() LIMIT :limit");
+    query.bindValue(":limit", count);
+    query.exec();
+
+    while (query.next()) {
+        Word w;
+        w.id       = query.value(0).toInt();
+        w.word     = query.value(1).toString();
+        w.phonetic = query.value(2).toString();
+        w.meaning  = query.value(3).toString();
+        w.tag      = query.value(4).toString();
+        list.append(w);
+    }
+    return list;
+}
+
+// 获取用户不认识的单词（study_log 中 is_known=0 的单词）
+// 通过子查询从 study_log 中找出用户标记为不认识且最近未标记为认识的单词
+QVector<Word> WordManager::getUnknownWords(int userId, int count)
+{
+    QVector<Word> list;
+    QSqlQuery query;
+    // 使用子查询：找 study_log 中每个 word_id 最新一条记录是 is_known=0 的单词
+    // 如果单词从未出现在 study_log 中，也视为不认识
+    query.prepare(
+        "SELECT w.id, w.word, w.phonetic, w.meaning, w.tag FROM words w "
+        "WHERE w.id NOT IN ("
+        "  SELECT sl2.word_id FROM study_log sl2 "
+        "  WHERE sl2.user_id = :uid1 "
+        "  AND sl2.is_known = 1 "
+        "  AND sl2.id = (SELECT MAX(sl3.id) FROM study_log sl3 "
+        "                WHERE sl3.word_id = sl2.word_id AND sl3.user_id = :uid2)"
+        ") "
+        "ORDER BY RANDOM() LIMIT :limit");
+    query.bindValue(":uid1", userId);
+    query.bindValue(":uid2", userId);
+    query.bindValue(":limit", count);
+    query.exec();
+
+    while (query.next()) {
+        Word w;
+        w.id       = query.value(0).toInt();
+        w.word     = query.value(1).toString();
+        w.phonetic = query.value(2).toString();
+        w.meaning  = query.value(3).toString();
+        w.tag      = query.value(4).toString();
+        list.append(w);
+    }
+    return list;
+}
+
+// 从 words 表随机获取 count 个单词，排除指定 ID 列表
+// 用于生成选择题的干扰项：保证干扰项与正确答案不同
+QVector<Word> WordManager::getRandomWordsExclude(int count, const QVector<int> &excludeIds)
+{
+    QVector<Word> list;
+    if (count <= 0) return list;
+
+    QSqlQuery query;
+    // 构建排除条件
+    QString sql = "SELECT id,word,phonetic,meaning,tag FROM words";
+    if (!excludeIds.isEmpty()) {
+        QStringList placeholders;
+        for (int i = 0; i < excludeIds.size(); ++i) {
+            placeholders << QString(":ex%1").arg(i);
+        }
+        sql += " WHERE id NOT IN (" + placeholders.join(",") + ")";
+    }
+    sql += " ORDER BY RANDOM() LIMIT :limit";
+
+    query.prepare(sql);
+    for (int i = 0; i < excludeIds.size(); ++i) {
+        query.bindValue(QString(":ex%1").arg(i), excludeIds[i]);
+    }
+    query.bindValue(":limit", count);
+    query.exec();
+
+    while (query.next()) {
+        Word w;
+        w.id       = query.value(0).toInt();
+        w.word     = query.value(1).toString();
+        w.phonetic = query.value(2).toString();
+        w.meaning  = query.value(3).toString();
+        w.tag      = query.value(4).toString();
+        list.append(w);
+    }
+    return list;
+}
+
 // 获取搜索结果数量
 // 参数：keyword — 搜索关键词
 // 返回值：匹配的单词数量
@@ -285,18 +384,6 @@ int WordManager::getSearchCount(const QString &keyword)
     query.exec();
     if (query.next()) return query.value(0).toInt();
     return 0;
-}
-
-// 获取词库中所有不重复的等级标签（用于筛选器动态生成）
-// 返回值：去重后的 tag 列表（已按字母序排序，排除空值）
-QVector<QString> WordManager::getDistinctTags()
-{
-    QVector<QString> tags;
-    QSqlQuery query("SELECT DISTINCT tag FROM words WHERE tag IS NOT NULL AND tag <> '' ORDER BY tag");
-    while (query.next()) {
-        tags.append(query.value(0).toString());
-    }
-    return tags;
 }
 
 // 获取分页单词列表（无搜索条件）

@@ -22,9 +22,6 @@ public:
     explicit PageImport(int userId, QWidget *parent = nullptr);
     ~PageImport() override;
 
-    // 刷新统计数据（主窗口切换到此页面或导入完成后调用）
-    void refresh();
-
 signals:
     // 导入完成后通知主窗口刷新首页
     void importCompleted();
@@ -34,8 +31,6 @@ private slots:
     void onImportBtnClicked();
     // 导出按钮点击
     void onExportBtnClicked();
-    // 导出选项切换时更新统计数据
-    void onExportOptionChanged();
 
 private:
     Ui::PageImport *ui;

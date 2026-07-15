@@ -3,7 +3,6 @@
 #include <QSqlError>
 #include <QDebug>
 #include <QCryptographicHash>
-#include <QDate>
 
 // ============================================================================
 // ======================== 用户注册与登录 ====================================
@@ -102,24 +101,20 @@ bool UserManager::resetPassword(const QString &username, const QString &newPassw
 // 添加学习记录（标记单词认识/不认识）
 // 流程：
 //   1. 将 isKnown 转换为 0 或 1 存储到数据库
-//   2. 在 study_log 表中插入一条学习记录（含学习类型和时长）
+//   2. 在 study_log 表中插入一条学习记录
 // 参数：
-//   userId     — 用户 ID
-//   wordId     — 单词 ID
-//   isKnown    — 是否认识（true=认识，false=不认识）
-//   studyType  — 学习类型（0=学习，1=复习）
-//   duration   — 学习时长（秒）
+//   userId  — 用户 ID
+//   wordId  — 单词 ID
+//   isKnown — 是否认识（true=认识，false=不认识）
 // 返回值：true 表示记录成功，false 表示失败
-bool UserManager::addStudyLog(int userId, int wordId, bool isKnown, int studyType, int duration)
+bool UserManager::addStudyLog(int userId, int wordId, bool isKnown)
 {
     QSqlQuery query;
-    query.prepare("INSERT INTO study_log (user_id, word_id, is_known, study_type, duration) VALUES (:user_id, :word_id, :is_known, :study_type, :duration)");
+    query.prepare("INSERT INTO study_log (user_id, word_id, is_known) VALUES (:user_id, :word_id, :is_known)");
     query.bindValue(":user_id", userId);
     query.bindValue(":word_id", wordId);
     // 将 bool 转换为整数：true → 1，false → 0
     query.bindValue(":is_known", isKnown ? 1 : 0);
-    query.bindValue(":study_type", studyType);
-    query.bindValue(":duration", duration);
 
     if (!query.exec()) {
         qDebug() << "添加学习记录失败：" << query.lastError().text();
@@ -157,104 +152,6 @@ int UserManager::getKnownCount(int userId)
 
     if (query.next()) return query.value(0).toInt();
     return 0;
-}
-
-// 获取最近N天每天的学习和复习数量
-// 查询 study_log 表，按日期分组统计学习/复习数量
-// 参数：
-//   userId    — 用户 ID
-//   days      — 天数（如7表示最近7天）
-//   studyType — 学习类型（0=学习，1=复习，-1=全部）
-// 返回值：QMap<日期字符串, 数量>，日期格式为"MM-dd"
-QMap<QString, int> UserManager::getDailyStudyCount(int userId, int days, int studyType)
-{
-    QMap<QString, int> result;
-
-    // 生成最近N天的日期列表（初始化值为0）
-    QDate today = QDate::currentDate();
-    for (int i = days - 1; i >= 0; --i) {
-        QDate date = today.addDays(-i);
-        QString dateStr = date.toString("MM-dd");
-        result[dateStr] = 0;
-    }
-
-    QString sql = QString(
-        "SELECT DATE(study_time) as study_date, COUNT(*) as count "
-        "FROM study_log "
-        "WHERE user_id = :user_id "
-        "AND study_time >= DATE('now', '-%1 days') "
-        "%2 "
-        "GROUP BY DATE(study_time)")
-        .arg(days);
-
-    if (studyType >= 0) {
-        sql = sql.arg("AND study_type = " + QString::number(studyType));
-    } else {
-        sql = sql.arg("");
-    }
-
-    QSqlQuery query;
-    query.prepare(sql);
-    query.bindValue(":user_id", userId);
-
-    if (query.exec()) {
-        while (query.next()) {
-            QDate date = QDate::fromString(query.value(0).toString(), "yyyy-MM-dd");
-            QString dateStr = date.toString("MM-dd");
-            if (result.contains(dateStr)) {
-                result[dateStr] = query.value(1).toInt();
-            }
-        }
-    } else {
-        qDebug() << "查询每日学习数量失败：" << query.lastError().text();
-    }
-
-    return result;
-}
-
-// 获取最近N天每天的学习时长（秒）
-// 查询 study_log 表，按日期分组统计学习时长总和
-// 参数：
-//   userId — 用户 ID
-//   days   — 天数（如7表示最近7天）
-// 返回值：QMap<日期字符串, 时长（秒）>，日期格式为"MM-dd"
-QMap<QString, int> UserManager::getDailyStudyDuration(int userId, int days)
-{
-    QMap<QString, int> result;
-
-    // 生成最近N天的日期列表（初始化值为0）
-    QDate today = QDate::currentDate();
-    for (int i = days - 1; i >= 0; --i) {
-        QDate date = today.addDays(-i);
-        QString dateStr = date.toString("MM-dd");
-        result[dateStr] = 0;
-    }
-
-    QString sql = QString(
-        "SELECT DATE(study_time) as study_date, SUM(duration) as total_duration "
-        "FROM study_log "
-        "WHERE user_id = :user_id "
-        "AND study_time >= DATE('now', '-%1 days') "
-        "GROUP BY DATE(study_time)")
-        .arg(days);
-
-    QSqlQuery query;
-    query.prepare(sql);
-    query.bindValue(":user_id", userId);
-
-    if (query.exec()) {
-        while (query.next()) {
-            QDate date = QDate::fromString(query.value(0).toString(), "yyyy-MM-dd");
-            QString dateStr = date.toString("MM-dd");
-            if (result.contains(dateStr)) {
-                result[dateStr] = query.value(1).toInt();
-            }
-        }
-    } else {
-        qDebug() << "查询每日学习时长失败：" << query.lastError().text();
-    }
-
-    return result;
 }
 
 // ============================================================================

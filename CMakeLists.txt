@@ -9,8 +9,8 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql Network PrintSupport Charts)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql Network PrintSupport Charts)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets Sql Network PrintSupport)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets Sql Network PrintSupport)
 
 set(PROJECT_SOURCES
         main.cpp
@@ -26,20 +26,8 @@ set(PROJECT_SOURCES
         page_import.ui
         page_words.cpp
         page_words.h
-        page_review.cpp
-        page_review.h
         page_review.ui
-        page_stats.cpp
-        page_stats.h
         page_stats.ui
-        page_dev.cpp
-        page_dev.h
-        page_dev1.ui
-        page_dev2.ui
-        page_dev3.ui
-        # ===== 长难句功能 =====
-        sentencemanager.cpp
-        sentencemanager.h
         # ===== 公共服务 =====
         aiservice.cpp
         aiservice.h
@@ -57,6 +45,12 @@ set(PROJECT_SOURCES
         usermanager.h
         worddetaildialog.cpp
         worddetaildialog.h
+        # ===== 测试功能 =====
+        page_quiz.h
+        page_quiz.cpp
+        page_quiz.ui
+        circularprogress.h
+        circularprogress.cpp
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
@@ -64,7 +58,6 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         100.json
-        long_sentences.json
         resources.qrc
     )
 else()
@@ -79,7 +72,7 @@ else()
     endif()
 endif()
 
-target_link_libraries(xiaoxueqi791 PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::Charts)
+target_link_libraries(xiaoxueqi791 PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::PrintSupport)
 
 if(${QT_VERSION} VERSION_LESS 6.1.0)
   set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.xiaoxueqi791)

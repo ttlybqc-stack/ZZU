@@ -1,0 +1,739 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ui version="4.0">
+ <class>PageQuiz</class>
+ <widget class="QWidget" name="PageQuiz">
+  <property name="geometry">
+   <rect><x>0</x><y>0</y><width>820</width><height>620</height></rect>
+  </property>
+  <layout class="QVBoxLayout" name="pageQuizLayout">
+   <property name="leftMargin"><number>0</number></property>
+   <property name="topMargin"><number>0</number></property>
+   <property name="rightMargin"><number>0</number></property>
+   <property name="bottomMargin"><number>0</number></property>
+   <item>
+    <widget class="QStackedWidget" name="stackedWidget">
+     <!-- ===== 第0页：开始界面 ===== -->
+     <widget class="QWidget" name="startPage">
+      <layout class="QVBoxLayout" name="startLayout">
+       <property name="spacing"><number>20</number></property>
+       <property name="leftMargin"><number>60</number></property>
+       <property name="topMargin"><number>80</number></property>
+       <property name="rightMargin"><number>60</number></property>
+       <property name="bottomMargin"><number>60</number></property>
+
+       <item alignment="Qt::AlignCenter">
+        <widget class="QLabel" name="startTitleLabel">
+         <property name="text"><string>📝 单词测试</string></property>
+         <property name="styleSheet">
+          <string>font-size: 32px; font-weight: 800; color: #1f2937; padding: 20px;</string>
+         </property>
+        </widget>
+       </item>
+
+       <item alignment="Qt::AlignCenter">
+        <widget class="QLabel" name="startDescLabel">
+         <property name="text"><string>随机出题测试你的单词掌握程度。每轮 10 题，优先出你不认识的单词。</string></property>
+         <property name="wordWrap"><bool>true</bool></property>
+         <property name="alignment"><set>Qt::AlignCenter</set></property>
+         <property name="styleSheet">
+          <string>font-size: 14px; color: #6b7280; padding: 0 40px;</string>
+         </property>
+        </widget>
+       </item>
+
+       <item>
+        <layout class="QHBoxLayout" name="modeLayout">
+         <property name="spacing"><number>12</number></property>
+         <item alignment="Qt::AlignRight">
+          <widget class="QLabel" name="modeLabel">
+           <property name="text"><string>选择题型：</string></property>
+           <property name="styleSheet"><string>font-size: 15px; font-weight: 600; color: #374151;</string></property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QComboBox" name="modeCombo">
+           <property name="minimumSize"><size><width>180</width><height>36</height></size></property>
+           <property name="styleSheet">
+            <string>QComboBox {
+              background-color: #ffffff;
+              border: 1px solid #d1d5db;
+              border-radius: 8px;
+              padding: 6px 12px;
+              font-size: 14px;
+              color: #111827;
+            }
+            QComboBox:focus { border: 1px solid #2563eb; }
+            QComboBox::drop-down { border: none; width: 30px; }
+            </string>
+           </property>
+           <item><property name="text"><string>选择题（四选一）</string></property></item>
+           <item><property name="text"><string>拼写题（输入拼写）</string></property></item>
+          </widget>
+         </item>
+        </layout>
+       </item>
+
+       <item alignment="Qt::AlignCenter">
+        <widget class="QPushButton" name="startBtn">
+         <property name="minimumSize"><size><width>200</width><height>48</height></size></property>
+         <property name="text"><string>开始测试</string></property>
+         <property name="styleSheet">
+          <string>QPushButton {
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+          }
+          QPushButton:hover { background-color: #1d4ed8; }
+          QPushButton:pressed { background-color: #1e40af; }
+          </string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- ===== 第1页：答题界面 ===== -->
+     <widget class="QWidget" name="quizPage">
+      <layout class="QVBoxLayout" name="quizLayout">
+       <property name="spacing"><number>0</number></property>
+       <property name="leftMargin"><number>40</number></property>
+       <property name="topMargin"><number>24</number></property>
+       <property name="rightMargin"><number>40</number></property>
+       <property name="bottomMargin"><number>24</number></property>
+
+       <!-- 顶部：题型标签 + 进度条 -->
+       <item>
+        <widget class="QWidget" name="quizHeader" native="true">
+         <layout class="QHBoxLayout" name="headerLayout">
+          <property name="spacing"><number>16</number></property>
+          <item>
+           <widget class="QLabel" name="quizTypeLabel">
+            <property name="minimumSize"><size><width>100</width><height>0</height></size></property>
+            <property name="text"><string>📝 选择题</string></property>
+            <property name="styleSheet"><string>font-size: 16px; font-weight: 700; color: #2563eb;</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QProgressBar" name="progressBar">
+            <property name="minimumSize"><size><width>0</width><height>10</height></size></property>
+            <property name="maximum"><number>10</number></property>
+            <property name="value"><number>0</number></property>
+            <property name="textVisible"><bool>false</bool></property>
+            <property name="styleSheet">
+             <string>QProgressBar {
+               background-color: #e5e7eb;
+               border: none;
+               border-radius: 5px;
+               height: 10px;
+             }
+             QProgressBar::chunk {
+               background-color: #2563eb;
+               border-radius: 5px;
+             }
+             </string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="progressLabel">
+            <property name="minimumSize"><size><width>60</width><height>0</height></size></property>
+            <property name="text"><string>1/10</string></property>
+            <property name="alignment"><set>Qt::AlignRight|Qt::AlignVCenter</set></property>
+            <property name="styleSheet"><string>font-size: 14px; font-weight: 600; color: #6b7280;</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="streakLabel">
+            <property name="minimumSize"><size><width>60</width><height>0</height></size></property>
+            <property name="text"><string></string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="styleSheet"><string>font-size: 15px; font-weight: 700; color: #f59e0b;</string></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="quizTopSpacer">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>8</height></size></property>
+        </spacer>
+       </item>
+
+       <!-- 每题计时条 -->
+       <item>
+        <widget class="QProgressBar" name="timerBar">
+         <property name="minimumSize"><size><width>0</width><height>4</height></size></property>
+         <property name="maximum"><number>100</number></property>
+         <property name="value"><number>100</number></property>
+         <property name="textVisible"><bool>false</bool></property>
+         <property name="styleSheet">
+          <string>QProgressBar {
+            background-color: #e5e7eb;
+            border: none;
+            border-radius: 2px;
+          }
+          QProgressBar::chunk {
+            background-color: #2563eb;
+            border-radius: 2px;
+          }
+          </string>
+         </property>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="timerGapSpacer">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>12</height></size></property>
+        </spacer>
+       </item>
+
+       <!-- 单词展示卡片 -->
+       <item alignment="Qt::AlignCenter">
+        <widget class="QWidget" name="wordCard" native="true">
+         <property name="minimumSize"><size><width>400</width><height>140</height></size></property>
+         <property name="maximumSize"><size><width>500</width><height>160</height></size></property>
+         <property name="styleSheet">
+          <string>QWidget#wordCard {
+            background-color: #ffffff;
+            border: 1px solid #e3e8f0;
+            border-radius: 16px;
+          }
+          </string>
+         </property>
+         <layout class="QVBoxLayout" name="wordCardLayout">
+          <property name="spacing"><number>4</number></property>
+          <property name="leftMargin"><number>24</number></property>
+          <property name="topMargin"><number>16</number></property>
+          <property name="rightMargin"><number>24</number></property>
+          <property name="bottomMargin"><number>16</number></property>
+
+          <item alignment="Qt::AlignCenter">
+           <widget class="QLabel" name="wordLabel">
+            <property name="text"><string>apple</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="styleSheet"><string>font-size: 28px; font-weight: 800; color: #1f2937;</string></property>
+           </widget>
+          </item>
+          <item alignment="Qt::AlignCenter">
+           <widget class="QLabel" name="phoneticLabel">
+            <property name="text"><string>/ˈæpl/</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="styleSheet"><string>font-size: 15px; color: #6b7280;</string></property>
+           </widget>
+          </item>
+          <item alignment="Qt::AlignCenter">
+           <widget class="QLabel" name="tagLabel">
+            <property name="text"><string>基础</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="styleSheet"><string>font-size: 11px; color: #2563eb; background-color: #eef4ff; border-radius: 6px; padding: 2px 10px;</string></property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="quizMidSpacer">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property>
+        </spacer>
+       </item>
+
+       <!-- 选择题选项区 -->
+       <item>
+        <widget class="QWidget" name="choiceArea" native="true">
+         <layout class="QVBoxLayout" name="choiceLayout">
+          <property name="spacing"><number>10</number></property>
+          <item>
+           <widget class="QPushButton" name="optBtn0">
+            <property name="minimumSize"><size><width>0</width><height>44</height></size></property>
+            <property name="checkable"><bool>true</bool></property>
+            <property name="styleSheet">
+             <string>QPushButton {
+               background-color: #ffffff;
+               border: 1.5px solid #d1d5db;
+               border-radius: 10px;
+               font-size: 15px;
+               color: #374151;
+               text-align: left;
+               padding: 0 16px;
+             }
+             QPushButton:hover { border-color: #2563eb; background-color: #eef4ff; }
+             QPushButton:checked { border-color: #2563eb; background-color: #dbeafe; color: #1d4ed8; font-weight: 700; }
+             QPushButton:disabled { background-color: #f3f4f6; border-color: #e5e7eb; color: #9ca3af; }
+             </string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="optBtn1">
+            <property name="minimumSize"><size><width>0</width><height>44</height></size></property>
+            <property name="checkable"><bool>true</bool></property>
+            <property name="styleSheet">
+             <string>QPushButton {
+               background-color: #ffffff;
+               border: 1.5px solid #d1d5db;
+               border-radius: 10px;
+               font-size: 15px;
+               color: #374151;
+               text-align: left;
+               padding: 0 16px;
+             }
+             QPushButton:hover { border-color: #2563eb; background-color: #eef4ff; }
+             QPushButton:checked { border-color: #2563eb; background-color: #dbeafe; color: #1d4ed8; font-weight: 700; }
+             QPushButton:disabled { background-color: #f3f4f6; border-color: #e5e7eb; color: #9ca3af; }
+             </string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="optBtn2">
+            <property name="minimumSize"><size><width>0</width><height>44</height></size></property>
+            <property name="checkable"><bool>true</bool></property>
+            <property name="styleSheet">
+             <string>QPushButton {
+               background-color: #ffffff;
+               border: 1.5px solid #d1d5db;
+               border-radius: 10px;
+               font-size: 15px;
+               color: #374151;
+               text-align: left;
+               padding: 0 16px;
+             }
+             QPushButton:hover { border-color: #2563eb; background-color: #eef4ff; }
+             QPushButton:checked { border-color: #2563eb; background-color: #dbeafe; color: #1d4ed8; font-weight: 700; }
+             QPushButton:disabled { background-color: #f3f4f6; border-color: #e5e7eb; color: #9ca3af; }
+             </string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="optBtn3">
+            <property name="minimumSize"><size><width>0</width><height>44</height></size></property>
+            <property name="checkable"><bool>true</bool></property>
+            <property name="styleSheet">
+             <string>QPushButton {
+               background-color: #ffffff;
+               border: 1.5px solid #d1d5db;
+               border-radius: 10px;
+               font-size: 15px;
+               color: #374151;
+               text-align: left;
+               padding: 0 16px;
+             }
+             QPushButton:hover { border-color: #2563eb; background-color: #eef4ff; }
+             QPushButton:checked { border-color: #2563eb; background-color: #dbeafe; color: #1d4ed8; font-weight: 700; }
+             QPushButton:disabled { background-color: #f3f4f6; border-color: #e5e7eb; color: #9ca3af; }
+             </string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- 拼写题输入区 -->
+       <item>
+        <widget class="QWidget" name="spellingArea" native="true">
+         <layout class="QVBoxLayout" name="spellingLayout">
+          <property name="spacing"><number>10</number></property>
+          <property name="leftMargin"><number>100</number></property>
+          <property name="rightMargin"><number>100</number></property>
+          <item alignment="Qt::AlignCenter">
+           <widget class="QLabel" name="spellingHintLabel">
+            <property name="text"><string>请输入对应的英文单词：</string></property>
+            <property name="styleSheet"><string>font-size: 14px; color: #6b7280;</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="spellingInput">
+            <property name="minimumSize"><size><width>0</width><height>44</height></size></property>
+            <property name="placeholderText"><string>输入英文拼写...</string></property>
+            <property name="styleSheet">
+             <string>QLineEdit {
+               background-color: #ffffff;
+               border: 1.5px solid #d1d5db;
+               border-radius: 10px;
+               font-size: 20px;
+               color: #111827;
+               padding: 0 16px;
+               letter-spacing: 2px;
+             }
+             QLineEdit:focus { border-color: #2563eb; }
+             </string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- 反馈区 -->
+       <item>
+        <widget class="QWidget" name="feedbackArea" native="true">
+         <property name="minimumSize"><size><width>0</width><height>60</height></size></property>
+         <layout class="QVBoxLayout" name="feedbackLayout">
+          <property name="leftMargin"><number>20</number></property>
+          <property name="rightMargin"><number>20</number></property>
+          <item>
+           <widget class="QLabel" name="feedbackLabel">
+            <property name="text"><string>✓ 正确！</string></property>
+            <property name="alignment"><set>Qt::AlignCenter</set></property>
+            <property name="styleSheet">
+             <string>font-size: 16px; font-weight: 700; padding: 12px; border-radius: 10px;</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <!-- 底部按钮 -->
+       <item>
+        <widget class="QWidget" name="quizFooter" native="true">
+         <layout class="QHBoxLayout" name="footerLayout">
+          <property name="spacing"><number>12</number></property>
+          <item>
+           <widget class="QPushButton" name="skipBtn">
+            <property name="minimumSize"><size><width>100</width><height>40</height></size></property>
+            <property name="text"><string>跳过</string></property>
+            <property name="styleSheet">
+             <string>QPushButton {
+               background-color: #f3f4f6;
+               color: #6b7280;
+               border: 1px solid #d1d5db;
+               border-radius: 8px;
+               font-size: 14px;
+               font-weight: 600;
+             }
+             QPushButton:hover { background-color: #e5e7eb; }
+             </string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="footerSpacer">
+            <property name="orientation"><enum>Qt::Horizontal</enum></property>
+            <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="actionBtn">
+            <property name="minimumSize"><size><width>140</width><height>40</height></size></property>
+            <property name="text"><string>确认答案</string></property>
+            <property name="styleSheet">
+             <string>QPushButton {
+               background-color: #2563eb;
+               color: #ffffff;
+               border: none;
+               border-radius: 8px;
+               font-size: 15px;
+               font-weight: 700;
+             }
+             QPushButton:hover { background-color: #1d4ed8; }
+             QPushButton:disabled { background-color: #cbd5e1; color: #64748b; }
+             </string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="nextBtn">
+            <property name="minimumSize"><size><width>140</width><height>40</height></size></property>
+            <property name="text"><string>下一题 →</string></property>
+            <property name="visible"><bool>false</bool></property>
+            <property name="styleSheet">
+             <string>QPushButton {
+               background-color: #2563eb;
+               color: #ffffff;
+               border: none;
+               border-radius: 8px;
+               font-size: 15px;
+               font-weight: 700;
+             }
+             QPushButton:hover { background-color: #1d4ed8; }
+             QPushButton:disabled { background-color: #cbd5e1; color: #64748b; }
+             </string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+
+     <!-- ===== 第2页：结果界面 ===== -->
+     <widget class="QWidget" name="resultPage">
+      <layout class="QVBoxLayout" name="resultLayout">
+       <property name="spacing"><number>16</number></property>
+       <property name="leftMargin"><number>60</number></property>
+       <property name="topMargin"><number>60</number></property>
+       <property name="rightMargin"><number>60</number></property>
+       <property name="bottomMargin"><number>40</number></property>
+
+       <item alignment="Qt::AlignCenter">
+        <widget class="QLabel" name="resultTitleLabel">
+         <property name="text"><string>🎉 测试完成！</string></property>
+         <property name="styleSheet"><string>font-size: 28px; font-weight: 800; color: #1f2937;</string></property>
+        </widget>
+       </item>
+
+       <item alignment="Qt::AlignCenter">
+        <widget class="QLabel" name="resultEmojiLabel">
+         <property name="text"><string>😊</string></property>
+         <property name="styleSheet"><string>font-size: 64px;</string></property>
+        </widget>
+       </item>
+
+       <item>
+        <layout class="QHBoxLayout" name="scoreLayout">
+         <property name="spacing"><number>32</number></property>
+         <item alignment="Qt::AlignCenter">
+          <widget class="QWidget" name="scoreCard" native="true">
+           <property name="minimumSize"><size><width>160</width><height>100</height></size></property>
+           <property name="styleSheet">
+            <string>QWidget#scoreCard {
+              background-color: #ffffff;
+              border: 1px solid #e3e8f0;
+              border-radius: 14px;
+            }
+            </string>
+           </property>
+           <layout class="QVBoxLayout" name="scoreCardLayout">
+            <property name="spacing"><number>4</number></property>
+            <property name="leftMargin"><number>16</number></property>
+            <property name="topMargin"><number>16</number></property>
+            <property name="rightMargin"><number>16</number></property>
+            <property name="bottomMargin"><number>16</number></property>
+            <item alignment="Qt::AlignCenter">
+             <widget class="QLabel" name="scoreValueLabel">
+              <property name="text"><string>8/10</string></property>
+              <property name="styleSheet"><string>font-size: 32px; font-weight: 800; color: #2563eb;</string></property>
+             </widget>
+            </item>
+            <item alignment="Qt::AlignCenter">
+             <widget class="QLabel" name="scoreTitleLabel">
+              <property name="text"><string>正确题数</string></property>
+              <property name="styleSheet"><string>font-size: 12px; color: #9ca3af; font-weight: 600;</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignCenter">
+          <widget class="QWidget" name="accuracyCard" native="true">
+           <property name="minimumSize"><size><width>160</width><height>100</height></size></property>
+           <property name="styleSheet">
+            <string>QWidget#accuracyCard {
+              background-color: #ffffff;
+              border: 1px solid #e3e8f0;
+              border-radius: 14px;
+            }
+            </string>
+           </property>
+           <layout class="QVBoxLayout" name="accuracyCardLayout">
+            <property name="spacing"><number>4</number></property>
+            <property name="leftMargin"><number>16</number></property>
+            <property name="topMargin"><number>16</number></property>
+            <property name="rightMargin"><number>16</number></property>
+            <property name="bottomMargin"><number>16</number></property>
+            <item alignment="Qt::AlignCenter">
+             <widget class="QLabel" name="accuracyValueLabel">
+              <property name="text"><string>80%</string></property>
+              <property name="styleSheet"><string>font-size: 32px; font-weight: 800; color: #059669;</string></property>
+             </widget>
+            </item>
+            <item alignment="Qt::AlignCenter">
+             <widget class="QLabel" name="accuracyTitleLabel">
+              <property name="text"><string>正确率</string></property>
+              <property name="styleSheet"><string>font-size: 12px; color: #9ca3af; font-weight: 600;</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignCenter">
+          <widget class="QWidget" name="timeCard" native="true">
+           <property name="minimumSize"><size><width>160</width><height>100</height></size></property>
+           <property name="styleSheet">
+            <string>QWidget#timeCard {
+              background-color: #ffffff;
+              border: 1px solid #e3e8f0;
+              border-radius: 14px;
+            }
+            </string>
+           </property>
+           <layout class="QVBoxLayout" name="timeCardLayout">
+            <property name="spacing"><number>4</number></property>
+            <property name="leftMargin"><number>16</number></property>
+            <property name="topMargin"><number>16</number></property>
+            <property name="rightMargin"><number>16</number></property>
+            <property name="bottomMargin"><number>16</number></property>
+            <item alignment="Qt::AlignCenter">
+             <widget class="QLabel" name="timeValueLabel">
+              <property name="text"><string>2m 35s</string></property>
+              <property name="styleSheet"><string>font-size: 32px; font-weight: 800; color: #7c3aed;</string></property>
+             </widget>
+            </item>
+            <item alignment="Qt::AlignCenter">
+             <widget class="QLabel" name="timeTitleLabel">
+              <property name="text"><string>用时</string></property>
+              <property name="styleSheet"><string>font-size: 12px; color: #9ca3af; font-weight: 600;</string></property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+
+       <item>
+        <spacer name="resultSpacer">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>24</height></size></property>
+        </spacer>
+       </item>
+
+       <!-- 错题回顾区 -->
+       <item>
+        <widget class="QWidget" name="mistakeArea" native="true">
+         <property name="styleSheet">
+          <string>QWidget#mistakeArea {
+            background-color: #ffffff;
+            border: 1px solid #e3e8f0;
+            border-radius: 12px;
+          }
+          </string>
+         </property>
+         <layout class="QVBoxLayout" name="mistakeLayout">
+          <property name="spacing"><number>8</number></property>
+          <property name="leftMargin"><number>16</number></property>
+          <property name="topMargin"><number>12</number></property>
+          <property name="rightMargin"><number>16</number></property>
+          <property name="bottomMargin"><number>12</number></property>
+          <item>
+           <widget class="QLabel" name="mistakeTitleLabel">
+            <property name="text"><string>❌ 错题回顾</string></property>
+            <property name="styleSheet"><string>font-size: 15px; font-weight: 700; color: #ef4444;</string></property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QTableWidget" name="mistakeTable">
+            <property name="minimumSize"><size><width>0</width><height>120</height></size></property>
+            <property name="styleSheet">
+             <string>QTableWidget {
+               background-color: #f8fafc;
+               border: 1px solid #eef2f7;
+               border-radius: 8px;
+               font-size: 13px;
+               color: #374151;
+             }
+             QHeaderView::section {
+               background-color: #fef2f2;
+               color: #991b1b;
+               border: none;
+               border-bottom: 1px solid #fecaca;
+               padding: 6px;
+               font-weight: 700;
+             }
+             </string>
+            </property>
+            <column>
+             <property name="text"><string>单词</string></property>
+            </column>
+            <column>
+             <property name="text"><string>释义</string></property>
+            </column>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+
+       <item>
+        <spacer name="resultBottomSpacer">
+         <property name="orientation"><enum>Qt::Vertical</enum></property>
+         <property name="sizeType"><enum>QSizePolicy::Fixed</enum></property>
+         <property name="sizeHint" stdset="0"><size><width>20</width><height>16</height></size></property>
+        </spacer>
+       </item>
+
+       <!-- 结果页底部按钮 -->
+       <item>
+        <layout class="QHBoxLayout" name="resultBtnLayout">
+         <property name="spacing"><number>16</number></property>
+         <item>
+          <widget class="QPushButton" name="viewMistakesBtn">
+           <property name="minimumSize"><size><width>140</width><height>42</height></size></property>
+           <property name="text"><string>📋 查看错题</string></property>
+           <property name="styleSheet">
+            <string>QPushButton {
+              background-color: #eef4ff;
+              color: #1d4ed8;
+              border: 1px solid #bfdbfe;
+              border-radius: 10px;
+              font-size: 14px;
+              font-weight: 600;
+            }
+            QPushButton:hover { background-color: #dbeafe; }
+            </string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="retryBtn">
+           <property name="minimumSize"><size><width>140</width><height>42</height></size></property>
+           <property name="text"><string>🔄 再来一轮</string></property>
+           <property name="styleSheet">
+            <string>QPushButton {
+              background-color: #059669;
+              color: #ffffff;
+              border: none;
+              border-radius: 10px;
+              font-size: 14px;
+              font-weight: 600;
+            }
+            QPushButton:hover { background-color: #047857; }
+            </string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="homeBtn">
+           <property name="minimumSize"><size><width>140</width><height>42</height></size></property>
+           <property name="text"><string>🏠 返回</string></property>
+           <property name="styleSheet">
+            <string>QPushButton {
+              background-color: #f3f4f6;
+              color: #374151;
+              border: 1px solid #d1d5db;
+              border-radius: 10px;
+              font-size: 14px;
+              font-weight: 600;
+            }
+            QPushButton:hover { background-color: #e5e7eb; }
+            </string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

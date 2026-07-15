@@ -148,6 +148,9 @@ void PageHome::refreshTable()
         populateCards(page);
     }
 
+    ui->totalPageValue->setText(QString::number(totalPages));
+    ui->currentPagelValue->setText(QString::number(m_currentPage));
+    ui->totalWordValue->setText(QString::number(total));
     ui->statTotalWordsValue->setText(QString("%1 个单词").arg(total));
     ui->statPageValue->setText(QString("第 %1 / %2 页").arg(m_currentPage).arg(totalPages));
     ui->statSearchValue->setText(m_searchKeyword.isEmpty()
@@ -244,14 +247,14 @@ void PageHome::onTableCellClicked(int row, int column)
     QTableWidgetItem *idItem = ui->tableWidget->item(row, 0);
     if (!idItem) return;
     int id = idItem->text().toInt();
-    WordDetailDialog dlg(id, m_userId, ui->apiKeyEdit->text(), 0, this);
+    WordDetailDialog dlg(id, m_userId, ui->apiKeyEdit->text(), this);
     dlg.exec();
     refreshStudyStats();
 }
 
 void PageHome::showWordDetail(int wordId)
 {
-    WordDetailDialog dlg(wordId, m_userId, ui->apiKeyEdit->text(), 0, this);
+    WordDetailDialog dlg(wordId, m_userId, ui->apiKeyEdit->text(), this);
     dlg.exec();
     refreshStudyStats();
 }
@@ -276,8 +279,7 @@ void PageHome::onImportWordsClicked()
     }
 
     if (count < 0) {
-        ui->importStatusLabel->setStyleSheet("font-size: 13px; color: #dc2626;");
-        ui->importStatusLabel->setText("导入失败：文件格式不正确，或导入过程中出现错误。");
+        QMessageBox::warning(this, "导入失败", "文件格式不正确，或导入过程中出现错误。");
         return;
     }
 
@@ -285,8 +287,7 @@ void PageHome::onImportWordsClicked()
     m_currentPage = 1;
     ui->searchEdit->clear();
     refreshTable();
-    ui->importStatusLabel->setStyleSheet("font-size: 13px; color: #059669;");
-    ui->importStatusLabel->setText(QString("已成功导入 %1 个单词。").arg(count));
+    QMessageBox::information(this, "导入成功", QString("已成功导入 %1 个单词。").arg(count));
 }
 
 void PageHome::onToggleView()
@@ -308,7 +309,7 @@ void PageHome::onToggleView()
 
 void PageHome::onCardDoubleClicked(int wordId)
 {
-    WordDetailDialog dlg(wordId, m_userId, ui->apiKeyEdit->text(), 0, this);
+    WordDetailDialog dlg(wordId, m_userId, ui->apiKeyEdit->text(), this);
     dlg.exec();
     refreshStudyStats();
 }

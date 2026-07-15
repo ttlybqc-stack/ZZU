@@ -2,7 +2,6 @@
 #define WORDDETAILDIALOG_H
 
 #include <QDialog>
-#include <QTimer>
 #include "databasemanager.h"
 
 // 前向声明，减少编译依赖
@@ -25,13 +24,12 @@ class WordDetailDialog : public QDialog
 public:
     // 构造函数
     // 参数：
-    //   wordId     — 要显示的单词 ID（从数据库查询单词信息）
-    //   userId     — 当前登录用户 ID（用于学习记录和收藏）
-    //   apiKey     — 用户设置的 DeepSeek API Key（用于 AI 例句生成，可能为空）
-    //   studyType  — 学习类型（0=学习，1=复习，默认0）
-    //   parent     — 父窗口指针，默认为 nullptr
+    //   wordId — 要显示的单词 ID（从数据库查询单词信息）
+    //   userId — 当前登录用户 ID（用于学习记录和收藏）
+    //   apiKey — 用户设置的 DeepSeek API Key（用于 AI 例句生成，可能为空）
+    //   parent — 父窗口指针，默认为 nullptr
     explicit WordDetailDialog(int wordId, int userId, const QString &apiKey,
-                              int studyType = 0, QWidget *parent = nullptr);
+                              QWidget *parent = nullptr);
 
 private slots:
     // 点击翻转按钮时触发
@@ -86,11 +84,6 @@ private:
     bool m_isFavorite;             // 当前单词是否已收藏
 
     AIService *m_aiService;        // AI 服务指针（用于生成例句）
-
-    // 学习时长统计
-    QTimer *m_studyTimer;          // 学习计时器（每秒更新时长）
-    int m_studyDuration;           // 学习时长（秒）
-    int m_studyType;               // 学习类型（0=学习，1=复习）
 };
 
 #endif // WORDDETAILDIALOG_H

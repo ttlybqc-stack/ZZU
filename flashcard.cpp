@@ -2,7 +2,6 @@
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QLabel>
-#include <QPushButton>
 #include <QMouseEvent>
 #include <QGraphicsDropShadowEffect>
 
@@ -138,15 +137,6 @@ void FlashCard::setupUI(const Word &word)
     backHint->setAlignment(Qt::AlignCenter);
     backLayout->addWidget(backHint);
 
-    // 可见的「查看详情」按钮（让详情不再依赖隐藏的双击手势）
-    QPushButton *detailBtn = new QPushButton("查看详情");
-    detailBtn->setObjectName("cardDetailBtn");
-    detailBtn->setCursor(Qt::PointingHandCursor);
-    connect(detailBtn, &QPushButton::clicked, this, [this]() {
-        emit doubleClicked(m_wordId);
-    });
-    backLayout->addWidget(detailBtn);
-
     // 将背面添加到主布局
     mainLayout->addWidget(m_backWidget);
 }
@@ -250,17 +240,6 @@ void FlashCard::applyCardStyle()
             color: #94a3b8;             /* 浅灰色文字 */
             margin-top: 6px;            /* 顶部间距 */
         }
-
-        /* 查看详情按钮 */
-        #cardDetailBtn {
-            font-size: 12px;
-            color: #ffffff;
-            background-color: %3;       /* 强调色背景 */
-            border: none;
-            border-radius: 8px;
-            padding: 4px 14px;
-            margin-top: 4px;
-        }
     )").arg(m_frontColor, m_backColor, m_accentColor);
 
     // 应用样式表
@@ -338,7 +317,6 @@ void FlashCard::enterEvent(QEnterEvent *event)
         #cardPhonetic { font-size: 13px; color: #64748b; margin-bottom: 10px; }
         #cardMeaning { font-size: 16px; font-weight: 600; color: #374151; line-height: 1.5; }
         #cardHint { font-size: 11px; color: #94a3b8; margin-top: 6px; }
-        #cardDetailBtn { font-size: 12px; color: #ffffff; background-color: %3; border: none; border-radius: 8px; padding: 4px 14px; margin-top: 4px; }
     )").arg(m_frontColor, m_backColor, m_accentColor);
 
     // 应用悬停样式
