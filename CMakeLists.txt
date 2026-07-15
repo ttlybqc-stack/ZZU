@@ -26,8 +26,12 @@ set(PROJECT_SOURCES
         page_import.ui
         page_words.cpp
         page_words.h
+        page_review.cpp
+        page_review.h
         page_review.ui
         page_stats.ui
+        reviewdialog.cpp
+        reviewdialog.h
         # ===== 公共服务 =====
         aiservice.cpp
         aiservice.h

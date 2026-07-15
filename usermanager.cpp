@@ -249,3 +249,72 @@ QVector<Word> UserManager::getFavoriteWords(int userId)
 
     return words;
 }
+
+// ============================================================================
+// ======================== 复习巩固 ==========================================
+// ============================================================================
+
+// 添加不认识记录（不存在则插入，存在则递增次数）
+bool UserManager::addUnknownRecord(int userId, int wordId)
+{
+    QSqlQuery query;
+    query.prepare(
+        "INSERT OR REPLACE INTO unknown_words (user_id, word_id, unknown_count, last_unknown_date) "
+        "VALUES (:user_id, :word_id, "
+        "(SELECT COALESCE(unknown_count, 0) + 1 FROM unknown_words WHERE user_id = :user_id AND word_id = :word_id), "
+        "DATE('now'))");
+    query.bindValue(":user_id", userId);
+    query.bindValue(":word_id", wordId);
+
+    if (!query.exec()) {
+        qDebug() << "添加不认识记录失败：" << query.lastError().text();
+        return false;
+    }
+    return true;
+}
+
+// 删除不认识记录（认识后移除）
+bool UserManager::removeUnknownRecord(int userId, int wordId)
+{
+    QSqlQuery query;
+    query.prepare("DELETE FROM unknown_words WHERE user_id = :user_id AND word_id = :word_id");
+    query.bindValue(":user_id", userId);
+    query.bindValue(":word_id", wordId);
+
+    if (!query.exec()) {
+        qDebug() << "删除不认识记录失败：" << query.lastError().text();
+        return false;
+    }
+    return query.numRowsAffected() > 0;
+}
+
+// 获取用户不认识的所有单词
+QVector<UserManager::UnknownWord> UserManager::getUnknownWords(int userId)
+{
+    QVector<UnknownWord> words;
+    QSqlQuery query;
+    query.prepare(
+        "SELECT w.id, w.word, w.phonetic, w.meaning, w.tag, "
+        "u.unknown_count, u.last_unknown_date "
+        "FROM words w JOIN unknown_words u ON w.id = u.word_id "
+        "WHERE u.user_id = :user_id ORDER BY u.unknown_count DESC");
+    query.bindValue(":user_id", userId);
+
+    if (query.exec()) {
+        while (query.next()) {
+            UnknownWord uw;
+            uw.id               = query.value(0).toInt();
+            uw.word             = query.value(1).toString();
+            uw.phonetic         = query.value(2).toString();
+            uw.meaning          = query.value(3).toString();
+            uw.tag              = query.value(4).toString();
+            uw.unknownCount     = query.value(5).toInt();
+            uw.lastUnknownDate  = query.value(6).toString();
+            words.append(uw);
+        }
+    } else {
+        qDebug() << "查询不认识单词失败：" << query.lastError().text();
+    }
+
+    return words;
+}

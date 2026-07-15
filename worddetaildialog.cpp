@@ -440,11 +440,12 @@ void WordDetailDialog::onKnownClicked()
 }
 
 // 标记"不认识"事件
-// 行为：调用 UserManager 添加学习记录，标记为未掌握
+// 行为：调用 UserManager 添加学习记录，标记为未掌握，同时添加不认识记录
 void WordDetailDialog::onUnknownClicked()
 {
     UserManager um;
     um.addStudyLog(m_userId, m_word.id, false);  // 添加学习记录（known=false）
+    um.addUnknownRecord(m_userId, m_word.id);    // 添加不认识记录
 
     // 更新按钮状态
     m_unknownBtn->setText("已标记「不认识」");  // 更新按钮文字

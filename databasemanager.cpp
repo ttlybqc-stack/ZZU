@@ -196,6 +196,23 @@ bool DataBaseManager::createTables()
                     "quiz_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP)");
     if (!ok) qDebug() << "创建测试历史表失败：" << query.lastError().text();
 
+    // ========== 8. 创建不认识单词表 unknown_words ==========
+    // 字段说明：
+    //   id                — 自增主键
+    //   user_id           — 用户ID
+    //   word_id           — 单词ID
+    //   unknown_count     — 不认识次数（默认1）
+    //   last_unknown_date — 最近不认识时间（格式：yyyy-MM-dd）
+    //   UNIQUE 约束确保同一用户同一单词只有一条记录
+    ok = query.exec("CREATE TABLE IF NOT EXISTS unknown_words ("
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                    "user_id INTEGER NOT NULL,"
+                    "word_id INTEGER NOT NULL,"
+                    "unknown_count INTEGER DEFAULT 1,"
+                    "last_unknown_date TEXT NOT NULL,"
+                    "UNIQUE(user_id, word_id))");
+    if (!ok) qDebug() << "创建不认识单词表失败：" << query.lastError().text();
+
     qDebug() << "数据表创建完成";
 
     // ========== 自动导入默认词库 ==========

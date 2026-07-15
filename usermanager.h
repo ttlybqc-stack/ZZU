@@ -90,6 +90,38 @@ public:
     // 参数：userId — 用户 ID
     // 返回值：用户收藏的单词列表（用于生词本显示和导出）
     QVector<Word> getFavoriteWords(int userId);
+
+    // ========== 复习巩固 ==========
+
+    // UnknownWord 结构体 — 表示不认识单词记录
+    struct UnknownWord {
+        int id;                 // 单词 ID
+        QString word;           // 英文单词
+        QString phonetic;       // 音标
+        QString meaning;        // 中文释义
+        QString tag;            // 标签
+        int unknownCount;       // 不认识次数
+        QString lastUnknownDate; // 最近不认识时间（格式：yyyy-MM-dd）
+    };
+
+    // 添加不认识记录（不存在则插入，存在则递增次数）
+    // 参数：
+    //   userId — 用户 ID
+    //   wordId — 单词 ID
+    // 返回值：true 表示成功，false 表示失败
+    bool addUnknownRecord(int userId, int wordId);
+
+    // 删除不认识记录（认识后移除）
+    // 参数：
+    //   userId — 用户 ID
+    //   wordId — 单词 ID
+    // 返回值：true 表示成功，false 表示失败
+    bool removeUnknownRecord(int userId, int wordId);
+
+    // 获取用户不认识的所有单词
+    // 参数：userId — 用户 ID
+    // 返回值：不认识单词列表（按不认识次数降序排序）
+    QVector<UnknownWord> getUnknownWords(int userId);
 };
 
 #endif // USERMANAGER_H
