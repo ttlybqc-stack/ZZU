@@ -6,8 +6,8 @@
 #include "page_quiz.h"
 #include "page_review.h"
 #include "page_stats.h"
-#include "page_dev.h"
 #include <QMessageBox>
+#include <QLabel>
 
 // ================================================================================
 // MainWindow — 主窗口
@@ -111,19 +111,28 @@ void MainWindow::init()
 
     // 待开发功能页面
     QVBoxLayout *layout2 = new QVBoxLayout(ui->pageDev2);
-    layout2->setContentsMargins(0, 0, 0, 0);
-    m_pageDev2 = new PageDev("🔧 待开发功能2", ui->pageDev2);
-    layout2->addWidget(m_pageDev2);
+    layout2->setContentsMargins(40, 40, 40, 40);
+    layout2->setAlignment(Qt::AlignCenter);
+    QLabel *label2 = new QLabel("🔧 待开发功能2", ui->pageDev2);
+    label2->setStyleSheet("color: #6b7280; font-size: 24px; font-weight: 600;");
+    label2->setAlignment(Qt::AlignCenter);
+    layout2->addWidget(label2);
 
     QVBoxLayout *layout3 = new QVBoxLayout(ui->pageDev3);
-    layout3->setContentsMargins(0, 0, 0, 0);
-    m_pageDev3 = new PageDev("🔧 待开发功能3", ui->pageDev3);
-    layout3->addWidget(m_pageDev3);
+    layout3->setContentsMargins(40, 40, 40, 40);
+    layout3->setAlignment(Qt::AlignCenter);
+    QLabel *label3 = new QLabel("🔧 待开发功能3", ui->pageDev3);
+    label3->setStyleSheet("color: #6b7280; font-size: 24px; font-weight: 600;");
+    label3->setAlignment(Qt::AlignCenter);
+    layout3->addWidget(label3);
 
     QVBoxLayout *layout4 = new QVBoxLayout(ui->pageDev4);
-    layout4->setContentsMargins(0, 0, 0, 0);
-    m_pageDev4 = new PageDev("🔧 待开发功能4", ui->pageDev4);
-    layout4->addWidget(m_pageDev4);
+    layout4->setContentsMargins(40, 40, 40, 40);
+    layout4->setAlignment(Qt::AlignCenter);
+    QLabel *label4 = new QLabel("🔧 待开发功能4", ui->pageDev4);
+    label4->setStyleSheet("color: #6b7280; font-size: 24px; font-weight: 600;");
+    label4->setAlignment(Qt::AlignCenter);
+    layout4->addWidget(label4);
 
     statusBar()->showMessage("点击表格中的单词行，可以查看单词详情。");
 }
