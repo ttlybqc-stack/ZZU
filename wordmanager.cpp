@@ -274,6 +274,33 @@ int WordManager::getWordCount()
     return 0;
 }
 
+int WordManager::getTotalWordCount()
+{
+    return getWordCount();
+}
+
+int WordManager::getLearnedWordCount(int userId)
+{
+    QSqlQuery query;
+    query.prepare("SELECT COUNT(DISTINCT word_id) FROM study_log WHERE user_id = :user_id AND is_known = 1");
+    query.bindValue(":user_id", userId);
+    query.exec();
+
+    if (query.next()) return query.value(0).toInt();
+    return 0;
+}
+
+int WordManager::getFavoriteCount(int userId)
+{
+    QSqlQuery query;
+    query.prepare("SELECT COUNT(*) FROM favorites WHERE user_id = :user_id");
+    query.bindValue(":user_id", userId);
+    query.exec();
+
+    if (query.next()) return query.value(0).toInt();
+    return 0;
+}
+
 // ============================================================================
 // ======================== 测试功能 ==========================================
 // ============================================================================

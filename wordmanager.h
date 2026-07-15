@@ -83,6 +83,10 @@ public:
     // 返回值：数据库中单词的总数量
     int getWordCount();
 
+    // 获取词库总单词数（别名，用于学习统计页面）
+    // 返回值：数据库中单词的总数量
+    int getTotalWordCount();
+
     // 根据 ID 查询单词
     // 参数：
     //   id   — 单词 ID
@@ -113,6 +117,16 @@ public:
     // 参数：userId — 用户 ID
     // 返回值：用户今日标记认识/不认识的单词数量
     int getTodayStudyCount(int userId);
+
+    // 获取用户已掌握单词数
+    // 参数：userId — 用户 ID
+    // 返回值：用户标记为"认识"的单词数量（去重后）
+    int getLearnedWordCount(int userId);
+
+    // 获取用户收藏单词数
+    // 参数：userId — 用户 ID
+    // 返回值：用户收藏的单词数量
+    int getFavoriteCount(int userId);
 
     // ========== 测试功能 ==========
 

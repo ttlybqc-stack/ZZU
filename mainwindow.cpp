@@ -99,7 +99,7 @@ void MainWindow::init()
     ui->pageReview->layout()->addWidget(m_pageReview);
 
     // 学习统计页面
-    m_pageStats = new PageStats(this);
+    m_pageStats = new PageStats(m_currentUser.id, this);
     ui->pageStats->setLayout(new QVBoxLayout);
     ui->pageStats->layout()->setContentsMargins(0, 0, 0, 0);
     ui->pageStats->layout()->addWidget(m_pageStats);

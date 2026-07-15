@@ -2,6 +2,7 @@
 #define USERMANAGER_H
 
 #include <QString>
+#include <QMap>
 #include "databasemanager.h"
 
 // UserManager 类 — 用户管理类
@@ -47,11 +48,13 @@ public:
 
     // 添加学习记录（标记单词认识/不认识）
     // 参数：
-    //   userId  — 用户 ID
-    //   wordId  — 单词 ID
-    //   isKnown — 是否认识（true=认识，false=不认识）
+    //   userId     — 用户 ID
+    //   wordId     — 单词 ID
+    //   isKnown    — 是否认识（true=认识，false=不认识）
+    //   studyType  — 学习类型（0=学习，1=复习，默认0）
+    //   duration   — 学习时长（秒，默认0）
     // 返回值：true 表示记录成功，false 表示失败
-    bool addStudyLog(int userId, int wordId, bool isKnown);
+    bool addStudyLog(int userId, int wordId, bool isKnown, int studyType = 0, int duration = 0);
 
     // 获取用户总学习单词数
     // 参数：userId — 用户 ID
@@ -62,6 +65,21 @@ public:
     // 参数：userId — 用户 ID
     // 返回值：用户标记为"认识"的单词数量
     int getKnownCount(int userId);
+
+    // 获取最近N天每天的学习和复习数量
+    // 参数：
+    //   userId    — 用户 ID
+    //   days      — 天数（如7表示最近7天）
+    //   studyType — 学习类型（0=学习，1=复习，-1=全部）
+    // 返回值：QMap<日期字符串, 数量>，日期格式为"MM-dd"
+    QMap<QString, int> getDailyStudyCount(int userId, int days, int studyType = -1);
+
+    // 获取最近N天每天的学习时长（秒）
+    // 参数：
+    //   userId — 用户 ID
+    //   days   — 天数（如7表示最近7天）
+    // 返回值：QMap<日期字符串, 时长（秒）>，日期格式为"MM-dd"
+    QMap<QString, int> getDailyStudyDuration(int userId, int days);
 
     // ========== 收藏功能 ==========
 

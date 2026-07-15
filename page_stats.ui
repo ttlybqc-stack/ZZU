@@ -3,39 +3,228 @@
  <class>PageStats</class>
  <widget class="QWidget" name="PageStats">
   <layout class="QVBoxLayout" name="verticalLayout">
-   <property name="leftMargin">
-    <number>24</number>
-   </property>
-   <property name="topMargin">
-    <number>24</number>
-   </property>
-   <property name="rightMargin">
-    <number>24</number>
-   </property>
-   <property name="bottomMargin">
-    <number>20</number>
-   </property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>24</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <property name="spacing"><number>20</number></property>
    <item>
     <widget class="QLabel" name="statsTitle">
-     <property name="text">
-      <string>📈 学习统计</string>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">font-size: 24px; font-weight: 700; color: #1f2937;</string>
-     </property>
+     <property name="text"><string>📈 学习统计</string></property>
+     <property name="styleSheet"><string notr="true">font-size: 24px; font-weight: 700; color: #1f2937;</string></property>
     </widget>
    </item>
    <item>
-    <widget class="QLabel" name="statsPlaceholder">
-     <property name="text">
-      <string>统计功能开发中……</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">font-size: 16px; color: #9ca3af; margin-top: 80px;</string>
-     </property>
+    <widget class="QLabel" name="statsDesc">
+     <property name="text"><string>查看您的学习进度和统计数据。</string></property>
+     <property name="styleSheet"><string notr="true">font-size: 14px; color: #6b7280;</string></property>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="statsCardsLayout">
+     <property name="spacing"><number>16</number></property>
+     <item>
+      <widget class="QFrame" name="totalWordsCard">
+       <layout class="QVBoxLayout" name="totalWordsLayout">
+        <property name="leftMargin"><number>20</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>20</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="totalWordsTitle">
+          <property name="text"><string>总单词数</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 12px; color: #6b7280; font-weight: 600;</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="totalWordsValue">
+          <property name="text"><string>0</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 28px; font-weight: 700; color: #2563eb;</string></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="learnedCard">
+       <layout class="QVBoxLayout" name="learnedLayout">
+        <property name="leftMargin"><number>20</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>20</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="learnedTitle">
+          <property name="text"><string>已掌握</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 12px; color: #6b7280; font-weight: 600;</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="learnedValue">
+          <property name="text"><string>0</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 28px; font-weight: 700; color: #059669;</string></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="checkinCard">
+       <layout class="QVBoxLayout" name="checkinLayout">
+        <property name="leftMargin"><number>20</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>20</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="checkinTitle">
+          <property name="text"><string>累计打卡</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 12px; color: #6b7280; font-weight: 600;</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="checkinValue">
+          <property name="text"><string>0</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 28px; font-weight: 700; color: #f59e0b;</string></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="favoritesCard">
+       <layout class="QVBoxLayout" name="favoritesLayout">
+        <property name="leftMargin"><number>20</number></property>
+        <property name="topMargin"><number>16</number></property>
+        <property name="rightMargin"><number>20</number></property>
+        <property name="bottomMargin"><number>16</number></property>
+        <item>
+         <widget class="QLabel" name="favoritesTitle">
+          <property name="text"><string>收藏单词</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 12px; color: #6b7280; font-weight: 600;</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="favoritesValue">
+          <property name="text"><string>0</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 28px; font-weight: 700; color: #8b5cf6;</string></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QFrame" name="wordCountChartCard">
+     <layout class="QVBoxLayout" name="wordCountChartLayout">
+      <property name="leftMargin"><number>20</number></property>
+      <property name="topMargin"><number>16</number></property>
+      <property name="rightMargin"><number>20</number></property>
+      <property name="bottomMargin"><number>16</number></property>
+      <property name="spacing"><number>12</number></property>
+      <item>
+       <layout class="QHBoxLayout" name="wordCountTitleLayout">
+        <item>
+         <widget class="QLabel" name="wordCountTitle">
+          <property name="text"><string>📊 单词学习量</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 16px; font-weight: 700; color: #1f2937;</string></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="wordCountTitleSpacer">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="wordCountWeekBtn">
+          <property name="text"><string>近一周</string></property>
+          <property name="checkable"><bool>true</bool></property>
+          <property name="checked"><bool>true</bool></property>
+          <property name="styleSheet"><string notr="true">font-size: 12px; font-weight: 600; padding: 4px 12px;</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="wordCountMonthBtn">
+          <property name="text"><string>近一月</string></property>
+          <property name="checkable"><bool>true</bool></property>
+          <property name="styleSheet"><string notr="true">font-size: 12px; font-weight: 600; padding: 4px 12px;</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QWidget" name="wordCountChartContainer">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>250</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="durationChartCard">
+     <layout class="QVBoxLayout" name="durationChartLayout">
+      <property name="leftMargin"><number>20</number></property>
+      <property name="topMargin"><number>16</number></property>
+      <property name="rightMargin"><number>20</number></property>
+      <property name="bottomMargin"><number>16</number></property>
+      <property name="spacing"><number>12</number></property>
+      <item>
+       <layout class="QHBoxLayout" name="durationTitleLayout">
+        <item>
+         <widget class="QLabel" name="durationTitle">
+          <property name="text"><string>⏱️ 学习时长</string></property>
+          <property name="styleSheet"><string notr="true">font-size: 16px; font-weight: 700; color: #1f2937;</string></property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="durationTitleSpacer">
+          <property name="orientation"><enum>Qt::Horizontal</enum></property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="durationWeekBtn">
+          <property name="text"><string>本周</string></property>
+          <property name="checkable"><bool>true</bool></property>
+          <property name="checked"><bool>true</bool></property>
+          <property name="styleSheet"><string notr="true">font-size: 12px; font-weight: 600; padding: 4px 12px;</string></property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="durationMonthBtn">
+          <property name="text"><string>本月</string></property>
+          <property name="checkable"><bool>true</bool></property>
+          <property name="styleSheet"><string notr="true">font-size: 12px; font-weight: 600; padding: 4px 12px;</string></property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QWidget" name="durationChartContainer">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>250</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+     </layout>
     </widget>
    </item>
   </layout>
