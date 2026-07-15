@@ -7,8 +7,11 @@
 #include <QScrollArea>
 #include <QListWidget>
 #include <QLabel>
-#include <QComboBox>
+#include <QPushButton>
+#include <QButtonGroup>
 #include <QFrame>
+#include <QSettings>
+#include <QStringList>
 #include <algorithm>
 
 // ============================ 长难句精读页面 ============================
@@ -28,25 +31,39 @@ PageSentences::PageSentences(QWidget *parent) : QWidget(parent)
     rootLayout->addWidget(title);
     rootLayout->addWidget(sub);
 
-    // ===== 筛选 / 排序工具栏 =====
+    // ===== 筛选 / 排序工具栏（整合为分段按钮 + 排序开关，单击即生效）=====
     auto *toolbar = new QHBoxLayout();
-    toolbar->setSpacing(8);
-    auto *filterLabel = new QLabel("筛选：");
-    filterLabel->setStyleSheet("font-size: 13px; color: #475569;");
-    m_filterCombo = new QComboBox();
-    m_filterCombo->addItems({"全部考试", "CET-4", "CET-6", "考研"});
-    m_filterCombo->setMinimumWidth(110);
+    toolbar->setSpacing(10);
 
-    auto *sortLabel = new QLabel("排序：");
-    sortLabel->setStyleSheet("font-size: 13px; color: #475569;");
-    m_sortCombo = new QComboBox();
-    m_sortCombo->addItems({"按词数（多→少）", "按年份（新→旧）"});
-    m_sortCombo->setMinimumWidth(130);
-
+    auto *filterLabel = new QLabel("筛选");
+    filterLabel->setStyleSheet("font-size: 13px; color: #475569; font-weight: 600;");
     toolbar->addWidget(filterLabel);
-    toolbar->addWidget(m_filterCombo);
+
+    m_filterGroup = new QButtonGroup(this);
+    m_filterGroup->setExclusive(true);
+    QStringList filters = {"全部考试", "CET-4", "CET-6", "考研"};
+    const QString segStyle =
+        "QPushButton { background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; "
+        "border-radius:8px; padding:6px 14px; font-size:13px; }"
+        "QPushButton:checked { background:#0f6e56; color:#ffffff; border:1px solid #0f6e56; }";
+    for (int i = 0; i < filters.size(); ++i) {
+        auto *b = new QPushButton(filters[i]);
+        b->setCheckable(true);
+        b->setStyleSheet(segStyle);
+        m_filterGroup->addButton(b, i);
+        toolbar->addWidget(b);
+    }
+
+    auto *sortLabel = new QLabel("排序");
+    sortLabel->setStyleSheet("font-size: 13px; color: #475569; font-weight: 600;");
     toolbar->addWidget(sortLabel);
-    toolbar->addWidget(m_sortCombo);
+
+    m_sortBtn = new QPushButton();
+    m_sortBtn->setStyleSheet(
+        "QPushButton { background:#dbeafe; color:#1e3a8a; border:1px solid #185fa5; "
+        "border-radius:8px; padding:6px 14px; font-size:13px; font-weight:600; }");
+    toolbar->addWidget(m_sortBtn);
+
     toolbar->addStretch(1);
     rootLayout->addLayout(toolbar);
 
@@ -111,12 +128,17 @@ PageSentences::PageSentences(QWidget *parent) : QWidget(parent)
 
     // ===== 信号连接 =====
     connect(m_list, &QListWidget::itemClicked, this, &PageSentences::onSentenceSelected);
-    connect(m_filterCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
+    connect(m_filterGroup, QOverload<int>::of(&QButtonGroup::idClicked),
             this, &PageSentences::onFilterChanged);
-    connect(m_sortCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, &PageSentences::onFilterChanged);
+    connect(m_sortBtn, &QPushButton::clicked, this, [this]() {
+        m_sortByYear = !m_sortByYear;   // 单击切换排序维度
+        updateSortBtn();
+        saveView();
+        loadSentences();
+    });
 
-    // ===== 初次加载 =====
+    // ===== 初次加载（恢复上次筛选/排序）=====
+    loadView();
     loadSentences();
 }
 
@@ -127,7 +149,9 @@ void PageSentences::loadSentences()
     m_all = SentenceManager().getAllSentences();
 
     // 按考试类型过滤
-    QString filter = m_filterCombo->currentText();
+    int fi = m_filterGroup->checkedId();
+    if (fi < 0) fi = 0;
+    QString filter = m_filterGroup->button(fi)->text();
     QVector<Sentence> list;
     for (const auto &s : m_all) {
         if (filter == "全部考试" || s.examType == filter) {
@@ -135,8 +159,8 @@ void PageSentences::loadSentences()
         }
     }
 
-    // 排序：0=按词数降序，1=按年份降序
-    bool byWords = (m_sortCombo->currentIndex() == 0);
+    // 排序：按词数降序（默认）或按年份降序
+    bool byWords = !m_sortByYear;
     std::sort(list.begin(), list.end(), [byWords](const Sentence &a, const Sentence &b) {
         if (byWords) return a.wordCount > b.wordCount;
         return a.examYear > b.examYear;
@@ -177,7 +201,30 @@ void PageSentences::onSentenceSelected(QListWidgetItem *item)
 
 void PageSentences::onFilterChanged(int /*index*/)
 {
+    saveView();
     loadSentences();
+}
+
+void PageSentences::updateSortBtn()
+{
+    m_sortBtn->setText(m_sortByYear ? "↓ 按年份（新→旧）" : "↓ 按词数（多→少）");
+}
+
+void PageSentences::saveView()
+{
+    QSettings s("ZhengXiaoAn", "SmartVocab");
+    s.setValue("sentenceFilter", m_filterGroup->checkedId());
+    s.setValue("sentenceSortByYear", m_sortByYear);
+}
+
+void PageSentences::loadView()
+{
+    QSettings s("ZhengXiaoAn", "SmartVocab");
+    int f = s.value("sentenceFilter", 0).toInt();
+    if (f < 0 || f >= m_filterGroup->buttons().size()) f = 0;
+    m_filterGroup->button(f)->setChecked(true);
+    m_sortByYear = s.value("sentenceSortByYear", false).toBool();
+    updateSortBtn();
 }
 
 void PageSentences::showDetail(const Sentence &s)

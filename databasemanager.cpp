@@ -239,6 +239,21 @@ bool DataBaseManager::createTables()
                     "word_count INTEGER DEFAULT 0)");
     if (!ok) qDebug() << "创建长难句表失败：" << query.lastError().text();
 
+    // ===== 数据库迁移：旧版 rare_word → hard_word =====
+    // 检查是否存在 rare_word 列（旧版），若 hard_word 缺失则迁移
+    query.exec("PRAGMA table_info(sentences)");
+    bool hasRare = false, hasHard = false;
+    while (query.next()) {
+        QString col = query.value(1).toString();
+        if (col == "rare_word") hasRare = true;
+        if (col == "hard_word") hasHard = true;
+    }
+    if (hasRare && !hasHard) {
+        query.exec("ALTER TABLE sentences ADD COLUMN hard_word TEXT");
+        query.exec("UPDATE sentences SET hard_word = rare_word WHERE hard_word IS NULL");
+        qDebug() << "已将旧版 rare_word 迁移至 hard_word";
+    }
+
     qDebug() << "数据表创建完成";
 
     // ========== 自动导入默认词库 ==========
