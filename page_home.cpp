@@ -20,12 +20,13 @@
 #include <QDate>
 #include <QLineEdit>
 
-PageHome::PageHome(int userId, const QString &apiKey, QWidget *parent)
+PageHome::PageHome(int userId, const QString &userRole, const QString &apiKey, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::PageHome)
     , m_currentPage(1)
     , m_pageSize(10)
     , m_userId(userId)
+    , m_userRole(userRole)
     , m_viewMode(ViewMode::Table)
 {
     ui->setupUi(this);
@@ -78,6 +79,9 @@ PageHome::PageHome(int userId, const QString &apiKey, QWidget *parent)
 
     // ===== 页码跳转 =====
     connect(ui->jumpSpin, &QSpinBox::editingFinished, this, &PageHome::onJumpToPage);
+
+    // ===== 管理员按钮 =====
+    setupAdminButton();
 
     // ===== 刷新数据 =====
     refreshAll();
@@ -315,6 +319,40 @@ void PageHome::populateCards(const QVector<Word> &words)
         FlashCard *card = new FlashCard(word, ui->cardContainer);
         connect(card, &FlashCard::doubleClicked, this, &PageHome::onCardDoubleClicked);
         m_cardFlowLayout->addWidget(card);
+    }
+}
+
+// 设置管理员重置密码按钮
+// 如果当前用户是管理员，在打卡栏添加"重置密码"按钮
+void PageHome::setupAdminButton()
+{
+    if (m_userRole != "admin") return;
+
+    QPushButton *resetPwdBtn = new QPushButton("重置密码", this);
+    resetPwdBtn->setStyleSheet(
+        "QPushButton { background-color: #dc2626; color: #ffffff; border-radius: 8px; "
+        "padding: 7px 14px; font-size: 13px; font-weight: 600; }"
+        "QPushButton:hover { background-color: #b91c1c; }");
+
+    connect(resetPwdBtn, &QPushButton::clicked, this, &PageHome::onResetPasswordClicked);
+
+    // 找到 apiKeyEdit 所在的布局，在其后插入按钮
+    QHBoxLayout *checkinLayout = nullptr;
+    // 从 apiKeyEdit 向上查找 checkinLayout
+    QWidget *w = ui->apiKeyEdit->parentWidget();
+    while (w) {
+        checkinLayout = qobject_cast<QHBoxLayout*>(w->layout());
+        if (checkinLayout) {
+            // 在 importWordsBtn（最后一个）之前插入
+            int idx = checkinLayout->indexOf(ui->importWordsBtn);
+            if (idx >= 0) {
+                checkinLayout->insertWidget(idx, resetPwdBtn);
+            } else {
+                checkinLayout->addWidget(resetPwdBtn);
+            }
+            break;
+        }
+        w = w->parentWidget();
     }
 }
 

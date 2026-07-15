@@ -26,7 +26,7 @@ class PageHome : public QWidget
 {
     Q_OBJECT
 public:
-    explicit PageHome(int userId, const QString &apiKey, QWidget *parent = nullptr);
+    explicit PageHome(int userId, const QString &userRole, const QString &apiKey, QWidget *parent = nullptr);
     ~PageHome() override;
 
     // 刷新首页所有数据
@@ -55,12 +55,14 @@ private:
     void refreshStudyStats();
     void updateDateCard();
     void showWordDetail(int wordId);
+    void setupAdminButton();
 
     Ui::PageHome *ui;
     int m_currentPage;
     int m_pageSize;
     QString m_searchKeyword;
     int m_userId;
+    QString m_userRole;
     FlowLayout *m_cardFlowLayout;
     ViewMode m_viewMode;
 };
