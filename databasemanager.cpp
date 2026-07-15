@@ -180,9 +180,9 @@ bool DataBaseManager::createTables()
     qDebug() << "数据表创建完成";
 
     // ========== 自动导入默认词库 ==========
-    // 如果 words 表为空，自动导入 100.json 中的初始数据
+    // 如果 words 表为空或单词数量少于100，自动导入 100.json 中的初始数据
     query.exec("SELECT COUNT(*) FROM words");
-    if (query.next() && query.value(0).toInt() == 0) {
+    if (query.next() && query.value(0).toInt() < 100) {
         QString jsonPath = QCoreApplication::applicationDirPath() + "/100.json";
         QFile file(jsonPath);
         
@@ -202,6 +202,9 @@ bool DataBaseManager::createTables()
             if (doc.isArray()) {
                 QSqlDatabase db = QSqlDatabase::database();
                 db.transaction();
+
+                // 先清空旧数据（避免 UNIQUE 约束冲突）
+                query.exec("DELETE FROM words");
 
                 int count = 0;
                 for (const QJsonValue &val : doc.array()) {
