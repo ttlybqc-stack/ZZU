@@ -55,7 +55,6 @@ private:
     void refreshStudyStats();
     void updateDateCard();
     void showWordDetail(int wordId);
-    void setupAdminButton();
 
     Ui::PageHome *ui;
     int m_currentPage;

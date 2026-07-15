@@ -185,11 +185,14 @@ bool DataBaseManager::createTables()
     if (query.next() && query.value(0).toInt() == 0) {
         QString jsonPath = QCoreApplication::applicationDirPath() + "/100.json";
         QFile file(jsonPath);
+        
         if (!file.exists()) {
             jsonPath = QCoreApplication::applicationDirPath() + "/../100.json";
+            file.setFileName(jsonPath);
         }
         if (!file.exists()) {
             jsonPath = "D:/QT/xiaoxueqi791/100.json";
+            file.setFileName(jsonPath);
         }
 
         if (file.open(QIODevice::ReadOnly)) {

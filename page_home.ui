@@ -289,6 +289,26 @@ QPushButton:pressed {
       </spacer>
      </item>
      <item>
+      <widget class="QPushButton" name="resetPwdBtn">
+       <property name="text">
+        <string>重置密码</string>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-weight: 600;
+    font-size: 14px;
+}
+QPushButton:hover {
+    background-color: #b91c1c;
+}</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QPushButton" name="importWordsBtn">
        <property name="text">
         <string>导入词汇文件</string>
