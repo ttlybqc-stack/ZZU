@@ -72,13 +72,14 @@ void PageImport::onImportBtnClicked()
 
     // 检查导入结果
     if (count < 0) {
-        QMessageBox::warning(this, "导入失败", "文件格式不正确，或导入过程中出现错误。");
+        ui->statusLabel->setStyleSheet("font-size: 13px; color: #dc2626; padding-left: 4px;");
+        ui->statusLabel->setText("导入失败：文件格式不正确，或导入过程中出现错误。");
         return;
     }
 
-    // 提示导入成功
-    QMessageBox::information(this, "导入成功",
-                             QString("已成功导入 %1 个单词。").arg(count));
+    // 内联提示导入成功（不再弹模态框）
+    ui->statusLabel->setStyleSheet("font-size: 13px; color: #059669; padding-left: 4px;");
+    ui->statusLabel->setText(QString("已成功导入 %1 个单词。").arg(count));
 
     // 发出信号通知主窗口刷新
     emit importCompleted();
@@ -119,7 +120,8 @@ void PageImport::onExportBtnClicked()
 
     // 检查是否有可导出的单词
     if (words.isEmpty()) {
-        QMessageBox::warning(this, "导出失败", "没有可导出的单词。");
+        ui->statusLabel->setStyleSheet("font-size: 13px; color: #dc2626; padding-left: 4px;");
+        ui->statusLabel->setText("导出失败：没有可导出的单词。");
         return;
     }
 
@@ -160,7 +162,7 @@ void PageImport::onExportBtnClicked()
     doc.setHtml(html);
     doc.print(&printer);
 
-    // 提示导出成功
-    QMessageBox::information(this, "导出成功",
-                             QString("PDF 文件已导出到：\n%1").arg(filePath));
+    // 内联提示导出成功（不再弹模态框）
+    ui->statusLabel->setStyleSheet("font-size: 13px; color: #059669; padding-left: 4px;");
+    ui->statusLabel->setText(QString("PDF 已导出：%1").arg(filePath));
 }
