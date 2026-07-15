@@ -118,10 +118,10 @@ void PageStats::refresh()
 
     int totalWords = wm.getTotalWordCount();
     int learnedWords = wm.getLearnedWordCount(m_userId);
-    int checkinCount = um.getCheckinCount(m_userId);
+    int checkinCount = wm.getCheckinCount(m_userId);
     int favoritesCount = wm.getFavoriteCount(m_userId);
 
-    ui->totalValue->setText(QString::number(totalWords));
+    ui->totalWordsValue->setText(QString::number(totalWords));
     ui->learnedValue->setText(QString::number(learnedWords));
     ui->checkinValue->setText(QString::number(checkinCount));
     ui->favoritesValue->setText(QString::number(favoritesCount));
