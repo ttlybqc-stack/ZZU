@@ -207,3 +207,4 @@ void PageImport::onExportBtnClicked()
     // 内联提示导出成功（不再弹模态框）
     ui->statusLabel->setStyleSheet("font-size: 13px; color: #059669; padding-left: 4px;");
     ui->statusLabel->setText(QString("PDF 已导出：%1").arg(filePath));
+}
