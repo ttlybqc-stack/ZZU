@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>PageDev3</class>
+ <widget class="QWidget" name="PageDev3">
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>24</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <item>
+    <widget class="QLabel" name="dev3Title">
+     <property name="text"><string>🔧 待开发功能3</string></property>
+     <property name="styleSheet"><string notr="true">font-size: 24px; font-weight: 700; color: #1f2937;</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="dev3Placeholder">
+     <property name="text"><string>此功能待开发，可在此页面实现新功能。</string></property>
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+     <property name="styleSheet"><string notr="true">font-size: 16px; color: #9ca3af; margin-top: 80px;</string></property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

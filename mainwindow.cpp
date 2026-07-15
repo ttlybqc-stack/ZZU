@@ -3,6 +3,9 @@
 #include "page_home.h"
 #include "page_import.h"
 #include "page_words.h"
+#include "page_review.h"
+#include "page_stats.h"
+#include "page_dev.h"
 #include <QMessageBox>
 
 // ================================================================================
@@ -85,6 +88,39 @@ void MainWindow::init()
     ui->pageWords->setLayout(new QVBoxLayout);
     ui->pageWords->layout()->setContentsMargins(0, 0, 0, 0);
     ui->pageWords->layout()->addWidget(m_pageWords);
+
+    // 复习巩固页面
+    PageReview *pageReview = new PageReview(m_currentUser.id, QString(), this);
+    ui->pageReview->setLayout(new QVBoxLayout);
+    ui->pageReview->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageReview->layout()->addWidget(pageReview);
+
+    // 学习统计页面
+    PageStats *pageStats = new PageStats(m_currentUser.id, this);
+    ui->pageStats->setLayout(new QVBoxLayout);
+    ui->pageStats->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageStats->layout()->addWidget(pageStats);
+
+    // 待开发功能页面
+    PageDev1 *pageDev1 = new PageDev1(this);
+    ui->pageDev1->setLayout(new QVBoxLayout);
+    ui->pageDev1->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageDev1->layout()->addWidget(pageDev1);
+
+    PageDev2 *pageDev2 = new PageDev2(this);
+    ui->pageDev2->setLayout(new QVBoxLayout);
+    ui->pageDev2->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageDev2->layout()->addWidget(pageDev2);
+
+    PageDev3 *pageDev3 = new PageDev3(this);
+    ui->pageDev3->setLayout(new QVBoxLayout);
+    ui->pageDev3->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageDev3->layout()->addWidget(pageDev3);
+
+    PageDev4 *pageDev4 = new PageDev4(this);
+    ui->pageDev4->setLayout(new QVBoxLayout);
+    ui->pageDev4->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageDev4->layout()->addWidget(pageDev4);
 
     statusBar()->showMessage("点击表格中的单词行，可以查看单词详情。");
 }

@@ -3,39 +3,34 @@
  <class>PageReview</class>
  <widget class="QWidget" name="PageReview">
   <layout class="QVBoxLayout" name="verticalLayout">
-   <property name="leftMargin">
-    <number>24</number>
-   </property>
-   <property name="topMargin">
-    <number>24</number>
-   </property>
-   <property name="rightMargin">
-    <number>24</number>
-   </property>
-   <property name="bottomMargin">
-    <number>20</number>
-   </property>
+   <property name="leftMargin"><number>24</number></property>
+   <property name="topMargin"><number>24</number></property>
+   <property name="rightMargin"><number>24</number></property>
+   <property name="bottomMargin"><number>20</number></property>
+   <property name="spacing"><number>20</number></property>
    <item>
     <widget class="QLabel" name="reviewTitle">
-     <property name="text">
-      <string>🔄 复习巩固</string>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">font-size: 24px; font-weight: 700; color: #1f2937;</string>
-     </property>
+     <property name="text"><string>🔄 复习巩固</string></property>
+     <property name="styleSheet"><string notr="true">font-size: 24px; font-weight: 700; color: #1f2937;</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="reviewDesc">
+     <property name="text"><string>根据遗忘曲线智能复习已学单词，点击开始复习。</string></property>
+     <property name="styleSheet"><string notr="true">font-size: 14px; color: #6b7280;</string></property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QPushButton" name="startReviewBtn">
+     <property name="text"><string>🎯 开始复习</string></property>
+     <property name="styleSheet"><string notr="true">QPushButton { background-color: #2563eb; color: white; border: none; border-radius: 12px; padding: 14px 32px; font-size: 16px; font-weight: 600; } QPushButton:hover { background-color: #1d4ed8; }</string></property>
     </widget>
    </item>
    <item>
     <widget class="QLabel" name="reviewPlaceholder">
-     <property name="text">
-      <string>复习功能开发中……</string>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">font-size: 16px; color: #9ca3af; margin-top: 80px;</string>
-     </property>
+     <property name="text"><string>复习功能开发中……</string></property>
+     <property name="alignment"><set>Qt::AlignCenter</set></property>
+     <property name="styleSheet"><string notr="true">font-size: 16px; color: #9ca3af; margin-top: 60px;</string></property>
     </widget>
    </item>
   </layout>
