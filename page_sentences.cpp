@@ -145,11 +145,10 @@ void PageSentences::loadSentences()
     m_list->clear();
     for (const auto &s : list) {
         auto *item = new QListWidgetItem();
-        // 列表项展示：年份 类型 词数 + 句子预览
         QString preview = QString("[%1·%2·%3词] %4")
                               .arg(s.examYear, s.examType)
                               .arg(s.wordCount)
-                              .arg(s.en.length() > 50 ? (s.en.left(50) + "…") : s.en);
+                              .arg(s.hardWord.isEmpty() ? "-" : s.hardWord);
         item->setText(preview);
         item->setToolTip(s.en);
         item->setData(Qt::UserRole, s.id);

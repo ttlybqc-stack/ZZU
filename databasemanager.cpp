@@ -234,6 +234,7 @@ bool DataBaseManager::createTables()
                     "sentence_en TEXT NOT NULL,"
                     "sentence_cn TEXT,"
                     "grammar_analysis TEXT,"
+                    "hard_word TEXT,"
                     "is_long_difficult INTEGER DEFAULT 1,"
                     "word_count INTEGER DEFAULT 0)");
     if (!ok) qDebug() << "创建长难句表失败：" << query.lastError().text();
@@ -325,8 +326,8 @@ bool DataBaseManager::createTables()
                     int wc = en.split(" ", Qt::SkipEmptyParts).size();
                     query.prepare("INSERT INTO sentences "
                                   "(exam_year, exam_type, exam_paper, exam_section, "
-                                  "sentence_en, sentence_cn, grammar_analysis, is_long_difficult, word_count) "
-                                  "VALUES (:y, :t, :p, :s, :en, :cn, :g, 1, :wc)");
+                                  "sentence_en, sentence_cn, grammar_analysis, hard_word, is_long_difficult, word_count) "
+                                  "VALUES (:y, :t, :p, :s, :en, :cn, :g, :hw, 1, :wc)");
                     query.bindValue(":y", obj["year"].toString());
                     query.bindValue(":t", obj["type"].toString());
                     query.bindValue(":p", obj["paper"].toString());
@@ -334,6 +335,7 @@ bool DataBaseManager::createTables()
                     query.bindValue(":en", en);
                     query.bindValue(":cn", cn);
                     query.bindValue(":g", grammar);
+                    query.bindValue(":hw", obj["hard_word"].toString());
                     query.bindValue(":wc", wc);
                     if (query.exec()) count++;
                 }

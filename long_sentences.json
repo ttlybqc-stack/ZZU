@@ -4,6 +4,7 @@
     "type": "CET-6",
     "paper": "第1套",
     "section": "阅读理解",
+    "hard_word": "cognitive",
     "en": "The study, which tracked more than 4,000 older adults over a decade, found that those who maintained strong social connections were significantly less likely to experience cognitive decline.",
     "cn": "这项追踪了4000多名老年人长达十年的研究发现，那些保持紧密社会联系的人出现认知衰退的可能性明显更低。",
     "grammar": "主干：The study found that...（研究发现…）。which tracked... 为非限制性定语从句修饰 study；that 引导宾语从句，从句中 who maintained... 为定语从句修饰 those；be less likely to do 结构表“更不可能…”。"
@@ -13,6 +14,7 @@
     "type": "CET-6",
     "paper": "第1套",
     "section": "阅读理解",
+    "hard_word": "methodological",
     "en": "It is not the tools a scientist uses but how he uses them that makes him a scientist, for what distinguishes a professional from an amateur is not the possession of a certificate but the consistent application of methodological principles.",
     "cn": "造就科学家的不是他所使用的工具，而是他使用工具的方式，因为区分专业人士与业余者的不是拥有一纸证书，而是方法学原则的一贯运用。",
     "grammar": "主干：It is... that... 强调句，被强调部分为 not A but B 并列主语；for 引导原因状语从句，从句中 what 引导主语从句，表语为 not... but... 并列结构。"
@@ -22,6 +24,7 @@
     "type": "CET-4",
     "paper": "第1套",
     "section": "阅读理解",
+    "hard_word": "misinformation",
     "en": "Although the internet has made information more accessible than ever before, many people still struggle to distinguish reliable sources from misinformation that spreads rapidly through social media.",
     "cn": "尽管互联网让信息比以往任何时候都更容易获取，许多人仍难以将可靠来源与在社交媒体上迅速传播的虚假信息区分开来。",
     "grammar": "主干：many people still struggle to distinguish A from B（许多人仍难以区分A与B）。Although 引导让步状语从句；that spreads... 定语从句修饰 misinformation；through social media 介词短语作状语。"
@@ -31,6 +34,7 @@
     "type": "CET-6",
     "paper": "第2套",
     "section": "阅读理解",
+    "hard_word": "fundamental",
     "en": "What we consider as progress is often nothing more than the replacement of one set of problems with another, leaving us no closer to solving the fundamental issues that affect our lives.",
     "cn": "我们所认为的“进步”往往不过是用一套问题替换另一套问题，使我们在解决影响我们生活的根本性问题上毫无进展。",
     "grammar": "主干：What we consider... is often nothing more than the replacement...（我们所认为的…往往不过是…的替换）。What 引导主语从句；leaving... 现在分词作结果状语；that affect... 定语从句修饰 issues。"
@@ -40,6 +44,7 @@
     "type": "CET-4",
     "paper": "第2套",
     "section": "翻译",
+    "hard_word": "essential",
     "en": "The Chinese government has been making continuous efforts to improve the rural education system, believing that equal access to quality education is essential for the long-term development of the country.",
     "cn": "中国政府一直在持续努力改善农村教育体系，认为平等获得优质教育对国家的长远发展至关重要。",
     "grammar": "主干：The government has been making efforts to improve...（政府一直在努力改善…）。has been making 现在完成进行时强调持续；believing... 现在分词作伴随状语，其中 that 引导宾语从句。"
@@ -49,6 +54,7 @@
     "type": "考研",
     "paper": "第1套",
     "section": "阅读理解",
+    "hard_word": "exclusively",
     "en": "The claim that human beings are exclusively rational creatures has been repeatedly challenged by psychologists, who point out that a great deal of our decision-making is driven by emotion rather than logic.",
     "cn": "关于人类是唯一理性生物的说法已多次受到心理学家的质疑，他们指出我们大量的决策是由情感而非逻辑驱动的。",
     "grammar": "主干：The claim has been challenged by psychologists（这一说法已受到心理学家的质疑）。that 引导同位语从句解释 claim；who 引导非限制性定语从句修饰 psychologists；point out 后 that 引导宾语从句，其中 rather than 表“而非”。"
@@ -58,6 +64,7 @@
     "type": "CET-6",
     "paper": "第3套",
     "section": "阅读理解",
+    "hard_word": "fundamentally",
     "en": "Not until the middle of the 20th century did scientists realize that the carbon dioxide released by burning fossil fuels could fundamentally alter the planet's climate.",
     "cn": "直到20世纪中叶，科学家们才意识到燃烧化石燃料所释放的二氧化碳会从根本上改变地球的气候。",
     "grammar": "主干：Not until... did scientists realize that...（直到…科学家才意识到…）。Not until 置于句首引起部分倒装（did scientists realize）；that 引导宾语从句，其中 released... 过去分词作后置定语修饰二氧化碳；could alter 为从句谓语。"
@@ -67,6 +74,7 @@
     "type": "CET-4",
     "paper": "第3套",
     "section": "写作",
+    "hard_word": "constructive",
     "en": "If young people are to play a constructive role in society, they must be equipped not only with professional skills but also with the critical thinking necessary to navigate an increasingly complex world.",
     "cn": "如果年轻人要在社会中发挥建设性作用，他们不仅必须具备专业技能，还必须具备在日益复杂的世界中前行所需的批判性思维。",
     "grammar": "主干：they must be equipped with A and B（他们必须具备A和B）。If 引导条件状语从句，其中 are to do 表“打算/应该”；not only... but also... 连接并列宾语；necessary to... 不定式作后置定语修饰 thinking。"
@@ -76,6 +84,7 @@
     "type": "CET-6",
     "paper": "第1套",
     "section": "阅读理解",
+    "hard_word": "discourse",
     "en": "The phenomenon, whereby individuals prefer information that confirms their existing beliefs, has been identified as a major obstacle to rational public discourse in the digital age.",
     "cn": "这种现象——即个体偏好证实其既有信念的信息——已被认定为数字时代理性公共讨论的一大障碍。",
     "grammar": "主干：The phenomenon has been identified as an obstacle（这一现象被认定为一种障碍）。whereby 引导定语从句修饰 phenomenon（相当于 by which）；that confirms... 定语从句修饰 information；to rational... 介词短语作后置定语修饰 obstacle。"
@@ -85,6 +94,7 @@
     "type": "考研",
     "paper": "第2套",
     "section": "阅读理解",
+    "hard_word": "craftsmanship",
     "en": "Rather than viewing technology as a threat to traditional craftsmanship, we should recognize that it can serve as a powerful tool enabling artisans to preserve and extend their heritage in novel ways.",
     "cn": "我们不应将技术视为对传统工艺的威胁，而应认识到它可以作为一种有力工具，使工匠能以新颖方式保护和延展他们的遗产。",
     "grammar": "主干：we should recognize that...（我们应认识到…）。Rather than doing... 作状语表“而非”；that 引导宾语从句，从句中 enabling... 现在分词作后置定语修饰 tool；to preserve... 不定式作目的状语。"
@@ -94,6 +104,7 @@
     "type": "CET-4",
     "paper": "第1套",
     "section": "阅读理解",
+    "hard_word": "relocate",
     "en": "Because the cost of living in cities continues to rise faster than wages, an increasing number of young workers are choosing to relocate to smaller towns where the quality of life is higher and the pace is slower.",
     "cn": "由于城市生活成本的上升速度持续快于工资增长，越来越多年轻上班族选择迁往生活质量更高、节奏更慢的小城镇。",
     "grammar": "主干：an increasing number of young workers are choosing to relocate（越来越多年轻上班族选择迁居）。Because 引导原因状语从句，其中 faster than 比较结构；where 引导定语从句修饰 towns，从句为 and 连接的并列句。"
@@ -103,6 +114,7 @@
     "type": "考研",
     "paper": "第1套",
     "section": "翻译",
+    "hard_word": "inevitably",
     "en": "Historians caution that the narratives we construct about the past are inevitably shaped by the concerns of the present, and therefore can never be entirely objective.",
     "cn": "历史学家警告说，我们关于过去所构建的叙事不可避免地受到当下关切的塑造，因此永远不可能完全客观。",
     "grammar": "主干：Historians caution that...（历史学家警告…）。that 引导宾语从句，从句中 we construct... 定语从句修饰 narratives（省略关系词）；are shaped by 被动语态；and therefore 连接并列谓语。"
@@ -112,6 +124,7 @@
     "type": "CET-6",
     "paper": "第2套",
     "section": "阅读理解",
+    "hard_word": "biodiversity",
     "en": "What makes the current biodiversity crisis particularly alarming is that it is occurring at a rate unprecedented in human history, driven largely by habitat destruction and climate change.",
     "cn": "使当前生物多样性危机尤其令人警觉的是，它正以人类历史上前所未有的速度发生，而这主要由栖息地破坏和气候变化所驱动。",
     "grammar": "主干：What makes... is that...（使…尤为警觉的是…）。What 引导主语从句；that 引导表语从句，其中 unprecedented... 为后置定语；driven... 过去分词作状语表被动原因。"
@@ -121,6 +134,7 @@
     "type": "CET-4",
     "paper": "第1套",
     "section": "写作",
+    "hard_word": "lifelong",
     "en": "Only by cultivating a habit of lifelong learning can individuals hope to remain relevant in a job market that is being transformed beyond recognition by automation and artificial intelligence.",
     "cn": "唯有培养终身学习的习惯，个人才有希望在一个正被自动化与人工智能彻底改变、面目全非的就业市场中保持竞争力。",
     "grammar": "主干：Only by... can individuals hope to remain relevant（唯有…个人才能希望保持竞争力）。Only by 介词短语置于句首引起部分倒装（can individuals hope）；that 引导定语从句修饰 market，其中 being transformed... 现在分词被动作后置定语。"
@@ -130,6 +144,7 @@
     "type": "CET-6",
     "paper": "第1套",
     "section": "阅读理解",
+    "hard_word": "disproportionate",
     "en": "There is a growing consensus among economists that the benefits of free trade, while substantial, have not been distributed evenly, leaving certain communities to bear a disproportionate share of the costs.",
     "cn": "经济学家之间日益形成一种共识：自由贸易的益处虽然巨大，却并未被平均分配，致使某些社群不成比例地承担了过多成本。",
     "grammar": "主干：There is a consensus that...（存在一种共识…）。among economists 作状语；that 引导同位语从句解释 consensus，从句中 while substantial 为让步状语；leaving... 现在分词作结果状语。"
@@ -139,6 +154,7 @@
     "type": "考研",
     "paper": "第1套",
     "section": "阅读理解",
+    "hard_word": "visionary",
     "en": "The reluctance of established institutions to embrace change, combined with a shortage of visionary leadership, explains why so many once-dominant companies have vanished from the marketplace.",
     "cn": "既有机构不愿拥抱变革，再加上缺乏有远见的领导，这解释了为何许多曾经主导市场的公司已从市场上消失。",
     "grammar": "主干：The reluctance..., combined with a shortage..., explains why...（不愿变革，加之缺乏…，解释了为何…）。of established institutions to embrace change 作后置定语修饰 reluctance；combined with... 过去分词短语作附加主语；why 引导宾语从句。"
