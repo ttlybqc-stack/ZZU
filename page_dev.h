@@ -16,7 +16,8 @@ QT_END_NAMESPACE
 class QListWidget;
 class QListWidgetItem;
 class QLabel;
-class QComboBox;
+class QPushButton;
+class QButtonGroup;
 
 class PageDev1 : public QWidget {
     Q_OBJECT
@@ -67,9 +68,14 @@ private:
     QLabel *m_detailEn = nullptr;
     QLabel *m_detailCn = nullptr;
     QLabel *m_detailGrammar = nullptr;
-    QComboBox *m_filterCombo = nullptr;
-    QComboBox *m_sortCombo = nullptr;
+    QButtonGroup *m_filterGroup = nullptr;
+    QPushButton *m_sortBtn = nullptr;
+    bool m_sortByYear = false;
     QVector<Sentence> m_all;
+
+    void updateSortBtn();
+    void saveSentenceView();
+    void loadSentenceView();
 };
 
 #endif // PAGE_DEV_H

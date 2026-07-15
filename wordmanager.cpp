@@ -287,6 +287,18 @@ int WordManager::getSearchCount(const QString &keyword)
     return 0;
 }
 
+// 获取词库中所有不重复的等级标签（用于筛选器动态生成）
+// 返回值：去重后的 tag 列表（已按字母序排序，排除空值）
+QVector<QString> WordManager::getDistinctTags()
+{
+    QVector<QString> tags;
+    QSqlQuery query("SELECT DISTINCT tag FROM words WHERE tag IS NOT NULL AND tag <> '' ORDER BY tag");
+    while (query.next()) {
+        tags.append(query.value(0).toString());
+    }
+    return tags;
+}
+
 // 获取分页单词列表（无搜索条件）
 // 参数：
 //   offset — 起始偏移量（从 0 开始）

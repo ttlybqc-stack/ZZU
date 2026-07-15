@@ -60,6 +60,10 @@ public:
     // 返回值：匹配的单词数量
     int getSearchCount(const QString &keyword);
 
+    // 获取词库中所有不重复的等级标签（用于筛选器动态生成）
+    // 返回值：去重后的 tag 列表（已按字母序排序，排除空值）
+    QVector<QString> getDistinctTags();
+
     // ========== 分页查询 ==========
 
     // 获取分页单词列表

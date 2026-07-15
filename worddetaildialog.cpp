@@ -58,7 +58,7 @@ void WordDetailDialog::setupUI()
 {
     // 设置弹窗标题和固定尺寸
     setWindowTitle("单词详情");
-    setFixedSize(640, 420);
+    setFixedSize(640, 470);
 
     // 创建主布局
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
@@ -108,24 +108,24 @@ void WordDetailDialog::setupUI()
     });
 
     // ---- 正面提示 ----
-    m_hintLabel = new QLabel("点击「翻转卡片」查看释义", detailCard);
+    m_hintLabel = new QLabel("下方为释义；点「隐藏释义」可自测记忆", detailCard);
     m_hintLabel->setObjectName("infoLabel");
     m_hintLabel->setAlignment(Qt::AlignCenter);
 
-    // ---- 反面：释义标题（默认隐藏） ----
+    // ---- 反面：释义标题（详情对话框默认直接显示释义） ----
     m_meaningTitleLabel = new QLabel("中文释义", detailCard);
     m_meaningTitleLabel->setObjectName("meaningTitleLabel");
     m_meaningTitleLabel->setAlignment(Qt::AlignCenter);
-    m_meaningTitleLabel->setVisible(false);  // 默认隐藏，翻转后显示
+    m_meaningTitleLabel->setVisible(true);  // 详情默认显示释义
 
-    // ---- 反面：释义正文（默认隐藏） ----
+    // ---- 反面：释义正文（默认显示） ----
     m_meaningLabel = new QLabel(m_word.meaning, detailCard);
     m_meaningLabel->setObjectName("meaningCardLabel");
     m_meaningLabel->setAlignment(Qt::AlignCenter);
     m_meaningLabel->setWordWrap(true);       // 自动换行
-    m_meaningLabel->setVisible(false);       // 默认隐藏，翻转后显示
+    m_meaningLabel->setVisible(true);        // 默认显示释义
 
-    // ---- 反面：等级 + 编号信息（默认隐藏） ----
+    // ---- 反面：等级 + 编号信息（默认显示） ----
     m_meaningMetaLabel = new QLabel(
         QString("等级：%1    编号：%2")
             .arg(m_word.tag.isEmpty() ? "暂无" : m_word.tag)  // 显示等级标签
@@ -133,10 +133,10 @@ void WordDetailDialog::setupUI()
         detailCard);
     m_meaningMetaLabel->setObjectName("meaningMetaLabel");
     m_meaningMetaLabel->setAlignment(Qt::AlignCenter);
-    m_meaningMetaLabel->setVisible(false);  // 默认隐藏，翻转后显示
+    m_meaningMetaLabel->setVisible(true);  // 默认显示
 
-    // ---- 翻转按钮 ----
-    m_flipBtn = new QPushButton("翻转以获得释义详解", detailCard);
+    // ---- 翻转按钮（用于隐藏/显示释义，自测用） ----
+    m_flipBtn = new QPushButton("隐藏释义", detailCard);
     m_flipBtn->setObjectName("flipBtn");
     connect(m_flipBtn, &QPushButton::clicked, this, &WordDetailDialog::onFlipClicked);
 
@@ -402,22 +402,19 @@ void WordDetailDialog::applyStyle()
 // ================================================================================
 
 // 翻转卡片事件
-// 行为：切换卡片正反面，显示/隐藏释义区域
+// 行为：切换释义区域的显示/隐藏（单词与音标始终可见，符合"详情即所见"）
 void WordDetailDialog::onFlipClicked()
 {
     // 获取当前释义显示状态（取反）
     bool showMeaning = !m_meaningLabel->isVisible();
 
-    // 切换正反面控件可见性
-    m_wordTitleLabel->setVisible(!showMeaning);    // 单词标题：正面显示，反面隐藏
-    m_phoneticLabel->setVisible(!showMeaning);     // 音标：正面显示，反面隐藏
-    m_hintLabel->setVisible(!showMeaning);         // 提示文字：正面显示，反面隐藏
-    m_meaningTitleLabel->setVisible(showMeaning);  // 释义标题：反面显示，正面隐藏
-    m_meaningLabel->setVisible(showMeaning);       // 释义内容：反面显示，正面隐藏
-    m_meaningMetaLabel->setVisible(showMeaning);   // 等级/编号：反面显示，正面隐藏
+    // 仅切换释义区域，单词标题与音标保持常显
+    m_meaningTitleLabel->setVisible(showMeaning);  // 释义标题
+    m_meaningLabel->setVisible(showMeaning);       // 释义内容
+    m_meaningMetaLabel->setVisible(showMeaning);   // 等级/编号
 
     // 更新翻转按钮文字
-    m_flipBtn->setText(showMeaning ? "翻转回单词" : "翻转以获得释义详解");
+    m_flipBtn->setText(showMeaning ? "隐藏释义" : "显示释义");
 }
 
 // AI 生成例句事件
