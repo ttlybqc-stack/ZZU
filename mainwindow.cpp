@@ -5,6 +5,8 @@
 #include "page_words.h"
 #include "page_quiz.h"
 #include "page_review.h"
+#include "page_stats.h"
+#include "page_dev.h"
 #include <QMessageBox>
 
 // ================================================================================
@@ -95,11 +97,33 @@ void MainWindow::init()
     ui->pageReview->layout()->setContentsMargins(0, 0, 0, 0);
     ui->pageReview->layout()->addWidget(m_pageReview);
 
+    // 学习统计页面
+    m_pageStats = new PageStats(this);
+    ui->pageStats->setLayout(new QVBoxLayout);
+    ui->pageStats->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageStats->layout()->addWidget(m_pageStats);
+
     // 单词测试页面
     m_pageQuiz = new PageQuiz(m_currentUser.id, this);
     ui->pageDev1->setLayout(new QVBoxLayout);
     ui->pageDev1->layout()->setContentsMargins(0, 0, 0, 0);
     ui->pageDev1->layout()->addWidget(m_pageQuiz);
+
+    // 待开发功能页面
+    m_pageDev2 = new PageDev("🔧 待开发功能2", this);
+    ui->pageDev2->setLayout(new QVBoxLayout);
+    ui->pageDev2->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageDev2->layout()->addWidget(m_pageDev2);
+
+    m_pageDev3 = new PageDev("🔧 待开发功能3", this);
+    ui->pageDev3->setLayout(new QVBoxLayout);
+    ui->pageDev3->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageDev3->layout()->addWidget(m_pageDev3);
+
+    m_pageDev4 = new PageDev("🔧 待开发功能4", this);
+    ui->pageDev4->setLayout(new QVBoxLayout);
+    ui->pageDev4->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageDev4->layout()->addWidget(m_pageDev4);
 
     statusBar()->showMessage("点击表格中的单词行，可以查看单词详情。");
 }
@@ -227,7 +251,8 @@ void MainWindow::applyMainStyle()
 
         QPushButton#navHomeBtn, QPushButton#navReviewBtn,
         QPushButton#navWordsBtn, QPushButton#navImportBtn,
-        QPushButton#navStatsBtn, QPushButton#navDev1Btn {
+        QPushButton#navStatsBtn, QPushButton#navDev1Btn,
+        QPushButton#navDev2Btn, QPushButton#navDev3Btn, QPushButton#navDev4Btn {
             background-color: transparent;
             color: #475569;
             border: none;
@@ -239,13 +264,15 @@ void MainWindow::applyMainStyle()
         }
         QPushButton#navHomeBtn:hover, QPushButton#navReviewBtn:hover,
         QPushButton#navWordsBtn:hover, QPushButton#navImportBtn:hover,
-        QPushButton#navStatsBtn:hover, QPushButton#navDev1Btn:hover {
+        QPushButton#navStatsBtn:hover, QPushButton#navDev1Btn:hover,
+        QPushButton#navDev2Btn:hover, QPushButton#navDev3Btn:hover, QPushButton#navDev4Btn:hover {
             background-color: #eef4ff;
             color: #1d4ed8;
         }
         QPushButton#navHomeBtn:checked, QPushButton#navReviewBtn:checked,
         QPushButton#navWordsBtn:checked, QPushButton#navImportBtn:checked,
-        QPushButton#navStatsBtn:checked, QPushButton#navDev1Btn:checked {
+        QPushButton#navStatsBtn:checked, QPushButton#navDev1Btn:checked,
+        QPushButton#navDev2Btn:checked, QPushButton#navDev3Btn:checked, QPushButton#navDev4Btn:checked {
             background-color: #2563eb;
             color: #ffffff;
         }

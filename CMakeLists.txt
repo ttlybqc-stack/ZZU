@@ -29,7 +29,11 @@ set(PROJECT_SOURCES
         page_review.cpp
         page_review.h
         page_review.ui
+        page_stats.cpp
+        page_stats.h
         page_stats.ui
+        page_dev.cpp
+        page_dev.h
         reviewdialog.cpp
         reviewdialog.h
         # ===== 公共服务 =====
