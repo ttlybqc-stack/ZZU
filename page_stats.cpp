@@ -2,19 +2,115 @@
 #include "./ui_page_stats.h"
 #include "wordmanager.h"
 #include "usermanager.h"
+#include <QVBoxLayout>
 
 PageStats::PageStats(int userId, QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::PageStats)
     , m_userId(userId)
+    , m_wordCountChart(nullptr)
+    , m_wordCountChartView(nullptr)
+    , m_studySeries(nullptr)
+    , m_reviewSeries(nullptr)
+    , m_wordCountYAxis(nullptr)
+    , m_wordCountXAxis(nullptr)
+    , m_durationChart(nullptr)
+    , m_durationChartView(nullptr)
+    , m_durationSeries(nullptr)
+    , m_durationYAxis(nullptr)
+    , m_durationXAxis(nullptr)
 {
     ui->setupUi(this);
+    setupCharts();
     refresh();
+
+    connect(ui->wordCountWeekBtn, &QPushButton::clicked, this, &PageStats::onWordCountWeekBtnClicked);
+    connect(ui->wordCountMonthBtn, &QPushButton::clicked, this, &PageStats::onWordCountMonthBtnClicked);
+    connect(ui->durationWeekBtn, &QPushButton::clicked, this, &PageStats::onDurationWeekBtnClicked);
+    connect(ui->durationMonthBtn, &QPushButton::clicked, this, &PageStats::onDurationMonthBtnClicked);
 }
 
 PageStats::~PageStats()
 {
     delete ui;
+}
+
+void PageStats::setupCharts()
+{
+    // ==================== 单词学习量图表 ====================
+    m_wordCountChart = new QChart();
+    m_wordCountChart->setTitle("");
+    m_wordCountChart->legend()->setVisible(true);
+    m_wordCountChart->legend()->setAlignment(Qt::AlignBottom);
+
+    m_studySeries = new QLineSeries();
+    m_studySeries->setName("学习");
+    QPen studyPen(QColor("#2563eb"));
+    studyPen.setWidth(2);
+    m_studySeries->setPen(studyPen);
+
+    m_reviewSeries = new QLineSeries();
+    m_reviewSeries->setName("复习");
+    QPen reviewPen(QColor("#f59e0b"));
+    reviewPen.setWidth(2);
+    m_reviewSeries->setPen(reviewPen);
+
+    m_wordCountChart->addSeries(m_studySeries);
+    m_wordCountChart->addSeries(m_reviewSeries);
+
+    m_wordCountXAxis = new QBarCategoryAxis();
+    m_wordCountChart->addAxis(m_wordCountXAxis, Qt::AlignBottom);
+
+    m_wordCountYAxis = new QValueAxis();
+    m_wordCountYAxis->setLabelFormat("%d");
+    m_wordCountYAxis->setTitleText("单词数");
+    m_wordCountChart->addAxis(m_wordCountYAxis, Qt::AlignLeft);
+
+    m_studySeries->attachAxis(m_wordCountXAxis);
+    m_studySeries->attachAxis(m_wordCountYAxis);
+    m_reviewSeries->attachAxis(m_wordCountXAxis);
+    m_reviewSeries->attachAxis(m_wordCountYAxis);
+
+    m_wordCountChartView = new QChartView(m_wordCountChart);
+    m_wordCountChartView->setRenderHint(QPainter::Antialiasing);
+    m_wordCountChartView->setBackgroundBrush(QColor("#ffffff"));
+
+    QVBoxLayout *wordCountLayout = new QVBoxLayout(ui->wordCountChartContainer);
+    wordCountLayout->setContentsMargins(0, 0, 0, 0);
+    wordCountLayout->addWidget(m_wordCountChartView);
+
+    // ==================== 学习时长图表 ====================
+    m_durationChart = new QChart();
+    m_durationChart->setTitle("");
+    m_durationChart->legend()->setVisible(true);
+    m_durationChart->legend()->setAlignment(Qt::AlignBottom);
+
+    m_durationSeries = new QLineSeries();
+    m_durationSeries->setName("学习时长");
+    QPen durationPen(QColor("#8b5cf6"));
+    durationPen.setWidth(2);
+    m_durationSeries->setPen(durationPen);
+
+    m_durationChart->addSeries(m_durationSeries);
+
+    m_durationXAxis = new QBarCategoryAxis();
+    m_durationChart->addAxis(m_durationXAxis, Qt::AlignBottom);
+
+    m_durationYAxis = new QValueAxis();
+    m_durationYAxis->setLabelFormat("%d");
+    m_durationYAxis->setTitleText("分钟");
+    m_durationChart->addAxis(m_durationYAxis, Qt::AlignLeft);
+
+    m_durationSeries->attachAxis(m_durationXAxis);
+    m_durationSeries->attachAxis(m_durationYAxis);
+
+    m_durationChartView = new QChartView(m_durationChart);
+    m_durationChartView->setRenderHint(QPainter::Antialiasing);
+    m_durationChartView->setBackgroundBrush(QColor("#ffffff"));
+
+    QVBoxLayout *durationLayout = new QVBoxLayout(ui->durationChartContainer);
+    durationLayout->setContentsMargins(0, 0, 0, 0);
+    durationLayout->addWidget(m_durationChartView);
 }
 
 void PageStats::refresh()
@@ -31,4 +127,147 @@ void PageStats::refresh()
     ui->learnedValue->setText(QString::number(learnedWords));
     ui->checkinValue->setText(QString::number(checkinCount));
     ui->favoritesValue->setText(QString::number(favoritesCount));
+
+    updateWordCountChart(7);
+    updateDurationChart(7);
+}
+
+void PageStats::updateWordCountChart(int days)
+{
+    UserManager um;
+
+    QMap<QString, int> studyCounts = um.getDailyStudyCount(m_userId, days, 0);
+    QMap<QString, int> reviewCounts = um.getDailyStudyCount(m_userId, days, 1);
+
+    m_studySeries->clear();
+    m_reviewSeries->clear();
+
+    QStringList categories;
+    QStringList dateKeys = studyCounts.keys();
+    int index = 0;
+
+    if (days <= 7) {
+        // 周视图：每天一个数据点
+        for (const QString &date : dateKeys) {
+            categories.append(date);
+            m_studySeries->append(index, studyCounts[date]);
+            m_reviewSeries->append(index, reviewCounts.value(date, 0));
+            index++;
+        }
+    } else {
+        // 月视图：每7天合并为一个数据点
+        int chunkSize = 7;
+        int totalDays = dateKeys.size();
+        int chunkIndex = 0;
+        for (int start = 0; start < totalDays; start += chunkSize) {
+            int end = qMin(start + chunkSize - 1, totalDays - 1);
+            QString label = dateKeys[start] + "~" + dateKeys[end];
+
+            int studySum = 0, reviewSum = 0;
+            for (int i = start; i <= end; ++i) {
+                studySum += studyCounts.value(dateKeys[i], 0);
+                reviewSum += reviewCounts.value(dateKeys[i], 0);
+            }
+
+            categories.append(label);
+            m_studySeries->append(chunkIndex, studySum);
+            m_reviewSeries->append(chunkIndex, reviewSum);
+            chunkIndex++;
+        }
+    }
+
+    m_wordCountXAxis->clear();
+    m_wordCountXAxis->append(categories);
+
+    int maxCount = 0;
+    for (int i = 0; i < m_studySeries->count(); ++i) {
+        if (m_studySeries->at(i).y() > maxCount) maxCount = (int)m_studySeries->at(i).y();
+    }
+    for (int i = 0; i < m_reviewSeries->count(); ++i) {
+        if (m_reviewSeries->at(i).y() > maxCount) maxCount = (int)m_reviewSeries->at(i).y();
+    }
+
+    m_wordCountYAxis->setRange(0, qMax(maxCount + 2, 5));
+    m_wordCountChart->update();
+}
+
+void PageStats::updateDurationChart(int days)
+{
+    UserManager um;
+
+    QMap<QString, int> durations = um.getDailyStudyDuration(m_userId, days);
+
+    m_durationSeries->clear();
+
+    QStringList categories;
+    QStringList dateKeys = durations.keys();
+    int index = 0;
+
+    if (days <= 7) {
+        // 周视图：每天一个数据点
+        for (const QString &date : dateKeys) {
+            categories.append(date);
+            int minutes = durations[date] / 60;
+            m_durationSeries->append(index, minutes);
+            index++;
+        }
+    } else {
+        // 月视图：每7天合并为一个数据点
+        int chunkSize = 7;
+        int totalDays = dateKeys.size();
+        int chunkIndex = 0;
+        for (int start = 0; start < totalDays; start += chunkSize) {
+            int end = qMin(start + chunkSize - 1, totalDays - 1);
+            QString label = dateKeys[start] + "~" + dateKeys[end];
+
+            int durationSum = 0;
+            for (int i = start; i <= end; ++i) {
+                durationSum += durations.value(dateKeys[i], 0);
+            }
+
+            categories.append(label);
+            m_durationSeries->append(chunkIndex, durationSum / 60);
+            chunkIndex++;
+        }
+    }
+
+    m_durationXAxis->clear();
+    m_durationXAxis->append(categories);
+
+    int maxMinutes = 0;
+    for (int i = 0; i < m_durationSeries->count(); ++i) {
+        int minutes = (int)m_durationSeries->at(i).y();
+        if (minutes > maxMinutes) maxMinutes = minutes;
+    }
+
+    m_durationYAxis->setRange(0, qMax(maxMinutes + 5, 10));
+    m_durationChart->update();
+}
+
+void PageStats::onWordCountWeekBtnClicked()
+{
+    ui->wordCountWeekBtn->setChecked(true);
+    ui->wordCountMonthBtn->setChecked(false);
+    updateWordCountChart(7);
+}
+
+void PageStats::onWordCountMonthBtnClicked()
+{
+    ui->wordCountWeekBtn->setChecked(false);
+    ui->wordCountMonthBtn->setChecked(true);
+    updateWordCountChart(30);
+}
+
+void PageStats::onDurationWeekBtnClicked()
+{
+    ui->durationWeekBtn->setChecked(true);
+    ui->durationMonthBtn->setChecked(false);
+    updateDurationChart(7);
+}
+
+void PageStats::onDurationMonthBtnClicked()
+{
+    ui->durationWeekBtn->setChecked(false);
+    ui->durationMonthBtn->setChecked(true);
+    updateDurationChart(30);
 }

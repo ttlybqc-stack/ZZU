@@ -247,14 +247,14 @@ void PageHome::onTableCellClicked(int row, int column)
     QTableWidgetItem *idItem = ui->tableWidget->item(row, 0);
     if (!idItem) return;
     int id = idItem->text().toInt();
-    WordDetailDialog dlg(id, m_userId, ui->apiKeyEdit->text(), this);
+    WordDetailDialog dlg(id, m_userId, ui->apiKeyEdit->text(), 0, this);
     dlg.exec();
     refreshStudyStats();
 }
 
 void PageHome::showWordDetail(int wordId)
 {
-    WordDetailDialog dlg(wordId, m_userId, ui->apiKeyEdit->text(), this);
+    WordDetailDialog dlg(wordId, m_userId, ui->apiKeyEdit->text(), 0, this);
     dlg.exec();
     refreshStudyStats();
 }
@@ -309,7 +309,7 @@ void PageHome::onToggleView()
 
 void PageHome::onCardDoubleClicked(int wordId)
 {
-    WordDetailDialog dlg(wordId, m_userId, ui->apiKeyEdit->text(), this);
+    WordDetailDialog dlg(wordId, m_userId, ui->apiKeyEdit->text(), 0, this);
     dlg.exec();
     refreshStudyStats();
 }

@@ -25,11 +25,50 @@ PageImport::PageImport(int userId, QWidget *parent)
             this, &PageImport::onImportBtnClicked);
     connect(ui->exportBtn, &QPushButton::clicked,
             this, &PageImport::onExportBtnClicked);
+
+    // 绑定导出选项切换事件（更新统计数据）
+    connect(ui->exportAllBtn, &QRadioButton::toggled,
+            this, &PageImport::onExportOptionChanged);
+    connect(ui->exportFavoritesBtn, &QRadioButton::toggled,
+            this, &PageImport::onExportOptionChanged);
+
+    // 初始刷新统计数据
+    refresh();
 }
 
 PageImport::~PageImport()
 {
     delete ui;
+}
+
+// ============================================================
+// 刷新导出统计数据
+// ============================================================
+void PageImport::refresh()
+{
+    WordManager wm;
+    UserManager um;
+
+    int totalWords = wm.getWordCount();
+    int favoritesCount = um.getFavoriteWords(m_userId).size();
+
+    ui->statTotalValue->setText(QString::number(totalWords));
+    ui->statFavValue->setText(QString::number(favoritesCount));
+
+    // 根据当前选中的导出范围更新"待导出"数量
+    if (ui->exportAllBtn->isChecked()) {
+        ui->statExportValue->setText(QString::number(totalWords));
+    } else {
+        ui->statExportValue->setText(QString::number(favoritesCount));
+    }
+}
+
+// ============================================================
+// 导出范围切换时更新统计数据
+// ============================================================
+void PageImport::onExportOptionChanged()
+{
+    refresh();
 }
 
 // ============================================================
@@ -75,6 +114,9 @@ void PageImport::onImportBtnClicked()
         QMessageBox::warning(this, "导入失败", "文件格式不正确，或导入过程中出现错误。");
         return;
     }
+
+    // 刷新统计数据
+    refresh();
 
     // 提示导入成功
     QMessageBox::information(this, "导入成功",

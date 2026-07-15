@@ -28,6 +28,6 @@ void PageReview::onStartReview()
 
 void PageReview::onWordClicked(int wordId)
 {
-    WordDetailDialog dlg(wordId, m_userId, m_apiKey, this);
+    WordDetailDialog dlg(wordId, m_userId, m_apiKey, 1, this);
     dlg.exec();
 }

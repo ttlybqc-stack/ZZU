@@ -97,7 +97,7 @@ void PageWords::onWordsTableCellClicked(int row, int column)
     if (!idItem) return;
 
     int id = idItem->text().toInt();
-    WordDetailDialog dlg(id, m_userId, m_apiKey, this);
+    WordDetailDialog dlg(id, m_userId, m_apiKey, 0, this);
     dlg.exec();
     refreshWordsPage();
 }

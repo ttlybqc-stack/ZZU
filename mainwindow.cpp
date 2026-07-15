@@ -284,6 +284,9 @@ void MainWindow::onNavButtonClicked(int index)
     if (index == 2) {
         m_pageWords->refreshWordsPage();
     }
+    if (index == 3) {
+        m_pageImport->refresh();
+    }
 }
 
 // ================================================================================

@@ -154,19 +154,27 @@ bool DataBaseManager::createTables()
 
     // ========== 5. 创建学习记录表 study_log ==========
     // 字段说明：
-    //   id         — 自增主键
-    //   user_id    — 用户ID
-    //   word_id    — 单词ID（外键关联 words 表）
-    //   is_known   — 是否认识（0=不认识，1=认识）
-    //   study_time — 学习时间戳（自动记录当前时间）
+    //   id          — 自增主键
+    //   user_id     — 用户ID
+    //   word_id     — 单词ID（外键关联 words 表）
+    //   is_known    — 是否认识（0=不认识，1=认识）
+    //   study_type  — 学习类型（0=学习，1=复习）
+    //   duration    — 学习时长（秒）
+    //   study_time  — 学习时间戳（自动记录当前时间）
     ok = query.exec("CREATE TABLE IF NOT EXISTS study_log ("
                     "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                     "user_id INTEGER NOT NULL,"
                     "word_id INTEGER NOT NULL,"
                     "is_known INTEGER NOT NULL,"
+                    "study_type INTEGER DEFAULT 0,"
+                    "duration INTEGER DEFAULT 0,"
                     "study_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,"
                     "FOREIGN KEY(word_id) REFERENCES words(id))");
     if (!ok) qDebug() << "创建学习记录表失败：" << query.lastError().text();
+
+    // 为旧数据库添加新字段（兼容升级）
+    query.exec("ALTER TABLE study_log ADD COLUMN IF NOT EXISTS study_type INTEGER DEFAULT 0");
+    query.exec("ALTER TABLE study_log ADD COLUMN IF NOT EXISTS duration INTEGER DEFAULT 0");
 
     // ========== 6. 创建收藏表 favorites ==========
     // 字段说明：

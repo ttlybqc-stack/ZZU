@@ -19,8 +19,9 @@
 //   apiKey — 用户设置的 DeepSeek API Key（用于 AI 例句生成）
 //   parent — 父窗口指针
 WordDetailDialog::WordDetailDialog(int wordId, int userId, const QString &apiKey,
-                                   QWidget *parent)
-    : QDialog(parent), m_userId(userId), m_apiKey(apiKey), m_isFavorite(false)
+                                   int studyType, QWidget *parent)
+    : QDialog(parent), m_userId(userId), m_apiKey(apiKey), m_isFavorite(false),
+      m_studyDuration(0), m_studyType(studyType)
 {
     // 从数据库查询单词信息
     WordManager wm;
@@ -33,6 +34,14 @@ WordDetailDialog::WordDetailDialog(int wordId, int userId, const QString &apiKey
     // 查询当前单词是否已被用户收藏
     UserManager um;
     m_isFavorite = um.isFavorite(userId, wordId);
+
+    // 初始化学习时长计时器（每秒更新一次）
+    m_studyTimer = new QTimer(this);
+    m_studyTimer->setInterval(1000);  // 1秒
+    connect(m_studyTimer, &QTimer::timeout, this, [this]() {
+        m_studyDuration++;
+    });
+    m_studyTimer->start();
 
     // 设置 UI 和样式
     setupUI();
@@ -428,11 +437,11 @@ void WordDetailDialog::onAiExampleClicked()
 }
 
 // 标记"认识"事件
-// 行为：调用 UserManager 添加学习记录，标记为已掌握
+// 行为：调用 UserManager 添加学习记录，标记为已掌握（包含学习类型和时长）
 void WordDetailDialog::onKnownClicked()
 {
     UserManager um;
-    um.addStudyLog(m_userId, m_word.id, true);  // 添加学习记录（known=true）
+    um.addStudyLog(m_userId, m_word.id, true, m_studyType, m_studyDuration);  // 添加学习记录（含学习类型和时长）
 
     // 更新按钮状态
     m_knownBtn->setText("已标记「认识」");  // 更新按钮文字
@@ -440,11 +449,11 @@ void WordDetailDialog::onKnownClicked()
 }
 
 // 标记"不认识"事件
-// 行为：调用 UserManager 添加学习记录，标记为未掌握
+// 行为：调用 UserManager 添加学习记录，标记为未掌握（包含学习类型和时长）
 void WordDetailDialog::onUnknownClicked()
 {
     UserManager um;
-    um.addStudyLog(m_userId, m_word.id, false);  // 添加学习记录（known=false）
+    um.addStudyLog(m_userId, m_word.id, false, m_studyType, m_studyDuration);  // 添加学习记录（含学习类型和时长）
 
     // 更新按钮状态
     m_unknownBtn->setText("已标记「不认识」");  // 更新按钮文字
