@@ -152,6 +152,26 @@ bool DataBaseManager::createTables()
         }
     }
 
+    // ========== 4b. 管理员密码迁移（旧格式 → 新格式） ==========
+    // 历史版本使用 "admin123" 作为默认密码，SHA-256 后存入数据库
+    // 现在改为 "ZzU@2026#Init"，需要自动更新已有管理员的密码
+    {
+        QString oldHash = QString(QCryptographicHash::hash(
+            "admin123", QCryptographicHash::Sha256).toHex());
+        QString adminPwd = qEnvironmentVariable("ZZU_ADMIN_PASSWORD", "ZzU@2026#Init");
+        QString newHash = QString(QCryptographicHash::hash(
+            adminPwd.toUtf8(), QCryptographicHash::Sha256).toHex());
+
+        QSqlQuery migrateQ;
+        migrateQ.prepare("UPDATE users SET password = :newHash "
+                         "WHERE username = 'a1' AND role = 'admin' AND password = :oldHash");
+        migrateQ.bindValue(":newHash", newHash);
+        migrateQ.bindValue(":oldHash", oldHash);
+        if (migrateQ.exec() && migrateQ.numRowsAffected() > 0) {
+            qDebug() << "管理员密码已从旧格式迁移到新格式";
+        }
+    }
+
     // ========== 5. 创建学习记录表 study_log ==========
     // 字段说明：
     //   id          — 自增主键
