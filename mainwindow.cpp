@@ -40,6 +40,10 @@ void MainWindow::init()
     m_navGroup->addButton(ui->navWordsBtn, 2);
     m_navGroup->addButton(ui->navImportBtn, 3);
     m_navGroup->addButton(ui->navStatsBtn, 4);
+    m_navGroup->addButton(ui->navDev1Btn, 5);
+    m_navGroup->addButton(ui->navDev2Btn, 6);
+    m_navGroup->addButton(ui->navDev3Btn, 7);
+    m_navGroup->addButton(ui->navDev4Btn, 8);
 
     connect(m_navGroup, QOverload<int>::of(&QButtonGroup::idClicked),
             this, &MainWindow::onNavButtonClicked);

@@ -51,6 +51,10 @@
        <item><widget class="QPushButton" name="navWordsBtn"><property name="text"><string>📒 生词本</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item><widget class="QPushButton" name="navImportBtn"><property name="text"><string>📥 导入导出</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item><widget class="QPushButton" name="navStatsBtn"><property name="text"><string>📈 学习统计</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navDev1Btn"><property name="text"><string>🔧 待开发功能1</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navDev2Btn"><property name="text"><string>🔧 待开发功能2</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navDev3Btn"><property name="text"><string>🔧 待开发功能3</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navDev4Btn"><property name="text"><string>🔧 待开发功能4</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item>
         <spacer name="navBottomSpacer">
          <property name="orientation"><enum>Qt::Vertical</enum></property>
@@ -70,6 +74,10 @@
       <widget class="QWidget" name="pageWords"/>
       <widget class="QWidget" name="pageImport"/>
       <widget class="QWidget" name="pageStats"/>
+      <widget class="QWidget" name="pageDev1"/>
+      <widget class="QWidget" name="pageDev2"/>
+      <widget class="QWidget" name="pageDev3"/>
+      <widget class="QWidget" name="pageDev4"/>
      </widget>
     </item>
    </layout>
