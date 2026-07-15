@@ -6,6 +6,7 @@
 #include "page_quiz.h"
 #include "page_review.h"
 #include "page_stats.h"
+#include "page_sentences.h"
 #include <QMessageBox>
 #include <QLabel>
 
@@ -109,7 +110,7 @@ void MainWindow::init()
     ui->pageDev1->layout()->setContentsMargins(0, 0, 0, 0);
     ui->pageDev1->layout()->addWidget(m_pageQuiz);
 
-    // 待开发功能页面
+    // 待开发功能页面2、3（占位）
     QVBoxLayout *layout2 = new QVBoxLayout(ui->pageDev2);
     layout2->setContentsMargins(40, 40, 40, 40);
     layout2->setAlignment(Qt::AlignCenter);
@@ -126,13 +127,11 @@ void MainWindow::init()
     label3->setAlignment(Qt::AlignCenter);
     layout3->addWidget(label3);
 
+    // 待开发功能4：长难句精读页面
+    m_pageSentences = new PageSentences(ui->pageDev4);
     QVBoxLayout *layout4 = new QVBoxLayout(ui->pageDev4);
-    layout4->setContentsMargins(40, 40, 40, 40);
-    layout4->setAlignment(Qt::AlignCenter);
-    QLabel *label4 = new QLabel("🔧 待开发功能4", ui->pageDev4);
-    label4->setStyleSheet("color: #6b7280; font-size: 24px; font-weight: 600;");
-    label4->setAlignment(Qt::AlignCenter);
-    layout4->addWidget(label4);
+    layout4->setContentsMargins(0, 0, 0, 0);
+    layout4->addWidget(m_pageSentences);
 
     statusBar()->showMessage("点击表格中的单词行，可以查看单词详情。");
 }

@@ -32,6 +32,10 @@ set(PROJECT_SOURCES
         page_stats.cpp
         page_stats.h
         page_stats.ui
+        page_sentences.cpp
+        page_sentences.h
+        sentencemanager.cpp
+        sentencemanager.h
         reviewdialog.cpp
         reviewdialog.h
         # ===== 公共服务 =====
@@ -64,6 +68,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         100.json
+        long_sentences.json
         resources.qrc
     )
 else()

@@ -54,7 +54,7 @@
        <item><widget class="QPushButton" name="navDev1Btn"><property name="text"><string>📝 单词测试</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item><widget class="QPushButton" name="navDev2Btn"><property name="text"><string>🔧 待开发功能2</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item><widget class="QPushButton" name="navDev3Btn"><property name="text"><string>🔧 待开发功能3</string></property><property name="checkable"><bool>true</bool></property></widget></item>
-       <item><widget class="QPushButton" name="navDev4Btn"><property name="text"><string>🔧 待开发功能4</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navDev4Btn"><property name="text"><string>📒 长难句精读</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item>
         <spacer name="navBottomSpacer">
          <property name="orientation"><enum>Qt::Vertical</enum></property>

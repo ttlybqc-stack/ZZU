@@ -213,6 +213,31 @@ bool DataBaseManager::createTables()
                     "UNIQUE(user_id, word_id))");
     if (!ok) qDebug() << "创建不认识单词表失败：" << query.lastError().text();
 
+    // ========== 9. 创建长难句表 sentences ==========
+    // 字段说明：
+    //   id               — 自增主键
+    //   exam_year        — 真题年份（如 "2023.12"）
+    //   exam_type        — 考试类型（CET-4 / CET-6 / 考研）
+    //   exam_paper       — 套别（如 "第1套"）
+    //   exam_section     — 题型（阅读理解 / 翻译 / 写作）
+    //   sentence_en      — 英文原句（NOT NULL）
+    //   sentence_cn      — 中文整句翻译
+    //   grammar_analysis — 语法解析（主干 / 从句 / 关键点）
+    //   is_long_difficult— 是否长难句（1=是）
+    //   word_count       — 词数（用于难度排序）
+    ok = query.exec("CREATE TABLE IF NOT EXISTS sentences ("
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                    "exam_year TEXT,"
+                    "exam_type TEXT,"
+                    "exam_paper TEXT,"
+                    "exam_section TEXT,"
+                    "sentence_en TEXT NOT NULL,"
+                    "sentence_cn TEXT,"
+                    "grammar_analysis TEXT,"
+                    "is_long_difficult INTEGER DEFAULT 1,"
+                    "word_count INTEGER DEFAULT 0)");
+    if (!ok) qDebug() << "创建长难句表失败：" << query.lastError().text();
+
     qDebug() << "数据表创建完成";
 
     // ========== 自动导入默认词库 ==========
@@ -265,6 +290,58 @@ bool DataBaseManager::createTables()
             }
         } else {
             qDebug() << "无法打开默认词库文件：" << jsonPath;
+        }
+    }
+
+    // ========== 自动导入长难句语料 ==========
+    // 如果 sentences 表为空，自动导入 long_sentences.json 中的真题长难句
+    query.exec("SELECT COUNT(*) FROM sentences");
+    if (query.next() && query.value(0).toInt() == 0) {
+        QString sentPath = QCoreApplication::applicationDirPath() + "/long_sentences.json";
+        QFile sentFile(sentPath);
+        if (!sentFile.exists()) {
+            sentPath = QCoreApplication::applicationDirPath() + "/../long_sentences.json";
+            sentFile.setFileName(sentPath);
+        }
+        if (!sentFile.exists()) {
+            sentPath = QCoreApplication::applicationDirPath() + "/../../long_sentences.json";
+            sentFile.setFileName(sentPath);
+        }
+
+        if (sentFile.open(QIODevice::ReadOnly)) {
+            QJsonDocument doc = QJsonDocument::fromJson(sentFile.readAll());
+            sentFile.close();
+
+            if (doc.isArray()) {
+                QSqlDatabase sdb = QSqlDatabase::database();
+                sdb.transaction();
+                int count = 0;
+                for (const QJsonValue &val : doc.array()) {
+                    QJsonObject obj = val.toObject();
+                    QString en = obj["en"].toString().trimmed();
+                    if (en.isEmpty()) continue;
+                    QString cn = obj["cn"].toString().trimmed();
+                    QString grammar = obj["grammar"].toString().trimmed();
+                    int wc = en.split(" ", Qt::SkipEmptyParts).size();
+                    query.prepare("INSERT INTO sentences "
+                                  "(exam_year, exam_type, exam_paper, exam_section, "
+                                  "sentence_en, sentence_cn, grammar_analysis, is_long_difficult, word_count) "
+                                  "VALUES (:y, :t, :p, :s, :en, :cn, :g, 1, :wc)");
+                    query.bindValue(":y", obj["year"].toString());
+                    query.bindValue(":t", obj["type"].toString());
+                    query.bindValue(":p", obj["paper"].toString());
+                    query.bindValue(":s", obj["section"].toString());
+                    query.bindValue(":en", en);
+                    query.bindValue(":cn", cn);
+                    query.bindValue(":g", grammar);
+                    query.bindValue(":wc", wc);
+                    if (query.exec()) count++;
+                }
+                sdb.commit();
+                qDebug() << "自动导入长难句语料成功，共" << count << "句";
+            }
+        } else {
+            qDebug() << "未找到长难句语料文件：" << sentPath;
         }
     }
 
