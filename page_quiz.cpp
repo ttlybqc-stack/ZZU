@@ -14,6 +14,7 @@
 #include <QDateTime>
 #include <QHeaderView>
 #include <QKeyEvent>
+#include <QGraphicsDropShadowEffect>
 #include <algorithm>
 
 // ================================================================================
@@ -137,6 +138,29 @@ void PageQuiz::setupUI()
         m_circularProgress = new CircularProgress(accuracyCard);
         m_circularProgress->setMinimumSize(130, 130);
         oldLayout->addWidget(m_circularProgress, 0, Qt::AlignCenter);
+    }
+
+    // ===== 添加阴影效果（提升层次感） =====
+    auto addShadow = [](QWidget *w, int blur = 12, QColor color = QColor(0, 0, 0, 25)) {
+        auto *shadow = new QGraphicsDropShadowEffect(w);
+        shadow->setBlurRadius(blur);
+        shadow->setOffset(0, 2);
+        shadow->setColor(color);
+        w->setGraphicsEffect(shadow);
+    };
+    addShadow(ui->modeCard, 10);
+    addShadow(ui->wordCard, 14, QColor(100, 100, 140, 20));
+    addShadow(ui->scoreCard, 10);
+    addShadow(ui->accuracyCard, 10);
+    addShadow(ui->timeCard, 10);
+    addShadow(ui->mistakeArea, 10);
+
+    // 为所有按钮设置手型光标
+    ui->skipBtn->setCursor(Qt::PointingHandCursor);
+    ui->actionBtn->setCursor(Qt::PointingHandCursor);
+    ui->nextBtn->setCursor(Qt::PointingHandCursor);
+    for (int i = 0; i < 4; ++i) {
+        m_optBtns[i]->setCursor(Qt::PointingHandCursor);
     }
 
     m_resultTitleLabel = ui->resultTitleLabel;
@@ -365,21 +389,22 @@ void PageQuiz::showChoiceQuestion(int index)
         m_optBtns[i]->setStyleSheet(
             "QPushButton {"
             "  background-color: #ffffff;"
-            "  border: 1.5px solid #d1d5db;"
-            "  border-radius: 10px;"
+            "  border: 1.5px solid #e2e8f0;"
+            "  border-radius: 12px;"
             "  font-size: 15px;"
-            "  color: #374151;"
+            "  font-weight: 500;"
+            "  color: #334155;"
             "  text-align: left;"
-            "  padding: 0 16px;"
+            "  padding: 0 20px;"
             "}"
             "QPushButton:hover {"
-            "  border-color: #2563eb;"
-            "  background-color: #eef4ff;"
+            "  border-color: #6366f1;"
+            "  background-color: #f8faff;"
             "}"
             "QPushButton:checked {"
-            "  border-color: #2563eb;"
-            "  background-color: #dbeafe;"
-            "  color: #1d4ed8;"
+            "  border: 2px solid #6366f1;"
+            "  background-color: #eef2ff;"
+            "  color: #4338ca;"
             "  font-weight: 700;"
             "}"
         );
@@ -394,14 +419,18 @@ void PageQuiz::showSpellingQuestion(int /*index*/)
     m_spellingInput->setStyleSheet(
         "QLineEdit {"
         "  background-color: #ffffff;"
-        "  border: 1.5px solid #d1d5db;"
-        "  border-radius: 10px;"
-        "  font-size: 20px;"
-        "  color: #111827;"
-        "  padding: 0 16px;"
-        "  letter-spacing: 2px;"
+        "  border: 2px solid #e2e8f0;"
+        "  border-radius: 14px;"
+        "  font-size: 22px;"
+        "  font-weight: 600;"
+        "  color: #0f172a;"
+        "  padding: 0 20px;"
+        "  letter-spacing: 4px;"
         "}"
-        "QLineEdit:focus { border-color: #2563eb; }"
+        "QLineEdit:focus {"
+        "  border-color: #6366f1;"
+        "  background-color: #f8faff;"
+        "}"
     );
     m_spellingInput->setFocus();
 }
@@ -443,34 +472,34 @@ void PageQuiz::onConfirmClicked()
         if (i == m_correctOptIndex) {
             style = "QPushButton {"
                     "  background-color: #d1fae5;"
-                    "  border: 2px solid #059669;"
-                    "  border-radius: 10px;"
+                    "  border: 2.5px solid #059669;"
+                    "  border-radius: 12px;"
                     "  font-size: 15px;"
                     "  color: #065f46;"
                     "  text-align: left;"
-                    "  padding: 0 16px;"
+                    "  padding: 0 20px;"
                     "  font-weight: 700;"
                     "}";
         } else if (i == m_selectedOption && !correct) {
             style = "QPushButton {"
-                    "  background-color: #fee2e2;"
-                    "  border: 2px solid #ef4444;"
-                    "  border-radius: 10px;"
+                    "  background-color: #fef2f2;"
+                    "  border: 2.5px solid #ef4444;"
+                    "  border-radius: 12px;"
                     "  font-size: 15px;"
                     "  color: #991b1b;"
                     "  text-align: left;"
-                    "  padding: 0 16px;"
+                    "  padding: 0 20px;"
                     "  font-weight: 700;"
                     "}";
         } else {
             style = "QPushButton {"
-                    "  background-color: #f3f4f6;"
-                    "  border: 1.5px solid #e5e7eb;"
-                    "  border-radius: 10px;"
+                    "  background-color: #f8fafc;"
+                    "  border: 1.5px solid #e2e8f0;"
+                    "  border-radius: 12px;"
                     "  font-size: 15px;"
-                    "  color: #9ca3af;"
+                    "  color: #94a3b8;"
                     "  text-align: left;"
-                    "  padding: 0 16px;"
+                    "  padding: 0 20px;"
                     "}";
         }
         m_optBtns[i]->setStyleSheet(style);
@@ -604,24 +633,48 @@ void PageQuiz::showFeedback(bool correct, const QString &message)
     m_feedbackArea->setVisible(true);
     m_feedbackLabel->setText(message);
 
-    QString color = correct ? "#059669" : "#dc2626";
+    QString borderColor = correct ? "#059669" : "#ef4444";
     QString bgColor = correct ? "#ecfdf5" : "#fef2f2";
+    QString textColor = correct ? "#065f46" : "#991b1b";
+    QString icon = correct ? "✅" : "❌";
     m_feedbackLabel->setStyleSheet(
         QString("font-size: 14px; font-weight: 600; color: %1;"
-                "padding: 12px; border-radius: 10px;"
-                "background-color: %2;")
-            .arg(color, bgColor)
+                "padding: 14px 18px; border-radius: 12px;"
+                "background-color: %2;"
+                "border: 1.5px solid %3;")
+            .arg(textColor, bgColor, borderColor)
     );
 }
 
 void PageQuiz::updateStreakLabel()
 {
-    if (m_streakCount >= 3) {
+    if (m_streakCount >= 5) {
+        m_streakLabel->setVisible(true);
+        m_streakLabel->setText(QString("🔥🔥 超级连击 x%1").arg(m_streakCount));
+        m_streakLabel->setStyleSheet(
+            "font-size: 15px; font-weight: 800; color: #dc2626;"
+            "background-color: #fef2f2;"
+            "border: 1.5px solid #fca5a5;"
+            "border-radius: 8px; padding: 4px 12px;"
+        );
+    } else if (m_streakCount >= 3) {
         m_streakLabel->setVisible(true);
         m_streakLabel->setText(QString("🔥 连击 x%1").arg(m_streakCount));
+        m_streakLabel->setStyleSheet(
+            "font-size: 14px; font-weight: 700; color: #f59e0b;"
+            "background-color: #fffbeb;"
+            "border: 1.5px solid #fcd34d;"
+            "border-radius: 8px; padding: 4px 10px;"
+        );
     } else if (m_streakCount > 0) {
         m_streakLabel->setVisible(true);
         m_streakLabel->setText(QString("💪 x%1").arg(m_streakCount));
+        m_streakLabel->setStyleSheet(
+            "font-size: 13px; font-weight: 600; color: #6366f1;"
+            "background-color: #eef2ff;"
+            "border: 1.5px solid #a5b4fc;"
+            "border-radius: 8px; padding: 4px 10px;"
+        );
     } else {
         m_streakLabel->setText("");
         m_streakLabel->setVisible(false);
@@ -639,12 +692,12 @@ void PageQuiz::startTimer()
     m_timerBar->setValue(100);
     m_timerBar->setStyleSheet(
         "QProgressBar {"
-        "  background-color: #e5e7eb;"
+        "  background-color: #e2e8f0;"
         "  border: none;"
         "  border-radius: 2px;"
         "}"
         "QProgressBar::chunk {"
-        "  background-color: #2563eb;"
+        "  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #6366f1, stop:1 #818cf8);"
         "  border-radius: 2px;"
         "}"
     );
@@ -682,9 +735,10 @@ void PageQuiz::onTimerTick()
                               .arg(currentWord.word, currentWord.meaning);
             m_feedbackLabel->setText(msg);
             m_feedbackLabel->setStyleSheet(
-                "font-size: 14px; font-weight: 600; color: #dc2626;"
-                "padding: 12px; border-radius: 10px;"
+                "font-size: 14px; font-weight: 600; color: #991b1b;"
+                "padding: 14px 18px; border-radius: 12px;"
                 "background-color: #fef2f2;"
+                "border: 1.5px solid #ef4444;"
             );
 
             m_actionBtn->setVisible(false);
@@ -709,16 +763,16 @@ void PageQuiz::onTimerTick()
     int percent = m_timeRemaining * 100 / m_timerSeconds;
     m_timerBar->setValue(percent);
 
-    // 时间不足 5 秒时变红色
+    // 时间不足 5 秒时变红色（带脉冲渐变效果）
     if (m_timeRemaining <= 5) {
         m_timerBar->setStyleSheet(
             "QProgressBar {"
-            "  background-color: #e5e7eb;"
+            "  background-color: #fef2f2;"
             "  border: none;"
             "  border-radius: 2px;"
             "}"
             "QProgressBar::chunk {"
-            "  background-color: #ef4444;"
+            "  background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #ef4444, stop:1 #f87171);"
             "  border-radius: 2px;"
             "}"
         );
@@ -804,21 +858,60 @@ void PageQuiz::finishQuiz()
     int secs = m_totalElapsedSeconds % 60;
     m_timeValueLabel->setText(QString("%1m %2s").arg(mins).arg(secs));
 
-    // 表情
-    QString emoji;
-    if (accuracy >= 90)      emoji = "🏆";
-    else if (accuracy >= 70) emoji = "😊";
-    else if (accuracy >= 50) emoji = "🤔";
-    else                     emoji = "💪";
-    m_resultEmojiLabel->setText(emoji);
+    // 表情 + 成就标题
+    QString emoji, title, subtitle;
+    if (accuracy >= 90) {
+        emoji = "🏆";
+        title = "太棒了！";
+        subtitle = "完美掌握，继续保持！";
+    } else if (accuracy >= 80) {
+        emoji = "🌟";
+        title = "表现优秀！";
+        subtitle = "离满分只差一步之遥";
+    } else if (accuracy >= 70) {
+        emoji = "😊";
+        title = "良好！";
+        subtitle = "再接再厉，继续加油";
+    } else if (accuracy >= 60) {
+        emoji = "💪";
+        title = "还需努力";
+        subtitle = "多复习巩固，下次会更好";
+    } else if (accuracy >= 40) {
+        emoji = "🤔";
+        title = "要加油哦";
+        subtitle = "这些单词还需要多练习";
+    } else {
+        emoji = "📚";
+        title = "从头来过";
+        subtitle = "温故而知新，重新开始吧";
+    }
 
-    // 标题 — 显示连击成就
-    QString title;
-    if (m_maxStreak >= 8)        title = "🔥 势如破竹！";
-    else if (m_maxStreak >= 5)   title = "💪 手感火热！";
-    else if (accuracy >= 90)     title = "🎉 测试完成！";
-    else                         title = "📝 测试完成";
+    // 连击成就加成
+    if (m_maxStreak >= 8) {
+        title = "🔥 势如破竹！";
+        subtitle = QString("最高连击 %1 次，无人能挡！").arg(m_maxStreak);
+    } else if (m_maxStreak >= 5) {
+        title = "💪 手感火热！";
+        subtitle = QString("最高连击 %1 次，状态不错！").arg(m_maxStreak);
+    }
+
+    m_resultEmojiLabel->setText(emoji);
+    m_resultEmojiLabel->setStyleSheet(
+        "font-size: 72px;"
+        "background: qradialgradient(cx:0.5, cy:0.5, radius:0.5, "
+        "  stop:0 #f8faff, stop:1 #eef2ff);"
+        "border-radius: 50px;"
+        "padding: 16px;"
+        "min-width: 80px;"
+        "min-height: 80px;"
+        "max-width: 100px;"
+        "max-height: 100px;"
+    );
     m_resultTitleLabel->setText(title);
+
+    // 显示副标题
+    ui->resultSubtitleLabel->setText(subtitle);
+    ui->resultSubtitleLabel->setVisible(!subtitle.isEmpty());
 
     // 错题区默认隐藏
     ui->mistakeArea->setVisible(false);
@@ -873,7 +966,7 @@ void PageQuiz::onViewMistakesClicked()
     for (int i = 0; i < m_wrongWords.size(); ++i) {
         const Word &w = m_wrongWords[i];
         QTableWidgetItem *wordItem = new QTableWidgetItem(w.word);
-        wordItem->setForeground(QColor("#2563eb"));
+        wordItem->setForeground(QColor("#4f46e5"));
         QFont font = wordItem->font();
         font.setBold(true);
         wordItem->setFont(font);
