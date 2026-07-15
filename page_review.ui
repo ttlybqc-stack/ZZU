@@ -2,39 +2,99 @@
 <ui version="4.0">
  <class>PageReview</class>
  <widget class="QWidget" name="PageReview">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>960</width>
+    <height>720</height>
+   </rect>
+  </property>
   <layout class="QVBoxLayout" name="verticalLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
    <property name="leftMargin">
-    <number>24</number>
+    <number>18</number>
    </property>
    <property name="topMargin">
-    <number>24</number>
+    <number>18</number>
    </property>
    <property name="rightMargin">
-    <number>24</number>
+    <number>18</number>
    </property>
    <property name="bottomMargin">
-    <number>20</number>
+    <number>14</number>
    </property>
    <item>
     <widget class="QLabel" name="reviewTitle">
      <property name="text">
-      <string>🔄 复习巩固</string>
+      <string>复习巩固</string>
      </property>
      <property name="styleSheet">
-      <string notr="true">font-size: 24px; font-weight: 700; color: #1f2937;</string>
+      <string notr="true">font-size: 22px; font-weight: 700; color: #1f2937;</string>
      </property>
     </widget>
    </item>
    <item>
-    <widget class="QLabel" name="reviewPlaceholder">
-     <property name="text">
-      <string>复习功能开发中……</string>
+    <layout class="QHBoxLayout" name="btnLayout">
+     <property name="spacing">
+      <number>0</number>
      </property>
-     <property name="alignment">
-      <set>Qt::AlignCenter</set>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">font-size: 16px; color: #9ca3af; margin-top: 80px;</string>
+     <item>
+      <spacer name="btnSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="startReviewBtn">
+       <property name="text">
+        <string>开始复习</string>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>120</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>120</width>
+         <height>36</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QPushButton#startReviewBtn {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #93c5fd, stop:1 #c4b5fd);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+}
+QPushButton#startReviewBtn:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #60a5fa, stop:1 #a78bfa);
+}
+QPushButton#startReviewBtn:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #3b82f6, stop:1 #8b5cf6);
+}</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTableWidget" name="reviewTable">
+     <property name="alternatingRowColors">
+      <bool>true</bool>
      </property>
     </widget>
    </item>

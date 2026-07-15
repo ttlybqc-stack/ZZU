@@ -16,6 +16,12 @@ ReviewDialog::ReviewDialog(int userId, QWidget *parent) :
     setAttribute(Qt::WA_TranslucentBackground);
     setFixedSize(420, 440);
 
+    // 无边框窗口不会自动居中，手动计算居中位置
+    if (parent) {
+        QPoint center = parent->geometry().center();
+        move(center.x() - width() / 2, center.y() - height() / 2);
+    }
+
     QWidget *card = new QWidget(this);
     card->setObjectName("reviewCard");
     card->setFixedSize(420, 440);
@@ -223,13 +229,22 @@ void ReviewDialog::showNextWord()
 
 void ReviewDialog::showCompletionPage()
 {
-    m_wordLabel->setStyleSheet("font-size: 60px; font-weight: 700; color: #22c55e;");
-    m_wordLabel->setText("✓");
-    m_idLabel->setText("");
-    m_phoneticLabel->setText("");
+    m_progressLabel->setVisible(false);
+    m_idLabel->setVisible(false);
+    m_phoneticLabel->setVisible(false);
+
+    QWidget *parentWidget = m_wordLabel->parentWidget();
+    for (QObject *child : parentWidget->children()) {
+        if (QFrame *frame = qobject_cast<QFrame *>(child)) {
+            if (frame->frameShape() == QFrame::HLine) {
+                frame->setVisible(false);
+            }
+        }
+    }
+
+    m_wordLabel->setVisible(false);
     m_meaningLabel->setText("恭喜！复习完成");
     m_tagLabel->setText("已完成所有单词复习");
-    m_progressLabel->setText("");
 
     m_knownBtn->setVisible(false);
     m_unknownBtn->setVisible(false);
@@ -258,7 +273,9 @@ void ReviewDialog::showCompletionPage()
 
     QVBoxLayout *contentLayout = qobject_cast<QVBoxLayout *>(m_wordLabel->parentWidget()->layout());
     if (contentLayout) {
+        contentLayout->insertStretch(0, 1);
         contentLayout->addLayout(btnLayout);
+        contentLayout->addStretch(1);
     }
 }
 

@@ -2,8 +2,6 @@
 #define PAGEREVIEW_H
 
 #include <QWidget>
-#include <QTableWidget>
-#include <QLabel>
 
 namespace Ui {
 class PageReview;
@@ -26,7 +24,6 @@ private slots:
 private:
     Ui::PageReview *ui;
     int m_userId;
-    QTableWidget *m_reviewTable;
 };
 
 #endif // PAGEREVIEW_H

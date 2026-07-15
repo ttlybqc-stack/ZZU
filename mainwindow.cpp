@@ -4,6 +4,7 @@
 #include "page_import.h"
 #include "page_words.h"
 #include "page_quiz.h"
+#include "page_review.h"
 #include <QMessageBox>
 
 // ================================================================================
@@ -86,6 +87,13 @@ void MainWindow::init()
     ui->pageWords->setLayout(new QVBoxLayout);
     ui->pageWords->layout()->setContentsMargins(0, 0, 0, 0);
     ui->pageWords->layout()->addWidget(m_pageWords);
+
+    // 复习巩固页面
+    m_pageReview = new PageReview(this);
+    m_pageReview->setUserId(m_currentUser.id);
+    ui->pageReview->setLayout(new QVBoxLayout);
+    ui->pageReview->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageReview->layout()->addWidget(m_pageReview);
 
     // 单词测试页面
     m_pageQuiz = new PageQuiz(m_currentUser.id, this);
@@ -254,6 +262,8 @@ void MainWindow::onNavButtonClicked(int index)
     ui->stackedWidget->setCurrentIndex(index);
     if (index == 2) {
         m_pageWords->refreshWordsPage();
+    } else if (index == 1) {
+        m_pageReview->refreshReviewPage();
     } else if (index == 5) {
         m_pageQuiz->refresh();
     }
