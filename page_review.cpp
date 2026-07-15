@@ -172,6 +172,6 @@ void PageReview::onReviewTableCellClicked(int row, int column)
     QString word = wordItem->text();
     QString meaning = meaningItem->text();
 
-    WordDetailDialog *dialog = new WordDetailDialog(wordId, word, m_userId, this);
+    WordDetailDialog *dialog = new WordDetailDialog(wordId, m_userId, QString(), this);
     dialog->exec();
 }

@@ -50,7 +50,7 @@ void LoginDialog::mousePressEvent(QMouseEvent *event)
     if (event->button() == Qt::LeftButton) {
         m_isDragging = true;                                            // 标记正在拖拽
         // 计算鼠标相对于窗口左上角的偏移量
-        m_dragStartPos = event->globalPos() - frameGeometry().topLeft();
+        m_dragStartPos = event->globalPosition().toPoint() - frameGeometry().topLeft();
         event->accept();                                                // 接受事件，不传递给父控件
     }
     // 调用父类的鼠标按下事件处理
@@ -64,7 +64,7 @@ void LoginDialog::mouseMoveEvent(QMouseEvent *event)
     // 如果正在拖拽且左键按下
     if (m_isDragging && (event->buttons() & Qt::LeftButton)) {
         // 根据鼠标位置和偏移量移动窗口
-        move(event->globalPos() - m_dragStartPos);
+        move(event->globalPosition().toPoint() - m_dragStartPos);
         event->accept();                                                // 接受事件
     }
     // 调用父类的鼠标移动事件处理

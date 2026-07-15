@@ -34,6 +34,9 @@ public:
     // 获取当前 API Key
     QString getApiKey() const;
 
+protected:
+    void resizeEvent(QResizeEvent *event) override;
+
 private slots:
     void onSearchTextChanged(const QString &text);
     void onPrevClicked();

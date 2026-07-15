@@ -49,6 +49,13 @@ PageHome::PageHome(int userId, const QString &userRole, const QString &apiKey, Q
     ui->tableWidget->horizontalHeader()->setFixedHeight(40);
     ui->tableWidget->horizontalHeader()->setDefaultAlignment(Qt::AlignCenter);
 
+    // ===== 布局自适应设置 =====
+    QVBoxLayout *mainLayout = qobject_cast<QVBoxLayout*>(layout());
+    if (mainLayout) {
+        mainLayout->setStretchFactor(ui->tableWidget, 1);
+        mainLayout->setStretchFactor(ui->cardScrollArea, 0);
+    }
+
     // ===== 信号槽绑定 =====
     connect(ui->searchEdit, &QLineEdit::textChanged, this, &PageHome::onSearchTextChanged);
     connect(ui->prevBtn, &QPushButton::clicked, this, &PageHome::onPrevClicked);
@@ -92,6 +99,27 @@ PageHome::PageHome(int userId, const QString &userRole, const QString &apiKey, Q
 PageHome::~PageHome()
 {
     delete ui;
+}
+
+void PageHome::resizeEvent(QResizeEvent *event)
+{
+    QWidget::resizeEvent(event);
+
+    if (!ui->tableWidget) return;
+
+    int totalWidth = ui->tableWidget->viewport()->width();
+    if (totalWidth <= 0) return;
+
+    // 按比例分配列宽，同时设置最小宽度
+    int idWidth = qMax(static_cast<int>(totalWidth * 0.05), 60);
+    int wordWidth = qMax(static_cast<int>(totalWidth * 0.22), 150);
+    int levelWidth = qMax(static_cast<int>(totalWidth * 0.13), 80);
+    int meaningWidth = totalWidth - idWidth - wordWidth - levelWidth;
+
+    ui->tableWidget->setColumnWidth(0, idWidth);
+    ui->tableWidget->setColumnWidth(1, wordWidth);
+    ui->tableWidget->setColumnWidth(2, qMax(meaningWidth, 300));
+    ui->tableWidget->setColumnWidth(3, levelWidth);
 }
 
 QString PageHome::getApiKey() const
@@ -292,17 +320,26 @@ void PageHome::onImportWordsClicked()
 
 void PageHome::onToggleView()
 {
+    QVBoxLayout *mainLayout = qobject_cast<QVBoxLayout*>(layout());
     if (m_viewMode == ViewMode::Table) {
         m_viewMode = ViewMode::Card;
         ui->tableWidget->setVisible(false);
         ui->cardScrollArea->setVisible(true);
         ui->viewToggleBtn->setText("切换表格视图");
+        if (mainLayout) {
+            mainLayout->setStretchFactor(ui->tableWidget, 0);
+            mainLayout->setStretchFactor(ui->cardScrollArea, 1);
+        }
         refreshTable();
     } else {
         m_viewMode = ViewMode::Table;
         ui->cardScrollArea->setVisible(false);
         ui->tableWidget->setVisible(true);
         ui->viewToggleBtn->setText("切换卡片视图");
+        if (mainLayout) {
+            mainLayout->setStretchFactor(ui->cardScrollArea, 0);
+            mainLayout->setStretchFactor(ui->tableWidget, 1);
+        }
         refreshTable();
     }
 }
