@@ -37,7 +37,9 @@ set(PROJECT_SOURCES
         page_dev1.ui
         page_dev2.ui
         page_dev3.ui
-        page_dev4.ui
+        # ===== 长难句功能 =====
+        sentencemanager.cpp
+        sentencemanager.h
         # ===== 公共服务 =====
         aiservice.cpp
         aiservice.h
@@ -62,6 +64,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         100.json
+        long_sentences.json
         resources.qrc
     )
 else()
