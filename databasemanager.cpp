@@ -52,8 +52,8 @@ bool DataBaseManager::connect()
     // 如果已经连接，直接返回成功
     if (m_connected) return true;
 
-    // 数据库文件路径（固定到 Debug 目录下的 vocabulary.db）
-    QString dbPath = "D:/QT/xiaoxueqi791/build/Desktop_Qt_6_5_3_MinGW_64_bit_Debug/vocabulary.db";
+    // 数据库文件路径（程序运行目录下的 vocabulary.db）
+    QString dbPath = QCoreApplication::applicationDirPath() + "/vocabulary.db";
 
     // 添加 SQLite 数据库驱动
     m_db = QSqlDatabase::addDatabase("QSQLITE");
@@ -191,7 +191,7 @@ bool DataBaseManager::createTables()
             file.setFileName(jsonPath);
         }
         if (!file.exists()) {
-            jsonPath = "D:/QT/xiaoxueqi791/100.json";
+            jsonPath = QCoreApplication::applicationDirPath() + "/../../100.json";
             file.setFileName(jsonPath);
         }
 
