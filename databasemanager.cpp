@@ -4,6 +4,10 @@
 #include <QSqlQuery>
 #include <QSqlError>
 #include <QCryptographicHash>
+#include <QFile>
+#include <QJsonDocument>
+#include <QJsonArray>
+#include <QJsonObject>
 
 // 获取 DataBaseManager 单例实例
 // 使用 C++11 static 局部变量特性保证线程安全的单例实现
@@ -174,5 +178,53 @@ bool DataBaseManager::createTables()
     if (!ok) qDebug() << "创建收藏表失败：" << query.lastError().text();
 
     qDebug() << "数据表创建完成";
+
+    // ========== 自动导入默认词库 ==========
+    // 如果 words 表为空，自动导入 100.json 中的初始数据
+    query.exec("SELECT COUNT(*) FROM words");
+    if (query.next() && query.value(0).toInt() == 0) {
+        QString jsonPath = QCoreApplication::applicationDirPath() + "/100.json";
+        QFile file(jsonPath);
+        if (!file.exists()) {
+            jsonPath = QCoreApplication::applicationDirPath() + "/../100.json";
+        }
+        if (!file.exists()) {
+            jsonPath = "D:/QT/xiaoxueqi791/100.json";
+        }
+
+        if (file.open(QIODevice::ReadOnly)) {
+            QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
+            file.close();
+
+            if (doc.isArray()) {
+                QSqlDatabase db = QSqlDatabase::database();
+                db.transaction();
+
+                int count = 0;
+                for (const QJsonValue &val : doc.array()) {
+                    QJsonObject obj = val.toObject();
+                    QString word = obj["word"].toString();
+                    QString phonetic = obj["phonetic"].toString();
+                    QString meaning = obj["meaning"].toString();
+                    QString tag = obj["tag"].toString();
+
+                    query.prepare("INSERT INTO words (word, phonetic, meaning, tag) VALUES (:word, :phonetic, :meaning, :tag)");
+                    query.bindValue(":word", word);
+                    query.bindValue(":phonetic", phonetic);
+                    query.bindValue(":meaning", meaning);
+                    query.bindValue(":tag", tag);
+                    if (query.exec()) {
+                        count++;
+                    }
+                }
+
+                db.commit();
+                qDebug() << "自动导入默认词库成功，共导入" << count << "个单词";
+            }
+        } else {
+            qDebug() << "无法打开默认词库文件：" << jsonPath;
+        }
+    }
+
     return true;
 }
