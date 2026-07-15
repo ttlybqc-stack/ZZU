@@ -17,6 +17,18 @@ set(PROJECT_SOURCES
         mainwindow.cpp
         mainwindow.h
         mainwindow.ui
+        # ===== 页面组件 =====
+        page_home.cpp
+        page_home.h
+        page_home.ui
+        page_import.cpp
+        page_import.h
+        page_import.ui
+        page_words.cpp
+        page_words.h
+        page_review.ui
+        page_stats.ui
+        # ===== 公共服务 =====
         aiservice.cpp
         aiservice.h
         databasemanager.h
@@ -40,20 +52,13 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         100.json
-        100.json
         resources.qrc
     )
-# Define target properties for Android with Qt 6 as:
-#    set_property(TARGET xiaoxueqi791 APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
-#                 ${CMAKE_CURRENT_SOURCE_DIR}/android)
-# For more information, see https://doc.qt.io/qt-6/qt-add-executable.html#target-creation
 else()
     if(ANDROID)
         add_library(xiaoxueqi791 SHARED
             ${PROJECT_SOURCES}
         )
-# Define properties for Android with Qt 5 after find_package() calls as:
-#    set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
     else()
         add_executable(xiaoxueqi791
             ${PROJECT_SOURCES}
@@ -63,9 +68,6 @@ endif()
 
 target_link_libraries(xiaoxueqi791 PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::PrintSupport)
 
-# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
-# If you are developing for iOS or macOS you should consider setting an
-# explicit, fixed bundle identifier manually though.
 if(${QT_VERSION} VERSION_LESS 6.1.0)
   set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.xiaoxueqi791)
 endif()
