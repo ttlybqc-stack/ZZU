@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>100.json</file>
+        <file>login_bg.png</file>
+    </qresource>
+</RCC>

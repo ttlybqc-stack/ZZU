@@ -1,0 +1,13 @@
+# Qt编译缓存目录
+build/
+release/
+.qtcreator/
+.trae/
+# VSCode配置
+.vscode/
+# 备份文件夹
+backup/
+# 临时日志文件
+*.log
+*.tmp
+*.bak

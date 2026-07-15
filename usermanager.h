@@ -1,0 +1,95 @@
+#ifndef USERMANAGER_H
+#define USERMANAGER_H
+
+#include <QString>
+#include "databasemanager.h"
+
+// UserManager 类 — 用户管理类
+// 职责：
+//   1. 用户注册与登录（含密码 SHA-256 加密）
+//   2. 管理员重置用户密码
+//   3. 用户学习记录管理（标记单词认识/不认识）
+//   4. 用户收藏功能管理（收藏/取消收藏单词）
+// 注意：不管理数据库连接，通过 DataBaseManager::getInstance() 获取全局连接
+class UserManager
+{
+public:
+    // 默认构造函数
+    UserManager() = default;
+
+    // ========== 用户注册与登录 ==========
+
+    // 用户注册
+    // 参数：
+    //   username — 用户名
+    //   password — 密码（明文，内部会进行 SHA-256 加密）
+    // 返回值：true 表示注册成功，false 表示失败（如用户名已存在）
+    bool registerUser(const QString &username, const QString &password);
+
+    // 用户登录
+    // 参数：
+    //   username — 用户名
+    //   password — 密码（明文，内部会进行 SHA-256 加密后比对）
+    //   user     — 输出参数，存储登录成功后的用户信息（含角色）
+    // 返回值：true 表示登录成功，false 表示失败（用户名或密码错误）
+    bool loginUser(const QString &username, const QString &password, User &user);
+
+    // ========== 管理员功能 ==========
+
+    // 管理员重置用户密码
+    // 参数：
+    //   username    — 要重置密码的用户名
+    //   newPassword — 新密码（明文，内部会进行 SHA-256 加密）
+    // 返回值：true 表示重置成功，false 表示失败（如用户不存在）
+    bool resetPassword(const QString &username, const QString &newPassword);
+
+    // ========== 学习记录 ==========
+
+    // 添加学习记录（标记单词认识/不认识）
+    // 参数：
+    //   userId  — 用户 ID
+    //   wordId  — 单词 ID
+    //   isKnown — 是否认识（true=认识，false=不认识）
+    // 返回值：true 表示记录成功，false 表示失败
+    bool addStudyLog(int userId, int wordId, bool isKnown);
+
+    // 获取用户总学习单词数
+    // 参数：userId — 用户 ID
+    // 返回值：用户学习过的单词总数（含重复标记）
+    int getStudyCount(int userId);
+
+    // 获取用户已掌握单词数
+    // 参数：userId — 用户 ID
+    // 返回值：用户标记为"认识"的单词数量
+    int getKnownCount(int userId);
+
+    // ========== 收藏功能 ==========
+
+    // 添加收藏
+    // 参数：
+    //   userId — 用户 ID
+    //   wordId — 单词 ID
+    // 返回值：true 表示收藏成功，false 表示失败（如已收藏）
+    bool addFavorite(int userId, int wordId);
+
+    // 取消收藏
+    // 参数：
+    //   userId — 用户 ID
+    //   wordId — 单词 ID
+    // 返回值：true 表示取消成功，false 表示失败（如未收藏）
+    bool removeFavorite(int userId, int wordId);
+
+    // 判断单词是否已收藏
+    // 参数：
+    //   userId — 用户 ID
+    //   wordId — 单词 ID
+    // 返回值：true 表示已收藏，false 表示未收藏
+    bool isFavorite(int userId, int wordId);
+
+    // 获取用户收藏的所有单词
+    // 参数：userId — 用户 ID
+    // 返回值：用户收藏的单词列表（用于生词本显示和导出）
+    QVector<Word> getFavoriteWords(int userId);
+};
+
+#endif // USERMANAGER_H
