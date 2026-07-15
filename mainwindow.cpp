@@ -110,20 +110,20 @@ void MainWindow::init()
     ui->pageDev1->layout()->addWidget(m_pageQuiz);
 
     // 待开发功能页面
-    m_pageDev2 = new PageDev("🔧 待开发功能2", this);
-    ui->pageDev2->setLayout(new QVBoxLayout);
-    ui->pageDev2->layout()->setContentsMargins(0, 0, 0, 0);
-    ui->pageDev2->layout()->addWidget(m_pageDev2);
+    QVBoxLayout *layout2 = new QVBoxLayout(ui->pageDev2);
+    layout2->setContentsMargins(0, 0, 0, 0);
+    m_pageDev2 = new PageDev("🔧 待开发功能2", ui->pageDev2);
+    layout2->addWidget(m_pageDev2);
 
-    m_pageDev3 = new PageDev("🔧 待开发功能3", this);
-    ui->pageDev3->setLayout(new QVBoxLayout);
-    ui->pageDev3->layout()->setContentsMargins(0, 0, 0, 0);
-    ui->pageDev3->layout()->addWidget(m_pageDev3);
+    QVBoxLayout *layout3 = new QVBoxLayout(ui->pageDev3);
+    layout3->setContentsMargins(0, 0, 0, 0);
+    m_pageDev3 = new PageDev("🔧 待开发功能3", ui->pageDev3);
+    layout3->addWidget(m_pageDev3);
 
-    m_pageDev4 = new PageDev("🔧 待开发功能4", this);
-    ui->pageDev4->setLayout(new QVBoxLayout);
-    ui->pageDev4->layout()->setContentsMargins(0, 0, 0, 0);
-    ui->pageDev4->layout()->addWidget(m_pageDev4);
+    QVBoxLayout *layout4 = new QVBoxLayout(ui->pageDev4);
+    layout4->setContentsMargins(0, 0, 0, 0);
+    m_pageDev4 = new PageDev("🔧 待开发功能4", ui->pageDev4);
+    layout4->addWidget(m_pageDev4);
 
     statusBar()->showMessage("点击表格中的单词行，可以查看单词详情。");
 }

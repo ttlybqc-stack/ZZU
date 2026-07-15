@@ -8,11 +8,11 @@ PageDev::PageDev(const QString &title, QWidget *parent)
     , m_title(title)
 {
     QVBoxLayout *layout = new QVBoxLayout(this);
-    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setContentsMargins(40, 40, 40, 40);
     layout->setAlignment(Qt::AlignCenter);
 
     QLabel *label = new QLabel(m_title, this);
-    label->setStyleSheet("color: #9ca3af; font-size: 20px;");
+    label->setStyleSheet("color: #6b7280; font-size: 24px; font-weight: 600;");
     label->setAlignment(Qt::AlignCenter);
     layout->addWidget(label);
 }
