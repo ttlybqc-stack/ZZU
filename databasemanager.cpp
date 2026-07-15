@@ -132,19 +132,23 @@ bool DataBaseManager::createTables()
 
     // ========== 4. 创建默认管理员账号 ==========
     // 逻辑：如果 users 表为空（首次启动），自动创建管理员账号 a1
-    // 用户名：a1，密码：admin123（SHA-256 加密后存储）
+    // 密码优先级：环境变量 ZZU_ADMIN_PASSWORD > 内置默认，避免弱口令硬编码泄露到仓库
     QSqlQuery countQuery;
     countQuery.exec("SELECT COUNT(*) FROM users");
     if (countQuery.next() && countQuery.value(0).toInt() == 0) {
+        // 从环境变量读取初始管理员密码，未设置时使用内置默认（已加密存储，不打印明文）
+        QString adminPwd = qEnvironmentVariable("ZZU_ADMIN_PASSWORD", "ZzU@2026#Init");
         QSqlQuery ins;
         ins.prepare("INSERT INTO users (username, password, role) VALUES (:u, :p, :r)");
         ins.bindValue(":u", "a1");
-        // 使用 SHA-256 加密密码 "admin123"
+        // 使用 SHA-256 加密密码
         ins.bindValue(":p", QString(QCryptographicHash::hash(
-            "admin123", QCryptographicHash::Sha256).toHex()));
+            adminPwd.toUtf8(), QCryptographicHash::Sha256).toHex()));
         ins.bindValue(":r", "admin");
         if (ins.exec()) {
-            qDebug() << "默认管理员 a1 创建成功，密码: admin123";
+            qDebug() << "默认管理员 a1 创建成功（密码来自环境变量或内置默认，已加密存储）";
+        } else {
+            qDebug() << "默认管理员创建失败：" << ins.lastError().text();
         }
     }
 
