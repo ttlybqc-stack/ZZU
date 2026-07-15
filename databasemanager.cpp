@@ -193,6 +193,7 @@ bool DataBaseManager::createTables()
     //   grammar_analysis — 语法解析（主干 / 从句 / 关键点）
     //   is_long_difficult— 是否长难句（1=是）
     //   word_count       — 词数（用于难度排序）
+    //   rare_word        — 句中生僻词（含简要中文释义，如 "cognitive 认知的"）
     ok = query.exec("CREATE TABLE IF NOT EXISTS sentences ("
                     "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                     "exam_year TEXT,"
@@ -203,8 +204,22 @@ bool DataBaseManager::createTables()
                     "sentence_cn TEXT,"
                     "grammar_analysis TEXT,"
                     "is_long_difficult INTEGER DEFAULT 1,"
-                    "word_count INTEGER DEFAULT 0)");
+                    "word_count INTEGER DEFAULT 0,"
+                    "rare_word TEXT)");
     if (!ok) qDebug() << "创建长难句表失败：" << query.lastError().text();
+
+    // 兼容已存在旧表：若缺少 rare_word 列则补充（ALTER TABLE 幂等保护）
+    QSqlQuery colQ;
+    bool hasRare = false;
+    colQ.exec("PRAGMA table_info(sentences)");
+    while (colQ.next()) {
+        if (colQ.value(1).toString() == "rare_word") { hasRare = true; break; }
+    }
+    if (!hasRare) {
+        QSqlQuery altQ;
+        altQ.exec("ALTER TABLE sentences ADD COLUMN rare_word TEXT");
+        qDebug() << "长难句表新增 rare_word 列完成";
+    }
 
     qDebug() << "数据表创建完成";
 
@@ -290,11 +305,12 @@ bool DataBaseManager::createTables()
                     if (en.isEmpty()) continue;
                     QString cn = obj["cn"].toString().trimmed();
                     QString grammar = obj["grammar"].toString().trimmed();
+                    QString rare = obj["rare"].toString().trimmed();
                     int wc = en.split(" ", Qt::SkipEmptyParts).size();
                     query.prepare("INSERT INTO sentences "
                                   "(exam_year, exam_type, exam_paper, exam_section, "
-                                  "sentence_en, sentence_cn, grammar_analysis, is_long_difficult, word_count) "
-                                  "VALUES (:y, :t, :p, :s, :en, :cn, :g, 1, :wc)");
+                                  "sentence_en, sentence_cn, grammar_analysis, is_long_difficult, word_count, rare_word) "
+                                  "VALUES (:y, :t, :p, :s, :en, :cn, :g, 1, :wc, :rare)");
                     query.bindValue(":y", obj["year"].toString());
                     query.bindValue(":t", obj["type"].toString());
                     query.bindValue(":p", obj["paper"].toString());
@@ -303,6 +319,7 @@ bool DataBaseManager::createTables()
                     query.bindValue(":cn", cn);
                     query.bindValue(":g", grammar);
                     query.bindValue(":wc", wc);
+                    query.bindValue(":rare", rare);
                     if (query.exec()) count++;
                 }
                 sdb.commit();
@@ -310,6 +327,42 @@ bool DataBaseManager::createTables()
             }
         } else {
             qDebug() << "未找到长难句语料文件：" << sentPath;
+        }
+    }
+
+    // ========== 回填生僻词（兼容历史数据） ==========
+    // 若 sentences 表中存在 rare_word 为空的旧数据，则根据 long_sentences.json 重新回填，
+    // 以兼容在 rare_word 字段加入之前就已导入的语料。
+    query.exec("SELECT COUNT(*) FROM sentences WHERE rare_word IS NULL OR rare_word = ''");
+    bool needResync = query.next() && query.value(0).toInt() > 0;
+    if (needResync) {
+        QString syncPath = QCoreApplication::applicationDirPath() + "/long_sentences.json";
+        QFile syncFile(syncPath);
+        if (!syncFile.exists()) {
+            syncPath = QCoreApplication::applicationDirPath() + "/../long_sentences.json";
+            syncFile.setFileName(syncPath);
+        }
+        if (!syncFile.exists()) {
+            syncPath = QCoreApplication::applicationDirPath() + "/../../long_sentences.json";
+            syncFile.setFileName(syncPath);
+        }
+        if (syncFile.open(QIODevice::ReadOnly)) {
+            QJsonDocument doc = QJsonDocument::fromJson(syncFile.readAll());
+            syncFile.close();
+            if (doc.isArray()) {
+                int synced = 0;
+                for (const QJsonValue &val : doc.array()) {
+                    QJsonObject obj = val.toObject();
+                    QString en = obj["en"].toString().trimmed();
+                    QString rare = obj["rare"].toString().trimmed();
+                    if (en.isEmpty() || rare.isEmpty()) continue;
+                    query.prepare("UPDATE sentences SET rare_word = :rare WHERE sentence_en = :en");
+                    query.bindValue(":rare", rare);
+                    query.bindValue(":en", en);
+                    if (query.exec() && query.numRowsAffected() > 0) synced++;
+                }
+                qDebug() << "回填生僻词完成，更新" << synced << "句";
+            }
         }
     }
 

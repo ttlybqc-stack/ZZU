@@ -168,9 +168,10 @@ void PageDev4::loadSentences()
     m_list->clear();
     for (const auto &s : list) {
         auto *item = new QListWidgetItem();
-        QString preview = s.en.length() > 64 ? (s.en.left(64) + "…") : s.en;
-        item->setText(preview);
-        item->setToolTip(s.en);
+        // 列表项展示：年份 + 套别 + 句中生僻词（含简要释义）
+        QString rare = s.rareWord.isEmpty() ? "(未标注生僻词)" : s.rareWord;
+        item->setText(QString("%1 %2 · %3").arg(s.examYear, s.examPaper, rare));
+        item->setToolTip(QString("%1 %2 %3\n%4").arg(s.examYear, s.examType, s.examPaper, s.en));
         item->setData(Qt::UserRole, s.id);
         m_list->addItem(item);
     }

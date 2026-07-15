@@ -15,6 +15,7 @@ struct Sentence {
     QString en;                  // 英文原句
     QString cn;                  // 中文整句翻译
     QString grammar;             // 语法解析（主干 / 从句 / 关键点）
+    QString rareWord;            // 句子中最生僻的单词（含简要中文释义）
     bool isLongDifficult = true; // 是否长难句
     int wordCount = 0;           // 词数（用于难度排序）
 };

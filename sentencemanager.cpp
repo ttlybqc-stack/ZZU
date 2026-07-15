@@ -16,6 +16,7 @@ static Sentence fromQuery(const QSqlQuery &q)
     s.en = q.value("sentence_en").toString();
     s.cn = q.value("sentence_cn").toString();
     s.grammar = q.value("grammar_analysis").toString();
+    s.rareWord = q.value("rare_word").toString();
     s.isLongDifficult = q.value("is_long_difficult").toInt() != 0;
     s.wordCount = q.value("word_count").toInt();
     return s;
@@ -25,7 +26,7 @@ QVector<Sentence> SentenceManager::getAllSentences()
 {
     QVector<Sentence> res;
     QSqlQuery q("SELECT id, exam_year, exam_type, exam_paper, exam_section, "
-                "sentence_en, sentence_cn, grammar_analysis, is_long_difficult, word_count "
+                "sentence_en, sentence_cn, grammar_analysis, rare_word, is_long_difficult, word_count "
                 "FROM sentences ORDER BY word_count DESC, exam_year DESC");
     while (q.next()) {
         res.append(fromQuery(q));
@@ -38,7 +39,7 @@ QVector<Sentence> SentenceManager::getByType(const QString &type)
     QVector<Sentence> res;
     QSqlQuery q;
     q.prepare("SELECT id, exam_year, exam_type, exam_paper, exam_section, "
-              "sentence_en, sentence_cn, grammar_analysis, is_long_difficult, word_count "
+              "sentence_en, sentence_cn, grammar_analysis, rare_word, is_long_difficult, word_count "
               "FROM sentences WHERE exam_type = :t ORDER BY word_count DESC, exam_year DESC");
     q.bindValue(":t", type);
     if (q.exec()) {
@@ -53,7 +54,7 @@ Sentence SentenceManager::getById(int id)
 {
     QSqlQuery q;
     q.prepare("SELECT id, exam_year, exam_type, exam_paper, exam_section, "
-              "sentence_en, sentence_cn, grammar_analysis, is_long_difficult, word_count "
+              "sentence_en, sentence_cn, grammar_analysis, rare_word, is_long_difficult, word_count "
               "FROM sentences WHERE id = :id");
     q.bindValue(":id", id);
     if (q.exec() && q.next()) {
