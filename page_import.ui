@@ -381,7 +381,7 @@
            <item>
             <widget class="QLabel" name="exportFavoritesDesc">
              <property name="text">
-              <string>仅导出您添加到生词本的单词</string>
+              <string>仅导出您添加到收藏词书的单词</string>
              </property>
              <property name="styleSheet">
               <string notr="true">font-size: 12px; color: #6b7280; padding-left: 28px;</string>

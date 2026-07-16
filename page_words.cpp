@@ -16,11 +16,11 @@ PageWords::PageWords(int userId, const QString &apiKey, QWidget *parent)
     layout->setSpacing(12);
 
     // 标题
-    QLabel *title = new QLabel("生词本");
+    QLabel *title = new QLabel("收藏词书");
     title->setStyleSheet("font-size: 20px; font-weight: 700; color: #1f2937;");
     layout->addWidget(title);
 
-    QLabel *tip = new QLabel("点击单词行查看详情，点击「取消收藏」移除生词。");
+    QLabel *tip = new QLabel("点击单词行查看详情，点击「取消收藏」移除单词。");
     tip->setStyleSheet("font-size: 13px; color: #6b7280;");
     layout->addWidget(tip);
 
@@ -98,8 +98,15 @@ void PageWords::onWordsTableCellClicked(int row, int column)
     QTableWidgetItem *idItem = m_wordsTable->item(row, 0);
     if (!idItem) return;
 
-    int id = idItem->text().toInt();
-    WordDetailDialog dlg(id, m_userId, m_apiKey, this);
+    // 构建当前列表中所有单词 ID 的列表，传入选中的位置
+    QVector<int> wordIds;
+    int rowCount = m_wordsTable->rowCount();
+    for (int i = 0; i < rowCount; ++i) {
+        QTableWidgetItem *item = m_wordsTable->item(i, 0);
+        if (item) wordIds.append(item->text().toInt());
+    }
+
+    WordDetailDialog dlg(wordIds, row, m_userId, m_apiKey, this);
     dlg.exec();
     refreshWordsPage();
 }

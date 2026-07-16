@@ -192,7 +192,7 @@ QMap<QString, int> UserManager::getDailyStudyCount(int userId, int days, int stu
     }
 
     QString sql = QString(
-        "SELECT DATE(study_time) as study_date, COUNT(*) as count "
+        "SELECT DATE(study_time) as study_date, COUNT(DISTINCT word_id) as count "
         "FROM study_log "
         "WHERE user_id = :user_id "
         "AND study_time >= DATE('now', '-%1 days') "
