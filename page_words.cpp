@@ -26,6 +26,7 @@ PageWords::PageWords(int userId, const QString &apiKey, QWidget *parent)
 
     // 创建表格
     m_wordsTable = new QTableWidget();
+    m_wordsTable->setObjectName("wordsTable");
     m_wordsTable->setColumnCount(5);
     m_wordsTable->setHorizontalHeaderLabels(
         QStringList() << "ID" << "英文单词" << "音标" << "中文释义" << "操作");
@@ -41,6 +42,7 @@ PageWords::PageWords(int userId, const QString &apiKey, QWidget *parent)
     m_wordsTable->setShowGrid(false);
     m_wordsTable->verticalHeader()->setVisible(false);
     m_wordsTable->verticalHeader()->setDefaultSectionSize(38);
+    m_wordsTable->horizontalHeader()->setObjectName("wordsHeader");
     m_wordsTable->horizontalHeader()->setFixedHeight(40);
     m_wordsTable->horizontalHeader()->setDefaultAlignment(Qt::AlignCenter);
 
@@ -85,7 +87,7 @@ void PageWords::refreshWordsPage()
         m_wordsTable->item(i, 0)->setTextAlignment(Qt::AlignCenter);
         m_wordsTable->item(i, 1)->setTextAlignment(Qt::AlignCenter);
         m_wordsTable->item(i, 2)->setTextAlignment(Qt::AlignCenter);
-        m_wordsTable->item(i, 3)->setTextAlignment(Qt::AlignVCenter | Qt::AlignLeft);
+        m_wordsTable->item(i, 3)->setTextAlignment(Qt::AlignCenter);
     }
 }
 

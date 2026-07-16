@@ -251,6 +251,15 @@ void MainWindow::applyMainStyle()
             padding: 8px;
             font-weight: 700;
         }
+        QHeaderView#wordsHeader::section {
+            border-right: 1px solid #dbe4f0;
+        }
+        QHeaderView#wordsHeader::section:last {
+            border-right: none;
+        }
+        QTableWidget#wordsTable::item {
+            border-right: 1px solid #e3e8f0;
+        }
 
         QStatusBar { background-color: #f4f7fb; color: #6b7280; }
         QWidget#navWidget { background-color: #ffffff; border-right: 1px solid #e3e8f0; }
