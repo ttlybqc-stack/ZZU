@@ -7,6 +7,7 @@
 #include "page_review.h"
 #include "page_stats.h"
 #include "page_sentences.h"
+#include "page_tagfilter.h"
 #include <QMessageBox>
 #include <QLabel>
 
@@ -110,15 +111,13 @@ void MainWindow::init()
     ui->pageDev1->layout()->setContentsMargins(0, 0, 0, 0);
     ui->pageDev1->layout()->addWidget(m_pageQuiz);
 
-    // 待开发功能页面2、3（占位）
-    QVBoxLayout *layout2 = new QVBoxLayout(ui->pageDev2);
-    layout2->setContentsMargins(40, 40, 40, 40);
-    layout2->setAlignment(Qt::AlignCenter);
-    QLabel *label2 = new QLabel("🔧 待开发功能2", ui->pageDev2);
-    label2->setStyleSheet("color: #6b7280; font-size: 24px; font-weight: 600;");
-    label2->setAlignment(Qt::AlignCenter);
-    layout2->addWidget(label2);
+    // 待开发功能2：单词筛选页面
+    m_pageTagFilter = new PageTagFilter(m_currentUser.id, m_pageHome->getApiKey(), this);
+    ui->pageDev2->setLayout(new QVBoxLayout);
+    ui->pageDev2->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageDev2->layout()->addWidget(m_pageTagFilter);
 
+    // 待开发功能3（占位）
     QVBoxLayout *layout3 = new QVBoxLayout(ui->pageDev3);
     layout3->setContentsMargins(40, 40, 40, 40);
     layout3->setAlignment(Qt::AlignCenter);
@@ -310,6 +309,8 @@ void MainWindow::onNavButtonClicked(int index)
         m_pageReview->refreshReviewPage();
     } else if (index == 5) {
         m_pageQuiz->refresh();
+    } else if (index == 6) {
+        // 单词筛选页面无额外刷新逻辑
     }
 }
 

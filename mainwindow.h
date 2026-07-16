@@ -13,6 +13,7 @@ class PageQuiz;
 class PageReview;
 class PageStats;
 class PageSentences;
+class PageTagFilter;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -49,6 +50,7 @@ private:
     PageReview *m_pageReview;
     PageStats *m_pageStats;
     PageSentences *m_pageSentences;
+    PageTagFilter *m_pageTagFilter;
 };
 
 #endif // MAINWINDOW_H

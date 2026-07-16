@@ -61,6 +61,9 @@ set(PROJECT_SOURCES
         page_quiz.ui
         circularprogress.h
         circularprogress.cpp
+        # ===== 单词筛选 =====
+        page_tagfilter.h
+        page_tagfilter.cpp
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
