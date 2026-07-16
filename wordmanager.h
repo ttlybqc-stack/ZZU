@@ -77,6 +77,21 @@ public:
     // 返回值：搜索结果的当前页单词列表
     QVector<Word> searchWordsPaged(const QString &keyword, int offset, int limit);
 
+    // ========== 按标签筛选 ==========
+
+    // 按标签获取分页单词列表
+    // 参数：
+    //   tag    — 单词等级标签（"基础"/"四级"/"六级"，空字符串表示全部）
+    //   offset — 起始偏移量
+    //   limit  — 每页数量
+    // 返回值：当前页的单词列表
+    QVector<Word> getWordsByTag(const QString &tag, int offset, int limit);
+
+    // 按标签统计单词数量
+    // 参数：tag — 单词等级标签（空字符串表示全部）
+    // 返回值：符合条件的单词数量
+    int getWordsByTagCount(const QString &tag);
+
     // ========== 单词查询 ==========
 
     // 获取单词总数

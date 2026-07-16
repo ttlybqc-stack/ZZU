@@ -507,6 +507,64 @@ QVector<Word> WordManager::getWordsPaged(int offset, int limit)
     return list;
 }
 
+// ============================================================================
+// ======================== 按标签筛选 ========================================
+// ============================================================================
+
+// 按标签获取分页单词列表
+// 参数：
+//   tag    — 单词等级标签（"基础"/"四级"/"六级"，空字符串表示全部）
+//   offset — 起始偏移量
+//   limit  — 每页数量
+// 返回值：当前页的单词列表
+QVector<Word> WordManager::getWordsByTag(const QString &tag, int offset, int limit)
+{
+    QVector<Word> list;
+    QSqlQuery query;
+    if (tag.isEmpty()) {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words LIMIT :limit OFFSET :offset");
+    } else {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE tag = :tag LIMIT :limit OFFSET :offset");
+        query.bindValue(":tag", tag);
+    }
+    query.bindValue(":limit", limit);
+    query.bindValue(":offset", offset);
+    query.exec();
+
+    while (query.next()) {
+        Word w;
+        w.id       = query.value(0).toInt();
+        w.word     = query.value(1).toString();
+        w.phonetic = query.value(2).toString();
+        w.meaning  = query.value(3).toString();
+        w.tag      = query.value(4).toString();
+        list.append(w);
+    }
+
+    return list;
+}
+
+// 按标签统计单词数量
+// 参数：tag — 单词等级标签（空字符串表示全部）
+// 返回值：符合条件的单词数量
+int WordManager::getWordsByTagCount(const QString &tag)
+{
+    QSqlQuery query;
+    if (tag.isEmpty()) {
+        query.exec("SELECT COUNT(*) FROM words");
+    } else {
+        query.prepare("SELECT COUNT(*) FROM words WHERE tag = :tag");
+        query.bindValue(":tag", tag);
+        query.exec();
+    }
+    if (query.next()) return query.value(0).toInt();
+    return 0;
+}
+
+// ============================================================================
+// ======================== 搜索 + 分页功能 ===================================
+// ============================================================================
+
 // 搜索并分页获取单词列表
 // 参数：
 //   keyword — 搜索关键词
