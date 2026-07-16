@@ -1,7 +1,7 @@
 #include "page_tagfilter.h"
 #include "worddetaildialog.h"
+#include "flowlayout.h"
 #include <QVBoxLayout>
-#include <QHBoxLayout>
 #include <QHeaderView>
 
 PageTagFilter::PageTagFilter(int userId, const QString &apiKey, QWidget *parent)
@@ -21,25 +21,39 @@ PageTagFilter::PageTagFilter(int userId, const QString &apiKey, QWidget *parent)
     title->setStyleSheet("font-size: 20px; font-weight: 700; color: #1f2937;");
     layout->addWidget(title);
 
-    QLabel *tip = new QLabel("按等级筛选单词，点击单词行查看详情。");
+    QLabel *tip = new QLabel("按词库分类筛选单词，点击单词行查看详情。");
     tip->setStyleSheet("font-size: 13px; color: #6b7280;");
     layout->addWidget(tip);
 
-    // ===== 等级筛选按钮组 =====
-    QHBoxLayout *tagLayout = new QHBoxLayout();
-    tagLayout->setSpacing(8);
+    // ===== 等级筛选按钮组（流式布局，自动换行） =====
+    FlowLayout *tagLayout = new FlowLayout(nullptr, 0, 8, 8);
     m_tagGroup = new QButtonGroup(this);
     m_tagGroup->setExclusive(true);
 
     struct TagInfo { QString text; QString tag; };
     TagInfo tags[] = {
         {"全部", ""},
-        {"基础", "基础"},
         {"四级", "四级"},
-        {"六级", "六级"}
+        {"六级", "六级"},
+        {"考研", "考研"},
+        {"雅思", "雅思"},
+        {"托福", "托福"},
+        {"GRE", "GRE"},
+        {"GMAT", "GMAT"},
+        {"SAT", "SAT"},
+        {"专四", "专四"},
+        {"专八", "专八"},
+        {"高考", "高考"},
+        {"中考", "中考"},
+        {"BEC商务英语", "BEC商务英语"},
+        {"人教版初中", "人教版初中"},
+        {"人教版高中", "人教版高中"},
+        {"人教版小学", "人教版小学"},
+        {"北师大高中", "北师大高中"},
+        {"外研社初中", "外研社初中"}
     };
 
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i < 19; ++i) {
         QPushButton *btn = new QPushButton(tags[i].text);
         btn->setCheckable(true);
         btn->setProperty("tagValue", tags[i].tag);
@@ -52,7 +66,6 @@ PageTagFilter::PageTagFilter(int userId, const QString &apiKey, QWidget *parent)
         tagLayout->addWidget(btn);
     }
     m_tagGroup->button(0)->setChecked(true);
-    tagLayout->addStretch();
     layout->addLayout(tagLayout);
 
     connect(m_tagGroup, QOverload<int>::of(&QButtonGroup::idClicked),
