@@ -14,7 +14,7 @@ ReviewDialog::ReviewDialog(int userId, QWidget *parent) :
 {
     setWindowFlags(Qt::FramelessWindowHint);
     setAttribute(Qt::WA_TranslucentBackground);
-    setFixedSize(420, 440);
+    setFixedSize(460, 500);
 
     // 无边框窗口不会自动居中，手动计算居中位置
     if (parent) {
@@ -24,7 +24,7 @@ ReviewDialog::ReviewDialog(int userId, QWidget *parent) :
 
     QWidget *card = new QWidget(this);
     card->setObjectName("reviewCard");
-    card->setFixedSize(420, 440);
+    card->setFixedSize(460, 500);
 
     QGraphicsDropShadowEffect *shadow = new QGraphicsDropShadowEffect(this);
     shadow->setBlurRadius(15);
@@ -40,8 +40,8 @@ ReviewDialog::ReviewDialog(int userId, QWidget *parent) :
     contentWidget->setObjectName("contentWidget");
 
     QVBoxLayout *contentLayout = new QVBoxLayout(contentWidget);
-    contentLayout->setContentsMargins(32, 28, 32, 24);
-    contentLayout->setSpacing(10);
+    contentLayout->setContentsMargins(32, 32, 32, 24);
+    contentLayout->setSpacing(8);
 
     QHBoxLayout *headerLayout = new QHBoxLayout();
 
@@ -80,8 +80,10 @@ ReviewDialog::ReviewDialog(int userId, QWidget *parent) :
     m_progressLabel->setStyleSheet("font-size: 13px; color: #9ca3af;");
     contentLayout->addWidget(m_progressLabel);
 
+    contentLayout->addSpacing(12);
+
     m_wordLabel = new QLabel(contentWidget);
-    m_wordLabel->setStyleSheet("font-size: 36px; font-weight: 700; color: #1f2937;");
+    m_wordLabel->setStyleSheet("font-size: 32px; font-weight: 700; color: #1f2937;");
     m_wordLabel->setAlignment(Qt::AlignCenter);
     contentLayout->addWidget(m_wordLabel);
 
@@ -102,8 +104,9 @@ ReviewDialog::ReviewDialog(int userId, QWidget *parent) :
     contentLayout->addWidget(separator);
 
     m_meaningLabel = new QLabel(contentWidget);
-    m_meaningLabel->setStyleSheet("font-size: 20px; font-weight: 500; color: #374151;");
+    m_meaningLabel->setStyleSheet("font-size: 16px; font-weight: 500; color: #374151;");
     m_meaningLabel->setAlignment(Qt::AlignCenter);
+    m_meaningLabel->setWordWrap(true);
     contentLayout->addWidget(m_meaningLabel);
 
     m_tagLabel = new QLabel(contentWidget);
@@ -111,7 +114,7 @@ ReviewDialog::ReviewDialog(int userId, QWidget *parent) :
     m_tagLabel->setAlignment(Qt::AlignCenter);
     contentLayout->addWidget(m_tagLabel);
 
-    contentLayout->addStretch();
+    contentLayout->addSpacing(8);
 
     QHBoxLayout *btnLayout = new QHBoxLayout();
     btnLayout->setSpacing(20);
@@ -203,10 +206,9 @@ void ReviewDialog::showNextWord()
         return;
     }
 
-    m_wordLabel->setStyleSheet("");
-
     QMap<QString, QVariant> wordData = m_reviewWords[m_currentIndex];
 
+    m_wordLabel->setStyleSheet("font-size: 32px; font-weight: 700; color: #1f2937;");
     m_wordLabel->setText(wordData["word"].toString());
     m_idLabel->setText(QString("ID: %1").arg(wordData["id"].toInt()));
     m_phoneticLabel->setText(wordData["phonetic"].toString());
