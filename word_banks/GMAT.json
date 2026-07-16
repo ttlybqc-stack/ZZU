@@ -37,7 +37,7 @@
   },
   {
     "word": "abstract",
-    "phonetic": "",
+    "phonetic": "/'æbstrækt/",
     "meaning": "n. 摘要；抽象；抽象的概念；adj. 抽象的；深奥的；v. 摘要；提取；使……抽象化；转移(注意力、兴趣等)；使心不在焉",
     "tag": "GMAT"
   },
@@ -85,7 +85,7 @@
   },
   {
     "word": "acclaim",
-    "phonetic": "",
+    "phonetic": "/ə'kleɪm/",
     "meaning": "v. 称赞；为…喝彩，向…欢呼；n. 欢呼，喝彩；称赞",
     "tag": "GMAT"
   },
@@ -127,7 +127,7 @@
   },
   {
     "word": "accounting",
-    "phonetic": "",
+    "phonetic": "/ə'kaʊntɪŋ/",
     "meaning": "n. 会计，会计学；账单；v. 解释（account的ing形式）；叙述",
     "tag": "GMAT"
   },
@@ -205,7 +205,7 @@
   },
   {
     "word": "acquisition",
-    "phonetic": "",
+    "phonetic": "/,ækwɪ'zɪʃ(ə)n/",
     "meaning": "n. 获得物，获得；收购",
     "tag": "GMAT"
   },
@@ -271,7 +271,7 @@
   },
   {
     "word": "addictive",
-    "phonetic": "",
+    "phonetic": "/ə'dɪktɪv/",
     "meaning": "adj. 使人上瘾的",
     "tag": "GMAT"
   },
@@ -373,7 +373,7 @@
   },
   {
     "word": "advocate",
-    "phonetic": "",
+    "phonetic": "/'ædvəkeɪt；-ət/",
     "meaning": "v.  提倡， 支持；n.  支持者， 提倡者",
     "tag": "GMAT"
   },
@@ -619,7 +619,7 @@
   },
   {
     "word": "altitude",
-    "phonetic": "",
+    "phonetic": "/'æltɪtjuːd/",
     "meaning": "n. 高地；高度；[数] 顶垂线；（等级和地位等的）高级；海拔",
     "tag": "GMAT"
   },
@@ -697,7 +697,7 @@
   },
   {
     "word": "amenable",
-    "phonetic": "",
+    "phonetic": "/ə'miːnəb(ə)l/",
     "meaning": "adj. 有责任的：顺从的，服从的；有义务的；经得起检验的",
     "tag": "GMAT"
   },
@@ -715,7 +715,7 @@
   },
   {
     "word": "amino acid",
-    "phonetic": "",
+    "phonetic": "/əˌmiːnou 'æsɪd/",
     "meaning": "n.  氨基酸， 胺酸",
     "tag": "GMAT"
   },
@@ -763,13 +763,13 @@
   },
   {
     "word": "analog",
-    "phonetic": "",
+    "phonetic": "/'ænəlɔːg/",
     "meaning": "n.  类似物",
     "tag": "GMAT"
   },
   {
     "word": "analogue",
-    "phonetic": "",
+    "phonetic": "/'ænəlɔːg/",
     "meaning": "n.  类似物",
     "tag": "GMAT"
   },
@@ -781,7 +781,7 @@
   },
   {
     "word": "analytic",
-    "phonetic": "",
+    "phonetic": "/ˌænə'lɪtɪk(l)/",
     "meaning": "adj.  分析的",
     "tag": "GMAT"
   },
@@ -847,7 +847,7 @@
   },
   {
     "word": "angle",
-    "phonetic": "",
+    "phonetic": "/'æŋg(ə)l/",
     "meaning": "v. 钓鱼；谋取；n. 角度，角，方面",
     "tag": "GMAT"
   },
@@ -1009,7 +1009,7 @@
   },
   {
     "word": "apparatus",
-    "phonetic": "",
+    "phonetic": "/ˌæpəˈreɪtəs/",
     "meaning": "n. 装置，设备；仪器；器官",
     "tag": "GMAT"
   },
@@ -1105,7 +1105,7 @@
   },
   {
     "word": "appropriate",
-    "phonetic": "",
+    "phonetic": "/ə'prəʊprɪət/",
     "meaning": "adj. 适当的；恰当的；合适的；v. 占用，拨出",
     "tag": "GMAT"
   },
@@ -1207,7 +1207,7 @@
   },
   {
     "word": "archenemy",
-    "phonetic": "",
+    "phonetic": "/'ɑːtʃ'enəmɪ/",
     "meaning": "n. 主要敌人，大敌；撒旦，魔王",
     "tag": "GMAT"
   },
@@ -1249,7 +1249,7 @@
   },
   {
     "word": "arm",
-    "phonetic": "",
+    "phonetic": "/ɑːm/",
     "meaning": "n. 手臂；武器；袖子；装备；部门；v. 武装起来",
     "tag": "GMAT"
   },
@@ -1267,7 +1267,7 @@
   },
   {
     "word": "artery",
-    "phonetic": "",
+    "phonetic": "/'ɑːtərɪ/",
     "meaning": "n. 动脉；干道；主流",
     "tag": "GMAT"
   },
@@ -1279,7 +1279,7 @@
   },
   {
     "word": "articulate",
-    "phonetic": "",
+    "phonetic": "/ɑ:'tɪkjʊleɪt/",
     "meaning": "v.  清楚地表达；adj.  善于表达的",
     "tag": "GMAT"
   },
@@ -1339,7 +1339,7 @@
   },
   {
     "word": "aspiration",
-    "phonetic": "",
+    "phonetic": "/æspə'reɪʃ(ə)n/",
     "meaning": "n. 渴望；抱负；送气；吸气；吸引术",
     "tag": "GMAT"
   },
@@ -1363,7 +1363,7 @@
   },
   {
     "word": "assertion",
-    "phonetic": "",
+    "phonetic": "/ə'sɜːʃ(ə)n/",
     "meaning": "n. 断言，声明；主张，要求；坚持；认定",
     "tag": "GMAT"
   },
@@ -1375,7 +1375,7 @@
   },
   {
     "word": "asset",
-    "phonetic": "",
+    "phonetic": "/'æset/",
     "meaning": "n. 资产；优点；有用的东西；有利条件；财产；有价值的人或物",
     "tag": "GMAT"
   },
@@ -1405,7 +1405,7 @@
   },
   {
     "word": "assume",
-    "phonetic": "",
+    "phonetic": "/ə'sjuːm/",
     "meaning": "v. 假定；设想；承担；采取",
     "tag": "GMAT"
   },
@@ -1441,7 +1441,7 @@
   },
   {
     "word": "atmosphere",
-    "phonetic": "",
+    "phonetic": "/'ætməsfɪə/",
     "meaning": "n. 气氛；大气；空气",
     "tag": "GMAT"
   },
@@ -1465,7 +1465,7 @@
   },
   {
     "word": "attendance",
-    "phonetic": "",
+    "phonetic": "/ə'tend(ə)ns/",
     "meaning": "n. 出席；到场；出席人数；考勤",
     "tag": "GMAT"
   },
@@ -1477,7 +1477,7 @@
   },
   {
     "word": "attorney",
-    "phonetic": "",
+    "phonetic": "/ə'tɜːnɪ/",
     "meaning": "n. 律师；代理人；检查官",
     "tag": "GMAT"
   },
@@ -1495,7 +1495,7 @@
   },
   {
     "word": "attribute",
-    "phonetic": "",
+    "phonetic": "/ə'trɪbjuːt/",
     "meaning": "v.  把…归于；n.  属性， 品质",
     "tag": "GMAT"
   },
@@ -1513,13 +1513,13 @@
   },
   {
     "word": "audiophile",
-    "phonetic": "",
+    "phonetic": "/'ɔːdɪə(ʊ)faɪl/",
     "meaning": "n. 唱片爱好者；爱玩高级音响的人",
     "tag": "GMAT"
   },
   {
     "word": "audit",
-    "phonetic": "",
+    "phonetic": "/'ɔːdɪt/",
     "meaning": "v. 审计；[审计] 查账；n. 审计；[审计] 查账",
     "tag": "GMAT"
   },
@@ -1603,7 +1603,7 @@
   },
   {
     "word": "automobile",
-    "phonetic": "",
+    "phonetic": "/'ɔːtəməbiːl/",
     "meaning": "n. 汽车；v. 驾驶汽车",
     "tag": "GMAT"
   },
@@ -1627,7 +1627,7 @@
   },
   {
     "word": "average",
-    "phonetic": "",
+    "phonetic": "/'æv(ə)rɪdʒ/",
     "meaning": "n. 平均；平均数；海损；adj. 平均的；普通的；通常的；v. 算出…的平均数；将…平均分配；使…平衡",
     "tag": "GMAT"
   },
@@ -1651,7 +1651,7 @@
   },
   {
     "word": "aviator",
-    "phonetic": "",
+    "phonetic": "/'eɪvieɪtər/",
     "meaning": "n.  飞行家， 飞行员",
     "tag": "GMAT"
   },
@@ -1711,7 +1711,7 @@
   },
   {
     "word": "bar",
-    "phonetic": "",
+    "phonetic": "/bɑː/",
     "meaning": "n. 条，棒；酒吧；障碍；法庭；v. 禁止；阻拦；prep. 除……外",
     "tag": "GMAT"
   },
@@ -1849,7 +1849,7 @@
   },
   {
     "word": "benefit",
-    "phonetic": "",
+    "phonetic": "/'benɪfɪt/",
     "meaning": "n. 利益，好处；救济金；v. 有益于，对…有益",
     "tag": "GMAT"
   },
@@ -1873,7 +1873,7 @@
   },
   {
     "word": "better-off",
-    "phonetic": "",
+    "phonetic": "/'betər'ɔːf/",
     "meaning": "adj.  境况较好或较富裕",
     "tag": "GMAT"
   },
@@ -1945,7 +1945,7 @@
   },
   {
     "word": "bioengineer",
-    "phonetic": "",
+    "phonetic": "/'baɪəʊ,endʒɪ'nɪə/",
     "meaning": "n. 生物工程师",
     "tag": "GMAT"
   },
@@ -1981,7 +1981,7 @@
   },
   {
     "word": "bisector",
-    "phonetic": "",
+    "phonetic": "/baɪ'sektə/",
     "meaning": "n. [数] 二等分线；二等分物",
     "tag": "GMAT"
   },
@@ -2017,7 +2017,7 @@
   },
   {
     "word": "block",
-    "phonetic": "",
+    "phonetic": "/blɒk/",
     "meaning": "n. 块；街区；大厦；障碍物；v. 阻止；阻塞；限制；封盖；adj. 成批的，大块的；交通堵塞的",
     "tag": "GMAT"
   },
@@ -2071,7 +2071,7 @@
   },
   {
     "word": "bolt",
-    "phonetic": "",
+    "phonetic": "/bəʊlt/",
     "meaning": "n. 螺栓，螺钉；闪电，雷电；门闩；弩箭;（布的）一匹，一卷；v. 筛选；囫囵吞下；（把门、窗等）闩上；突然说出，脱口说出；adv. 突然地；像箭似地；直立地",
     "tag": "GMAT"
   },
@@ -2083,13 +2083,13 @@
   },
   {
     "word": "bona fide",
-    "phonetic": "",
+    "phonetic": "/ˌbounə 'faɪd/",
     "meaning": "adj.  可信的； 真诚的， 真实的",
     "tag": "GMAT"
   },
   {
     "word": "bond",
-    "phonetic": "",
+    "phonetic": "/bɒnd/",
     "meaning": "n. 债券；结合；约定；粘合剂；纽带；v. 结合，团结在一起",
     "tag": "GMAT"
   },
@@ -2137,7 +2137,7 @@
   },
   {
     "word": "bound",
-    "phonetic": "",
+    "phonetic": "/baʊnd/",
     "meaning": "adj. 有义务的；必定的；受约束的；装有封面的；v. 束缚；使跳跃；n. 范围；跳跃",
     "tag": "GMAT"
   },
@@ -2191,7 +2191,7 @@
   },
   {
     "word": "bring about",
-    "phonetic": "",
+    "phonetic": "/brɪŋ ə'baut/",
     "meaning": "引起；使掉头",
     "tag": "GMAT"
   },
@@ -2239,7 +2239,7 @@
   },
   {
     "word": "bucolic",
-    "phonetic": "",
+    "phonetic": "/bjuː'kɑːlɪk/",
     "meaning": "adj.  乡村的； 田园风味的",
     "tag": "GMAT"
   },
@@ -2251,7 +2251,7 @@
   },
   {
     "word": "budworm",
-    "phonetic": "",
+    "phonetic": "/'bʌdwɜːm/",
     "meaning": "n. 蚜虫",
     "tag": "GMAT"
   },
@@ -2389,7 +2389,7 @@
   },
   {
     "word": "calf",
-    "phonetic": "",
+    "phonetic": "/kɑːf/",
     "meaning": "n. [解剖] 腓肠，小腿；小牛；小牛皮；(鲸等大哺乳动物的)幼崽",
     "tag": "GMAT"
   },
@@ -2431,7 +2431,7 @@
   },
   {
     "word": "candidate",
-    "phonetic": "",
+    "phonetic": "/'kændɪdeɪt; -dət/",
     "meaning": "n. 候选人，候补者；应试者",
     "tag": "GMAT"
   },
@@ -2485,7 +2485,7 @@
   },
   {
     "word": "capture",
-    "phonetic": "",
+    "phonetic": "/'kæptʃə/",
     "meaning": "v. 俘获；夺得；捕捉，拍摄,录制；n. 捕获；战利品，俘虏",
     "tag": "GMAT"
   },
@@ -2521,13 +2521,13 @@
   },
   {
     "word": "cardiac",
-    "phonetic": "",
+    "phonetic": "/'kɑːdɪæk/",
     "meaning": "n. 强心剂；强胃剂；adj. 心脏的；心脏病的；贲门的",
     "tag": "GMAT"
   },
   {
     "word": "cardinal",
-    "phonetic": "",
+    "phonetic": "/'kɑːd(ɪ)n(ə)l/",
     "meaning": "n. 红衣主教；枢机主教；鲜红色；【鸟类】(北美)主红雀；adj. 主要的，基本的；深红色的",
     "tag": "GMAT"
   },
@@ -2611,13 +2611,13 @@
   },
   {
     "word": "cascade",
-    "phonetic": "",
+    "phonetic": "/kæs'keɪd/",
     "meaning": "n. 小瀑布，瀑布状物；串联；v. 像瀑布般大量倾泻下来",
     "tag": "GMAT"
   },
   {
     "word": "caseload",
-    "phonetic": "",
+    "phonetic": "/'keɪsləʊd/",
     "meaning": "n. 待处理案件之数量",
     "tag": "GMAT"
   },
@@ -2653,13 +2653,13 @@
   },
   {
     "word": "catalog",
-    "phonetic": "",
+    "phonetic": "/kætəlɔg/",
     "meaning": "v.  为…编目录；n. 商品目录；",
     "tag": "GMAT"
   },
   {
     "word": "catalogue",
-    "phonetic": "",
+    "phonetic": "/kætəlɔg/",
     "meaning": "v.  为…编目录；n. 商品目录；",
     "tag": "GMAT"
   },
@@ -2683,7 +2683,7 @@
   },
   {
     "word": "categorical",
-    "phonetic": "",
+    "phonetic": "/kætɪ'gɒrɪk(ə)l/",
     "meaning": "adj. 绝对的（名词categoricalness，副词categorically，异体字categoric）；直截了当的；无条件的；属于某一范畴的",
     "tag": "GMAT"
   },
@@ -2851,7 +2851,7 @@
   },
   {
     "word": "chart",
-    "phonetic": "",
+    "phonetic": "/tʃɑːt/",
     "meaning": "n. 图表；海图；图纸；排行榜；v. 绘制…的图表；在海图上标出；详细计划；记录；记述；跟踪（进展或发展",
     "tag": "GMAT"
   },
@@ -2887,7 +2887,7 @@
   },
   {
     "word": "chip",
-    "phonetic": "",
+    "phonetic": "/tʃɪp/",
     "meaning": "v. 削，凿；削成碎片；n. [电子] 芯片；筹码；碎片；(食物的) 小片; 薄片",
     "tag": "GMAT"
   },
@@ -2899,7 +2899,7 @@
   },
   {
     "word": "chord",
-    "phonetic": "",
+    "phonetic": "/kɔːd/",
     "meaning": "n. 弦；和弦；香水的基调",
     "tag": "GMAT"
   },
@@ -2917,7 +2917,7 @@
   },
   {
     "word": "chronic",
-    "phonetic": "",
+    "phonetic": "/'krɑːnɪk(l)/",
     "meaning": "adj.  长期的， 慢性的",
     "tag": "GMAT"
   },
@@ -2995,7 +2995,7 @@
   },
   {
     "word": "circumvent",
-    "phonetic": "",
+    "phonetic": "/sɜːkəm'vent/",
     "meaning": "v. 包围；智取；绕行，规避",
     "tag": "GMAT"
   },
@@ -3133,7 +3133,7 @@
   },
   {
     "word": "code",
-    "phonetic": "",
+    "phonetic": "/koud/",
     "meaning": "n.  法规； 准则",
     "tag": "GMAT"
   },
@@ -3157,7 +3157,7 @@
   },
   {
     "word": "coherent",
-    "phonetic": "",
+    "phonetic": "/kə(ʊ)'hɪər(ə)nt/",
     "meaning": "adj. 连贯的，一致的；明了的；清晰的；凝聚性的；互相耦合的；粘在一起的",
     "tag": "GMAT"
   },
@@ -3169,7 +3169,7 @@
   },
   {
     "word": "coincide",
-    "phonetic": "",
+    "phonetic": "/,kəʊɪn'saɪd/",
     "meaning": "v. 一致，符合；同时发生",
     "tag": "GMAT"
   },
@@ -3187,7 +3187,7 @@
   },
   {
     "word": "collapse",
-    "phonetic": "",
+    "phonetic": "/kə'læps/",
     "meaning": "v. 倒塌；瓦解；暴跌；n. 倒塌；失败；衰竭",
     "tag": "GMAT"
   },
@@ -3289,7 +3289,7 @@
   },
   {
     "word": "commerce",
-    "phonetic": "",
+    "phonetic": "/'kɒmɜːs/",
     "meaning": "n. 贸易；商业；商务",
     "tag": "GMAT"
   },
@@ -3355,7 +3355,7 @@
   },
   {
     "word": "commute",
-    "phonetic": "",
+    "phonetic": "/kə'mjuːt/",
     "meaning": "v. （搭乘车、船等）通勤；代偿；n. 通勤（口语）",
     "tag": "GMAT"
   },
@@ -3421,7 +3421,7 @@
   },
   {
     "word": "compensatorily",
-    "phonetic": "",
+    "phonetic": "/kəm'pensətɔːrili/",
     "meaning": "adv.  补偿性地",
     "tag": "GMAT"
   },
@@ -3463,7 +3463,7 @@
   },
   {
     "word": "complement",
-    "phonetic": "",
+    "phonetic": "/'kɒmplɪm(ə)nt/",
     "meaning": "v.  补充；n.  补足物； 【生】 补体",
     "tag": "GMAT"
   },
@@ -3499,13 +3499,13 @@
   },
   {
     "word": "composition",
-    "phonetic": "",
+    "phonetic": "/kɒmpə'zɪʃ(ə)n/",
     "meaning": "n. 作文，作曲，作品；[材] 构成；合成物；成分",
     "tag": "GMAT"
   },
   {
     "word": "compound",
-    "phonetic": "",
+    "phonetic": "/'kɒmpaʊnd/",
     "meaning": "n. [化学] 化合物；混合物；复合词；adj. 复合的；混合的；v. 合成；混合；恶化，加重；和解，妥协",
     "tag": "GMAT"
   },
@@ -3595,7 +3595,7 @@
   },
   {
     "word": "concern",
-    "phonetic": "",
+    "phonetic": "/kən'sɜːn/",
     "meaning": "v. 涉及，关系到；使担心；n. 关系；关心；关心的事；忧虑",
     "tag": "GMAT"
   },
@@ -3655,7 +3655,7 @@
   },
   {
     "word": "condescending",
-    "phonetic": "",
+    "phonetic": "/kɒndɪ'sendɪŋ/",
     "meaning": "adj. 表现出优越感的；居高临下的；v. 屈尊（condescend的ing形式）",
     "tag": "GMAT"
   },
@@ -3667,13 +3667,13 @@
   },
   {
     "word": "condominium",
-    "phonetic": "",
+    "phonetic": "/,kɒndə'mɪnɪəm/",
     "meaning": "n. 共同统治；财产共有权；独立产权的公寓",
     "tag": "GMAT"
   },
   {
     "word": "conduct",
-    "phonetic": "",
+    "phonetic": "/'kɒndʌkt/",
     "meaning": "v.  实施， 指导； 传导；n.  行为",
     "tag": "GMAT"
   },
@@ -3715,7 +3715,7 @@
   },
   {
     "word": "confine",
-    "phonetic": "",
+    "phonetic": "/kən'faɪn/",
     "meaning": "n. 界限，边界;约束；限制；v. 限制；禁闭",
     "tag": "GMAT"
   },
@@ -3763,7 +3763,7 @@
   },
   {
     "word": "congestion",
-    "phonetic": "",
+    "phonetic": "/kən'dʒestʃ(ə)n/",
     "meaning": "n. 拥挤；拥塞；淤血",
     "tag": "GMAT"
   },
@@ -3793,7 +3793,7 @@
   },
   {
     "word": "congruent",
-    "phonetic": "",
+    "phonetic": "/'kɒŋgrʊənt/",
     "meaning": "adj. 适合的，一致的；全等的；和谐的",
     "tag": "GMAT"
   },
@@ -3991,7 +3991,7 @@
   },
   {
     "word": "contaminate",
-    "phonetic": "",
+    "phonetic": "/kən'tæmɪneɪt/",
     "meaning": "v. 污染，弄脏",
     "tag": "GMAT"
   },
@@ -4033,7 +4033,7 @@
   },
   {
     "word": "contingent",
-    "phonetic": "",
+    "phonetic": "/kən'tɪndʒ(ə)nt/",
     "meaning": "adj. 因情况而异的；不一定的；偶然发生的；可能的；依情况而定的；偶然的；[逻]有条件的；n. 分遣队；偶然事件；分得部分；代表团",
     "tag": "GMAT"
   },
@@ -4045,7 +4045,7 @@
   },
   {
     "word": "contract",
-    "phonetic": "",
+    "phonetic": "/'kɒntrækt/",
     "meaning": "v.  感染； 收缩；n.  合同， 契约",
     "tag": "GMAT"
   },
@@ -4081,7 +4081,7 @@
   },
   {
     "word": "contribute",
-    "phonetic": "",
+    "phonetic": "/kən'trɪbjuːt; 'kɒntrɪbjuːt/",
     "meaning": "v. 贡献，出力；投稿；捐献",
     "tag": "GMAT"
   },
@@ -4147,7 +4147,7 @@
   },
   {
     "word": "conviction",
-    "phonetic": "",
+    "phonetic": "/kən'vɪkʃ(ə)n/",
     "meaning": "n. 定罪；确信；证明有罪；确信，坚定的信仰",
     "tag": "GMAT"
   },
@@ -4177,7 +4177,7 @@
   },
   {
     "word": "copper",
-    "phonetic": "",
+    "phonetic": "/'kɒpə/",
     "meaning": "n. 铜；铜币；警察；adj. 铜制的；v. 镀铜",
     "tag": "GMAT"
   },
@@ -4195,7 +4195,7 @@
   },
   {
     "word": "cork",
-    "phonetic": "",
+    "phonetic": "/kɔːk/",
     "meaning": "n. 软木橡树皮；瓶塞；软木塞；v. 用瓶塞塞住",
     "tag": "GMAT"
   },
@@ -4213,7 +4213,7 @@
   },
   {
     "word": "corporate",
-    "phonetic": "",
+    "phonetic": "/'kɔːp(ə)rət/",
     "meaning": "adj. 法人的；共同的，全体的；社团的；公司的；企业的",
     "tag": "GMAT"
   },
@@ -4411,7 +4411,7 @@
   },
   {
     "word": "cranium",
-    "phonetic": "",
+    "phonetic": "/'kreɪniəm/",
     "meaning": "n.  头颅； 头盖",
     "tag": "GMAT"
   },
@@ -4543,7 +4543,7 @@
   },
   {
     "word": "crust",
-    "phonetic": "",
+    "phonetic": "/krʌst/",
     "meaning": "n. 地壳；外壳；面包皮；坚硬外皮；v. 结硬皮；结成外壳",
     "tag": "GMAT"
   },
@@ -4597,7 +4597,7 @@
   },
   {
     "word": "cult",
-    "phonetic": "",
+    "phonetic": "/kʌlt/",
     "meaning": "n. 祭仪（尤其指宗教上的）；礼拜；狂热信徒",
     "tag": "GMAT"
   },
@@ -4963,7 +4963,7 @@
   },
   {
     "word": "delicacy",
-    "phonetic": "",
+    "phonetic": "/'delɪkəsɪ/",
     "meaning": "n. 美味；佳肴；微妙；精密；精美；敏锐，敏感；世故，圆滑",
     "tag": "GMAT"
   },
@@ -5059,7 +5059,7 @@
   },
   {
     "word": "denominator",
-    "phonetic": "",
+    "phonetic": "/dɪ'nɒmɪneɪtə/",
     "meaning": "n. [数] 分母；命名者；共同特征或共同性质；平均水平或标准",
     "tag": "GMAT"
   },
@@ -5137,7 +5137,7 @@
   },
   {
     "word": "deposit",
-    "phonetic": "",
+    "phonetic": "/dɪ'pɒzɪt/",
     "meaning": "n. 存款；押金；订金；保证金；沉淀物；v. 使沉积；存放",
     "tag": "GMAT"
   },
@@ -5161,13 +5161,13 @@
   },
   {
     "word": "depression",
-    "phonetic": "",
+    "phonetic": "/dɪ'preʃ(ə)n/",
     "meaning": "n. 沮丧；洼地；不景气；忧愁；低气压区",
     "tag": "GMAT"
   },
   {
     "word": "deprivation",
-    "phonetic": "",
+    "phonetic": "/deprɪ'veɪʃ(ə)n/",
     "meaning": "n. 剥夺；损失；免职；匮乏；贫困",
     "tag": "GMAT"
   },
@@ -5185,13 +5185,13 @@
   },
   {
     "word": "derivative",
-    "phonetic": "",
+    "phonetic": "/dɪ'rɪvətɪv/",
     "meaning": "n. [化学] 衍生物，派生物；导数；adj. 派生的；引出的",
     "tag": "GMAT"
   },
   {
     "word": "derive",
-    "phonetic": "",
+    "phonetic": "/dɪ'raɪv/",
     "meaning": "v. 源于；得自；获得；n. (Derive)人名；(法)德里夫",
     "tag": "GMAT"
   },
@@ -5275,7 +5275,7 @@
   },
   {
     "word": "determination",
-    "phonetic": "",
+    "phonetic": "/dɪ,tɜːmɪ'neɪʃ(ə)n/",
     "meaning": "n. 决心；果断；测定",
     "tag": "GMAT"
   },
@@ -5383,19 +5383,19 @@
   },
   {
     "word": "diesel",
-    "phonetic": "",
+    "phonetic": "/'diːz(ə)l/",
     "meaning": "n. 柴油机；柴油；（俚）健康的身体；adj. 内燃机传动的；供内燃机用的",
     "tag": "GMAT"
   },
   {
     "word": "dietary",
-    "phonetic": "",
+    "phonetic": "/'daɪət(ə)rɪ/",
     "meaning": "n. 规定的食物；饮食的规定；食谱；adj. 饮食的，饭食的，规定食物的",
     "tag": "GMAT"
   },
   {
     "word": "difference",
-    "phonetic": "",
+    "phonetic": "/'dɪf(ə)r(ə)ns/",
     "meaning": "n. 差异；不同；争执",
     "tag": "GMAT"
   },
@@ -5443,7 +5443,7 @@
   },
   {
     "word": "dimension",
-    "phonetic": "",
+    "phonetic": "/dɪ'menʃ(ə)n; daɪ-/",
     "meaning": "n. 方面;[数] 维；尺寸；次元；容积 vt标出尺寸；adj. 规格的",
     "tag": "GMAT"
   },
@@ -5593,7 +5593,7 @@
   },
   {
     "word": "discriminate",
-    "phonetic": "",
+    "phonetic": "/dɪ'skrɪmɪneɪt/",
     "meaning": "v. 歧视；区别；辨别",
     "tag": "GMAT"
   },
@@ -5647,7 +5647,7 @@
   },
   {
     "word": "dismal",
-    "phonetic": "",
+    "phonetic": "/'dɪzm(ə)l/",
     "meaning": "adj. 凄凉的，忧郁的；阴沉的，沉闷的；n. 低落的情绪",
     "tag": "GMAT"
   },
@@ -5665,7 +5665,7 @@
   },
   {
     "word": "dismiss",
-    "phonetic": "",
+    "phonetic": "/dɪs'mɪs/",
     "meaning": "v. 解散；解雇；开除；让离开；不予理会、不予考虑",
     "tag": "GMAT"
   },
@@ -5815,7 +5815,7 @@
   },
   {
     "word": "distributor",
-    "phonetic": "",
+    "phonetic": "/dɪ'strɪbjʊtə/",
     "meaning": "n. 经销商；批发商；[电] 分配器；分配者；散布者；[电] 配电盘",
     "tag": "GMAT"
   },
@@ -5881,7 +5881,7 @@
   },
   {
     "word": "dividend",
-    "phonetic": "",
+    "phonetic": "/'dɪvɪdend/",
     "meaning": "n. 红利；股息；[数] 被除数；奖金",
     "tag": "GMAT"
   },
@@ -5893,7 +5893,7 @@
   },
   {
     "word": "division",
-    "phonetic": "",
+    "phonetic": "/dɪ'vɪʒ(ə)n/",
     "meaning": "n. [数] 除法；部门；分配；分割；师（军队）；赛区",
     "tag": "GMAT"
   },
@@ -6025,7 +6025,7 @@
   },
   {
     "word": "draft",
-    "phonetic": "",
+    "phonetic": "/drɑːft/",
     "meaning": "n. 汇票；草稿；选派；（尤指房间、烟囱、炉子等供暖系统中的）（小股）气流；v. 起草；制定；征募；adj. 初步画出或（写出）的；（设计、草图、提纲或版本）正在起草中的，草拟的；以草稿形式的；草图的",
     "tag": "GMAT"
   },
@@ -6097,7 +6097,7 @@
   },
   {
     "word": "dump",
-    "phonetic": "",
+    "phonetic": "/dʌmp/",
     "meaning": "v. 倾倒；倾卸；丢下，卸下；摆脱，扔弃；倾销；n. 垃圾场；仓库；无秩序地累积",
     "tag": "GMAT"
   },
@@ -6127,7 +6127,7 @@
   },
   {
     "word": "duration",
-    "phonetic": "",
+    "phonetic": "/djʊ'reɪʃ(ə)n/",
     "meaning": "n. 持续，持续的时间，期间",
     "tag": "GMAT"
   },
@@ -6277,7 +6277,7 @@
   },
   {
     "word": "elaborate",
-    "phonetic": "",
+    "phonetic": "/ɪ'læb(ə)rət/",
     "meaning": "adj.  精心制作的；v.  详述， 详细制定",
     "tag": "GMAT"
   },
@@ -6301,7 +6301,7 @@
   },
   {
     "word": "electro",
-    "phonetic": "",
+    "phonetic": "/ɪ'lektrəʊ/",
     "meaning": "n. 电镀物品；vt. 电镀",
     "tag": "GMAT"
   },
@@ -6505,7 +6505,7 @@
   },
   {
     "word": "empirical",
-    "phonetic": "",
+    "phonetic": "/em'pɪrɪk(ə)l; ɪm-/",
     "meaning": "adj. 经验主义的，完全根据经验的；实证的",
     "tag": "GMAT"
   },
@@ -6517,7 +6517,7 @@
   },
   {
     "word": "enact",
-    "phonetic": "",
+    "phonetic": "/ɪ'nækt; e-/",
     "meaning": "v. 颁布；制定法律；扮演；发生",
     "tag": "GMAT"
   },
@@ -6541,7 +6541,7 @@
   },
   {
     "word": "encode",
-    "phonetic": "",
+    "phonetic": "/ɪn'kəʊd; en-/",
     "meaning": "v. （将文字材料）译成密码；编码，编制成计算机语言",
     "tag": "GMAT"
   },
@@ -6565,7 +6565,7 @@
   },
   {
     "word": "encyclopedia",
-    "phonetic": "",
+    "phonetic": "/ɪnˌsaɪkləˈpiːdiə/",
     "meaning": "n. 百科全书（亦是encyclopaedia）",
     "tag": "GMAT"
   },
@@ -6769,7 +6769,7 @@
   },
   {
     "word": "entrepreneurship",
-    "phonetic": "",
+    "phonetic": "/,ɒntrəprə'nɜːʃɪp/",
     "meaning": "n. 企业家精神",
     "tag": "GMAT"
   },
@@ -6835,7 +6835,7 @@
   },
   {
     "word": "episodic",
-    "phonetic": "",
+    "phonetic": "/,epɪ'sɒdɪk/",
     "meaning": "adj. 插曲式的",
     "tag": "GMAT"
   },
@@ -6961,7 +6961,7 @@
   },
   {
     "word": "estate",
-    "phonetic": "",
+    "phonetic": "/ɪ'steɪt; e-/",
     "meaning": "n. 房地产；财产；身份",
     "tag": "GMAT"
   },
@@ -6979,7 +6979,7 @@
   },
   {
     "word": "et al",
-    "phonetic": "",
+    "phonetic": "/ˌet 'æl/",
     "meaning": "adv. 以及其他〔有关的〕人；等人",
     "tag": "GMAT"
   },
@@ -7021,7 +7021,7 @@
   },
   {
     "word": "ethnomusicology",
-    "phonetic": "",
+    "phonetic": "/,eθnəʊmjuːzɪ'kɒlədʒɪ/",
     "meaning": "n. 人种音乐学",
     "tag": "GMAT"
   },
@@ -7171,13 +7171,13 @@
   },
   {
     "word": "excrete",
-    "phonetic": "",
+    "phonetic": "/ɪk'skriːt; ek-/",
     "meaning": "v. 排泄；分泌",
     "tag": "GMAT"
   },
   {
     "word": "excursion",
-    "phonetic": "",
+    "phonetic": "/ɪk'skɜːʃ(ə)n; ek-/",
     "meaning": "n. 偏移；远足；短程旅行；离题；游览，游览团",
     "tag": "GMAT"
   },
@@ -7189,7 +7189,7 @@
   },
   {
     "word": "executive",
-    "phonetic": "",
+    "phonetic": "/ɪg'zekjʊtɪv; eg-/",
     "meaning": "adj. 行政的；经营的；执行的，经营管理的；n. 总经理；执行委员会；执行者；经理主管人员",
     "tag": "GMAT"
   },
@@ -7399,7 +7399,7 @@
   },
   {
     "word": "extinction",
-    "phonetic": "",
+    "phonetic": "/ɪk'stɪŋ(k)ʃ(ə)n; ek-/",
     "meaning": "n. 灭绝；消失；消灭；废止",
     "tag": "GMAT"
   },
@@ -7567,7 +7567,7 @@
   },
   {
     "word": "federal",
-    "phonetic": "",
+    "phonetic": "/'fed(ə)r(ə)l/",
     "meaning": "adj. 联邦的；同盟的；联邦政府的； 联邦制的；adv. 联邦政府地；n. (Federal)人名；(英)费德勒尔",
     "tag": "GMAT"
   },
@@ -7579,7 +7579,7 @@
   },
   {
     "word": "feminist",
-    "phonetic": "",
+    "phonetic": "/'femənɪst/",
     "meaning": "n. 女权主义者；adj. 主张女权的",
     "tag": "GMAT"
   },
@@ -7597,7 +7597,7 @@
   },
   {
     "word": "fertilized",
-    "phonetic": "",
+    "phonetic": "/fɜrtʌlaɪzd/",
     "meaning": "adj. 已受精的",
     "tag": "GMAT"
   },
@@ -7669,7 +7669,7 @@
   },
   {
     "word": "file",
-    "phonetic": "",
+    "phonetic": "/faɪl/",
     "meaning": "n. 文件；档案；文件夹；锉刀；v. 提出；锉；琢磨；把…归档",
     "tag": "GMAT"
   },
@@ -7723,7 +7723,7 @@
   },
   {
     "word": "flat",
-    "phonetic": "",
+    "phonetic": "/flæt/",
     "meaning": "adj. 平的；单调的；不景气的；干脆的；平坦的；扁平的；浅的；adv. （尤指贴着另一表面）平直地；断然地；水平地；直接地，完全地；n. 平地；公寓；平面；vt. 使变平；[音乐]使（音调）下降，尤指降半音；vi. 逐渐变平；[音乐]以降调唱（或奏）",
     "tag": "GMAT"
   },
@@ -7825,7 +7825,7 @@
   },
   {
     "word": "folkway",
-    "phonetic": "",
+    "phonetic": "/'fəʊkweɪ/",
     "meaning": "n. 民风；社会习俗；习惯",
     "tag": "GMAT"
   },
@@ -7849,13 +7849,13 @@
   },
   {
     "word": "forager",
-    "phonetic": "",
+    "phonetic": "/ˈfɑɹ.ɪd͡ʒ.ɚ/",
     "meaning": "n. 搜寻（食物）的人；四处寻找的人",
     "tag": "GMAT"
   },
   {
     "word": "foraging",
-    "phonetic": "",
+    "phonetic": "/'fɔrɪdʒ/",
     "meaning": "n. 觅食（forage的ing形式）；觅食力",
     "tag": "GMAT"
   },
@@ -7897,7 +7897,7 @@
   },
   {
     "word": "forestall",
-    "phonetic": "",
+    "phonetic": "/fɔː'stɔːl/",
     "meaning": "v. 先发制人，预先阻止；垄断，屯积；领先；占先一步",
     "tag": "GMAT"
   },
@@ -8107,7 +8107,7 @@
   },
   {
     "word": "fusion",
-    "phonetic": "",
+    "phonetic": "/'fjuːʒ(ə)n/",
     "meaning": "n. 融合；熔化；熔接；融合物；[物] 核聚变",
     "tag": "GMAT"
   },
@@ -8131,7 +8131,7 @@
   },
   {
     "word": "galaxy",
-    "phonetic": "",
+    "phonetic": "/'gæləksɪ/",
     "meaning": "n. 银河；[天] 星系；银河系；一群显赫的人",
     "tag": "GMAT"
   },
@@ -8167,7 +8167,7 @@
   },
   {
     "word": "generate",
-    "phonetic": "",
+    "phonetic": "/'dʒenəreɪt/",
     "meaning": "v. 使形成；发生；生殖；产生物理反应",
     "tag": "GMAT"
   },
@@ -8239,13 +8239,13 @@
   },
   {
     "word": "get",
-    "phonetic": "",
+    "phonetic": "/get/",
     "meaning": "v. 使得；获得；受到；变成；n. 生殖；幼兽",
     "tag": "GMAT"
   },
   {
     "word": "gimmick",
-    "phonetic": "",
+    "phonetic": "/'gɪmɪk/",
     "meaning": "n. 暗机关；骗人的玩意；花招；vt. 使暗机关；搞骗人的玩意",
     "tag": "GMAT"
   },
@@ -8317,7 +8317,7 @@
   },
   {
     "word": "graphite",
-    "phonetic": "",
+    "phonetic": "/'græfaɪt/",
     "meaning": "n. 石墨；黑铅",
     "tag": "GMAT"
   },
@@ -8341,7 +8341,7 @@
   },
   {
     "word": "grill",
-    "phonetic": "",
+    "phonetic": "/grɪl/",
     "meaning": "v. 烧，烤；；n. 烤架，铁格子；烤肉",
     "tag": "GMAT"
   },
@@ -8371,7 +8371,7 @@
   },
   {
     "word": "gut",
-    "phonetic": "",
+    "phonetic": "/gʌt/",
     "meaning": "n. 内脏；肠子；剧情；胆量；海峡；勇气；直觉；肠；v. 取出内脏；摧毁（建筑物等）的内部；adj. 简单的；本质的，根本的；本能的，直觉的",
     "tag": "GMAT"
   },
@@ -8401,7 +8401,7 @@
   },
   {
     "word": "hail",
-    "phonetic": "",
+    "phonetic": "/heɪl/",
     "meaning": "n. 冰雹；致敬；招呼；一阵；v. 致敬；招呼；向欢呼；猛发；使像下雹样落下（过去式hailed，过去分词hailed，现在分词hailing，第三人称单数hails）；int. 万岁；欢迎",
     "tag": "GMAT"
   },
@@ -8467,7 +8467,7 @@
   },
   {
     "word": "harness",
-    "phonetic": "",
+    "phonetic": "/'hɑːnɪs/",
     "meaning": "v. 治理；套；驾驭；披上甲胄；利用；n. 马具；甲胄；挽具状带子；降落伞背带；日常工作",
     "tag": "GMAT"
   },
@@ -8527,7 +8527,7 @@
   },
   {
     "word": "hedge",
-    "phonetic": "",
+    "phonetic": "/hedʒ/",
     "meaning": "v. 用树篱笆围住；避免作正面答复；n. 对冲，套期保值；树篱；障碍",
     "tag": "GMAT"
   },
@@ -8791,7 +8791,7 @@
   },
   {
     "word": "household",
-    "phonetic": "",
+    "phonetic": "/'haʊshəʊld/",
     "meaning": "adj. 家庭的；日常的；王室的；n. 全家人，一家人；(包括佣工在内的)家庭，户",
     "tag": "GMAT"
   },
@@ -8809,7 +8809,7 @@
   },
   {
     "word": "hue",
-    "phonetic": "",
+    "phonetic": "/hjuː/",
     "meaning": "n. 色彩；色度；色调；叫声",
     "tag": "GMAT"
   },
@@ -8827,7 +8827,7 @@
   },
   {
     "word": "humble",
-    "phonetic": "",
+    "phonetic": "/'hʌmbl/",
     "meaning": "adj. 谦逊的；简陋的；（级别或地位）低下的；不大的；v. 使谦恭；轻松打败（尤指强大的对手）；低声下气",
     "tag": "GMAT"
   },
@@ -8959,7 +8959,7 @@
   },
   {
     "word": "identify",
-    "phonetic": "",
+    "phonetic": "/aɪ'dentɪfaɪ/",
     "meaning": "v. 确定；鉴定；识别，辨认出；使参与；把…看成一样 vi确定；认同；一致",
     "tag": "GMAT"
   },
@@ -8983,7 +8983,7 @@
   },
   {
     "word": "idiosyncrasy",
-    "phonetic": "",
+    "phonetic": "/,ɪdɪə(ʊ)'sɪŋkrəsɪ/",
     "meaning": "n. （个人独有的）气质，性格，习惯，癖好",
     "tag": "GMAT"
   },
@@ -9001,7 +9001,7 @@
   },
   {
     "word": "illegal",
-    "phonetic": "",
+    "phonetic": "/ɪ'liːg(ə)l/",
     "meaning": "adj. [法] 非法的；违法的；违反规则的；n. 非法移民，非法劳工",
     "tag": "GMAT"
   },
@@ -9079,7 +9079,7 @@
   },
   {
     "word": "impact",
-    "phonetic": "",
+    "phonetic": "/'ɪmpækt/",
     "meaning": "n. 影响；效果；碰撞；冲击力；v. 挤入，压紧；撞击；对…产生影响",
     "tag": "GMAT"
   },
@@ -9103,7 +9103,7 @@
   },
   {
     "word": "imperative",
-    "phonetic": "",
+    "phonetic": "/ɪm'perətɪv/",
     "meaning": "adj. 必要的，不可避免的；紧急的；命令的，专横的；势在必行的；[语]祈使的；n. 必要的事；命令；需要；规则；[语]祈使语气",
     "tag": "GMAT"
   },
@@ -9115,7 +9115,7 @@
   },
   {
     "word": "implement",
-    "phonetic": "",
+    "phonetic": "/'ɪmplɪm(ə)nt/",
     "meaning": "v.  实施， 贯彻",
     "tag": "GMAT"
   },
@@ -9127,7 +9127,7 @@
   },
   {
     "word": "implication",
-    "phonetic": "",
+    "phonetic": "/ɪmplɪ'keɪʃ(ə)n/",
     "meaning": "n. 含义；暗示；牵连，卷入；可能的结果，影响",
     "tag": "GMAT"
   },
@@ -9169,7 +9169,7 @@
   },
   {
     "word": "in lieu of",
-    "phonetic": "",
+    "phonetic": "/ˌɪn' luːəv/",
     "meaning": "代，代替",
     "tag": "GMAT"
   },
@@ -9631,7 +9631,7 @@
   },
   {
     "word": "ingenuity",
-    "phonetic": "",
+    "phonetic": "/,ɪndʒɪ'njuːɪtɪ/",
     "meaning": "n. 心灵手巧，独创性；精巧；精巧的装置",
     "tag": "GMAT"
   },
@@ -9709,7 +9709,7 @@
   },
   {
     "word": "inlet",
-    "phonetic": "",
+    "phonetic": "/'ɪnlet/",
     "meaning": "n. 入口，进口；插入物；水湾；v. 引进; 嵌入; 插入;",
     "tag": "GMAT"
   },
@@ -9733,7 +9733,7 @@
   },
   {
     "word": "innovative",
-    "phonetic": "",
+    "phonetic": "/'ɪnəvətɪv/",
     "meaning": "adj. 革新的，创新的；新颖的；有创新精神的",
     "tag": "GMAT"
   },
@@ -9769,7 +9769,7 @@
   },
   {
     "word": "insert",
-    "phonetic": "",
+    "phonetic": "/ɪn'sɜːt/",
     "meaning": "v. 插入；嵌入；n. 插入物；管芯；镶块；[机械]刀片",
     "tag": "GMAT"
   },
@@ -9787,7 +9787,7 @@
   },
   {
     "word": "insofar as",
-    "phonetic": "",
+    "phonetic": "/ˌɪnsə'fɑːr əz/",
     "meaning": "在…的范围内；到…程度",
     "tag": "GMAT"
   },
@@ -9925,7 +9925,7 @@
   },
   {
     "word": "intelligence",
-    "phonetic": "",
+    "phonetic": "/ɪn'telɪdʒ(ə)ns/",
     "meaning": "n. 智力；情报工作；情报机关；理解力；才智，智慧；天分",
     "tag": "GMAT"
   },
@@ -9967,7 +9967,7 @@
   },
   {
     "word": "interaction",
-    "phonetic": "",
+    "phonetic": "/ˌɪntər'ækʃn/",
     "meaning": "n.  相互作用； 互动",
     "tag": "GMAT"
   },
@@ -9991,7 +9991,7 @@
   },
   {
     "word": "interest rate",
-    "phonetic": "",
+    "phonetic": "/'ɪntrɪst reɪt/",
     "meaning": "n. 〔贷款或存款的〕利率，利息率",
     "tag": "GMAT"
   },
@@ -10039,7 +10039,7 @@
   },
   {
     "word": "interpolation",
-    "phonetic": "",
+    "phonetic": "/ɪn,tɜːpəʊ'leɪʃən/",
     "meaning": "n. 插入；篡改；填写；插值",
     "tag": "GMAT"
   },
@@ -10063,7 +10063,7 @@
   },
   {
     "word": "interservice",
-    "phonetic": "",
+    "phonetic": "/,ɪntə'sɜːvɪs/",
     "meaning": "adj. 军种间的",
     "tag": "GMAT"
   },
@@ -10105,7 +10105,7 @@
   },
   {
     "word": "intimate",
-    "phonetic": "",
+    "phonetic": "/'ɪntɪmət/",
     "meaning": "adj.  极为熟知的；v.  暗示；n. 密友；",
     "tag": "GMAT"
   },
@@ -10237,7 +10237,7 @@
   },
   {
     "word": "irradiate",
-    "phonetic": "",
+    "phonetic": "/ɪ'reɪdɪeɪt/",
     "meaning": "v. 照耀；使灿烂；启发；放射；使某物生辉；adj. 发光的",
     "tag": "GMAT"
   },
@@ -10303,7 +10303,7 @@
   },
   {
     "word": "jeopardize",
-    "phonetic": "",
+    "phonetic": "/'dʒepədaɪz/",
     "meaning": "v. 危害；使陷危地；使受危困",
     "tag": "GMAT"
   },
@@ -10405,7 +10405,7 @@
   },
   {
     "word": "lame duck",
-    "phonetic": "",
+    "phonetic": "/'leɪm dʌk/",
     "meaning": "n.  任期将满而未能重新当选的官员",
     "tag": "GMAT"
   },
@@ -10435,7 +10435,7 @@
   },
   {
     "word": "landscape",
-    "phonetic": "",
+    "phonetic": "/'læn(d)skeɪp/",
     "meaning": "n. 风景；风景画；景色；山水画；乡村风景画；地形；（文件的）横向打印格式；v. 对…做景观美化，给…做园林美化；从事庭园设计",
     "tag": "GMAT"
   },
@@ -10657,7 +10657,7 @@
   },
   {
     "word": "literally",
-    "phonetic": "",
+    "phonetic": "/'lɪt(ə)rəlɪ/",
     "meaning": "adv. 照字面地；逐字地；不夸张地；正确地；简直",
     "tag": "GMAT"
   },
@@ -10903,7 +10903,7 @@
   },
   {
     "word": "maldistribution",
-    "phonetic": "",
+    "phonetic": "/,mældɪstrɪ'bjuːʃ(ə)n/",
     "meaning": "n. 分布不均；分配不当，分配不公",
     "tag": "GMAT"
   },
@@ -11035,7 +11035,7 @@
   },
   {
     "word": "markdown",
-    "phonetic": "",
+    "phonetic": "/'mɑːkdəʊn/",
     "meaning": "n. 标低价，[物价] 减价",
     "tag": "GMAT"
   },
@@ -11077,13 +11077,13 @@
   },
   {
     "word": "mass",
-    "phonetic": "",
+    "phonetic": "/mæs/",
     "meaning": "n. 块，团；群众，民众；大量，众多；质量；adj. 群众的，民众的；大规模的，集中的；v. 聚集起来，聚集",
     "tag": "GMAT"
   },
   {
     "word": "mass-transit",
-    "phonetic": "",
+    "phonetic": "/mæs'trænzɪt/",
     "meaning": "n.  公共交通",
     "tag": "GMAT"
   },
@@ -11095,7 +11095,7 @@
   },
   {
     "word": "materialistic",
-    "phonetic": "",
+    "phonetic": "/mə,tɪərɪə'lɪstɪk/",
     "meaning": "adj. 唯物主义的；唯物论的；金钱至上的",
     "tag": "GMAT"
   },
@@ -11185,7 +11185,7 @@
   },
   {
     "word": "median",
-    "phonetic": "",
+    "phonetic": "/'miːdɪən/",
     "meaning": "n. n中值，中位数；三角形中线；梯形中位线；adj. 中值的；中央的",
     "tag": "GMAT"
   },
@@ -11215,7 +11215,7 @@
   },
   {
     "word": "megacity",
-    "phonetic": "",
+    "phonetic": "/'megəsɪtɪ/",
     "meaning": "n. 大城市（人口超过1000万的）",
     "tag": "GMAT"
   },
@@ -11491,7 +11491,7 @@
   },
   {
     "word": "mint",
-    "phonetic": "",
+    "phonetic": "/mɪnt/",
     "meaning": "n. 薄荷；[金融] 造币厂，巨款；v. 铸造，铸币；adj. 完美的",
     "tag": "GMAT"
   },
@@ -11509,7 +11509,7 @@
   },
   {
     "word": "minute",
-    "phonetic": "",
+    "phonetic": "/'mɪnɪt/",
     "meaning": "n. 分，分钟；片刻，一会儿；备忘录，笔记；会议记录；v. 将…记录下来；adj. 微小的，详细的 [maɪˈnjuːt; US -ˈnuːt; maɪˋnut]",
     "tag": "GMAT"
   },
@@ -11521,7 +11521,7 @@
   },
   {
     "word": "miscarriage",
-    "phonetic": "",
+    "phonetic": "/'mɪskærɪdʒ/",
     "meaning": "n.  流产； 失败； 误送",
     "tag": "GMAT"
   },
@@ -11569,7 +11569,7 @@
   },
   {
     "word": "moderate",
-    "phonetic": "",
+    "phonetic": "/'mɒd(ə)rət/",
     "meaning": "v.  减轻； 节制；adj.  温和的； 适度的",
     "tag": "GMAT"
   },
@@ -11605,7 +11605,7 @@
   },
   {
     "word": "mole",
-    "phonetic": "",
+    "phonetic": "/məʊl/",
     "meaning": "n. 鼹鼠；痣；防波堤；胎块；间谍",
     "tag": "GMAT"
   },
@@ -11629,13 +11629,13 @@
   },
   {
     "word": "monitor",
-    "phonetic": "",
+    "phonetic": "/'mɒnɪtə/",
     "meaning": "n. 监视器；监听器；监控器；显示屏；班长；v. 监控",
     "tag": "GMAT"
   },
   {
     "word": "monomial",
-    "phonetic": "",
+    "phonetic": "/mə'nəʊmɪəl/",
     "meaning": "adj. 单项的；单个词的；n. [数] 单项式；单名",
     "tag": "GMAT"
   },
@@ -11707,7 +11707,7 @@
   },
   {
     "word": "mortar",
-    "phonetic": "",
+    "phonetic": "/'mɔːtə/",
     "meaning": "n. 迫击炮；臼，研钵；灰浆；v. 用灰泥涂抹，用灰泥结合",
     "tag": "GMAT"
   },
@@ -11719,7 +11719,7 @@
   },
   {
     "word": "mosaics",
-    "phonetic": "",
+    "phonetic": "/moʊzeɪɪks/",
     "meaning": "adj. 镶嵌细工的；用拼花方式制成的；v. 用拼花图案装饰；n. 马赛克；【植】花叶病；拼花图样；拼制图画",
     "tag": "GMAT"
   },
@@ -11743,7 +11743,7 @@
   },
   {
     "word": "motion",
-    "phonetic": "",
+    "phonetic": "/'məʊʃ(ə)n/",
     "meaning": "n. 动作；移动；手势；请求；意向；议案；v. 运动；打手势",
     "tag": "GMAT"
   },
@@ -11761,7 +11761,7 @@
   },
   {
     "word": "mount",
-    "phonetic": "",
+    "phonetic": "/maʊnt/",
     "meaning": "v. 增加；爬上；使骑上马；安装，架置；镶嵌，嵌入；准备上演；成立（军队等）；n. 山峰；底座；乘骑用马；攀，登；运载工具；底座",
     "tag": "GMAT"
   },
@@ -12001,7 +12001,7 @@
   },
   {
     "word": "neutrino",
-    "phonetic": "",
+    "phonetic": "/njuː'triːnəʊ/",
     "meaning": "n. 【核物理学】中微子",
     "tag": "GMAT"
   },
@@ -12025,7 +12025,7 @@
   },
   {
     "word": "niche",
-    "phonetic": "",
+    "phonetic": "/niːʃ; nɪtʃ/",
     "meaning": "n. 壁龛；合适的职业；[亦称作 niche market]【商业】有利可图的市场(或形势等)；vt. 放入壁龛",
     "tag": "GMAT"
   },
@@ -12121,7 +12121,7 @@
   },
   {
     "word": "nonzero",
-    "phonetic": "",
+    "phonetic": "/nɒn'zɪərəʊ/",
     "meaning": "adj. 非零的",
     "tag": "GMAT"
   },
@@ -12265,7 +12265,7 @@
   },
   {
     "word": "obscure",
-    "phonetic": "",
+    "phonetic": "/əb'skjʊə/",
     "meaning": "adj. 昏暗的，朦胧的；晦涩的，不清楚的；隐蔽的；不著名的，无名的；v. 使…模糊不清，掩盖；隐藏；使难理解；n. 某种模糊的或不清楚的东西",
     "tag": "GMAT"
   },
@@ -12355,7 +12355,7 @@
   },
   {
     "word": "off-season",
-    "phonetic": "",
+    "phonetic": "/'ɔfˌsɪzən/",
     "meaning": "adj.  淡季的；n. 淡季；",
     "tag": "GMAT"
   },
@@ -12487,7 +12487,7 @@
   },
   {
     "word": "ordinate",
-    "phonetic": "",
+    "phonetic": "/'ɔːdɪnət/",
     "meaning": "n. [数] 纵坐标",
     "tag": "GMAT"
   },
@@ -12553,7 +12553,7 @@
   },
   {
     "word": "orthodox",
-    "phonetic": "",
+    "phonetic": "/'ɔːθədɒks/",
     "meaning": "adj. 正统的；传统的；惯常的；东正教的；n. 正统的人；正统的事物",
     "tag": "GMAT"
   },
@@ -12781,7 +12781,7 @@
   },
   {
     "word": "overwhelm",
-    "phonetic": "",
+    "phonetic": "/əʊvə'welm/",
     "meaning": "v. 淹没；压倒；受打击；覆盖；压垮",
     "tag": "GMAT"
   },
@@ -12865,7 +12865,7 @@
   },
   {
     "word": "paleozoologist",
-    "phonetic": "",
+    "phonetic": "/ˌpeɪliəuzəu'ɔlədʒɪst/",
     "meaning": "n.  古动物学家",
     "tag": "GMAT"
   },
@@ -12997,7 +12997,7 @@
   },
   {
     "word": "parity",
-    "phonetic": "",
+    "phonetic": "/'pærɪtɪ/",
     "meaning": "n. 平价；同等；相等；胎次；分娩",
     "tag": "GMAT"
   },
@@ -13027,7 +13027,7 @@
   },
   {
     "word": "participate",
-    "phonetic": "",
+    "phonetic": "/pɑː'tɪsɪpeɪt/",
     "meaning": "v. 参与，参加；分享",
     "tag": "GMAT"
   },
@@ -13159,7 +13159,7 @@
   },
   {
     "word": "payroll",
-    "phonetic": "",
+    "phonetic": "/'peɪrəʊl/",
     "meaning": "n. 工资单；在册职工人数；工资名单",
     "tag": "GMAT"
   },
@@ -13213,7 +13213,7 @@
   },
   {
     "word": "peer",
-    "phonetic": "",
+    "phonetic": "/pɪə/",
     "meaning": "n. 贵族；同等的人；同龄人；v. 凝视，盯着看；窥视",
     "tag": "GMAT"
   },
@@ -13261,7 +13261,7 @@
   },
   {
     "word": "per capita",
-    "phonetic": "",
+    "phonetic": "/pər 'kæpɪtə/",
     "meaning": "adj.  每人， 照人数分配的",
     "tag": "GMAT"
   },
@@ -13303,7 +13303,7 @@
   },
   {
     "word": "performance",
-    "phonetic": "",
+    "phonetic": "/pə'fɔːm(ə)ns/",
     "meaning": "n. 性能；绩效；表演；执行；表现",
     "tag": "GMAT"
   },
@@ -13345,7 +13345,7 @@
   },
   {
     "word": "permanent",
-    "phonetic": "",
+    "phonetic": "/'pɜːm(ə)nənt/",
     "meaning": "adj. 永久的，永恒的；不变的；n. 烫发（等于permanent wave）",
     "tag": "GMAT"
   },
@@ -13363,13 +13363,13 @@
   },
   {
     "word": "permit",
-    "phonetic": "",
+    "phonetic": "/pə'mɪt/",
     "meaning": "v.  允许， 许可；n.  通行证， 许可证",
     "tag": "GMAT"
   },
   {
     "word": "permutations",
-    "phonetic": "",
+    "phonetic": "/pɜrmjuteɪʃʌnz/",
     "meaning": "n. [数] 排列（permutation的复数）",
     "tag": "GMAT"
   },
@@ -13459,7 +13459,7 @@
   },
   {
     "word": "pervasive",
-    "phonetic": "",
+    "phonetic": "/pə'veɪsɪv/",
     "meaning": "adj. 普遍的；到处渗透的；流行的",
     "tag": "GMAT"
   },
@@ -13501,7 +13501,7 @@
   },
   {
     "word": "phase",
-    "phonetic": "",
+    "phonetic": "/feɪz/",
     "meaning": "n. 月相",
     "tag": "GMAT"
   },
@@ -13537,7 +13537,7 @@
   },
   {
     "word": "photoperiod",
-    "phonetic": "",
+    "phonetic": "/'fəʊtəʊpɪərɪəd/",
     "meaning": "n. [昆][植] 光周期",
     "tag": "GMAT"
   },
@@ -13633,7 +13633,7 @@
   },
   {
     "word": "plateau",
-    "phonetic": "",
+    "phonetic": "/'plætəʊ/",
     "meaning": "n. 高原；adj. 高原印第安人的",
     "tag": "GMAT"
   },
@@ -13681,7 +13681,7 @@
   },
   {
     "word": "plow",
-    "phonetic": "",
+    "phonetic": "/plau/",
     "meaning": "v.  费力穿过；n. 犁；",
     "tag": "GMAT"
   },
@@ -13699,7 +13699,7 @@
   },
   {
     "word": "plunge",
-    "phonetic": "",
+    "phonetic": "/plʌn(d)ʒ/",
     "meaning": "n. 投入；跳进；v. 突然地下降；投入；陷入；跳进",
     "tag": "GMAT"
   },
@@ -13849,7 +13849,7 @@
   },
   {
     "word": "possess",
-    "phonetic": "",
+    "phonetic": "/pə'zes/",
     "meaning": "v. 控制；使掌握；持有；迷住；拥有，具备",
     "tag": "GMAT"
   },
@@ -13909,7 +13909,7 @@
   },
   {
     "word": "power",
-    "phonetic": "",
+    "phonetic": "/'paʊə/",
     "meaning": "n. 力量，能力；电力，功率；政权，势力；[数] 幂；v. 激励；供以动力；使…有力量；adj. 借影响有权势人物以操纵权力的",
     "tag": "GMAT"
   },
@@ -13921,7 +13921,7 @@
   },
   {
     "word": "practitioner",
-    "phonetic": "",
+    "phonetic": "/præk'tɪʃ(ə)nə/",
     "meaning": "n. 开业者，从业者，执业医生",
     "tag": "GMAT"
   },
@@ -13969,13 +13969,13 @@
   },
   {
     "word": "precipitate",
-    "phonetic": "",
+    "phonetic": "/prɪ'sɪpɪteɪt/",
     "meaning": "v.  加速， 促成；adj.  鲁莽的",
     "tag": "GMAT"
   },
   {
     "word": "precipitation",
-    "phonetic": "",
+    "phonetic": "/prɪ,sɪpɪ'teɪʃ(ə)n/",
     "meaning": "n. [化学] 沉淀，[化学] 沉淀物；降水；冰雹；坠落；鲁莽",
     "tag": "GMAT"
   },
@@ -14095,7 +14095,7 @@
   },
   {
     "word": "preflight",
-    "phonetic": "",
+    "phonetic": "/priː'flaɪt/",
     "meaning": "adj. 起飞前的；为起飞作准备的",
     "tag": "GMAT"
   },
@@ -14107,7 +14107,7 @@
   },
   {
     "word": "preindustrial",
-    "phonetic": "",
+    "phonetic": "/,priːɪn'dʌstrɪəl/",
     "meaning": "adj. 工业化前的；未工业化的",
     "tag": "GMAT"
   },
@@ -14143,7 +14143,7 @@
   },
   {
     "word": "premium",
-    "phonetic": "",
+    "phonetic": "/'priːmɪəm/",
     "meaning": "n. 额外费用；奖金；保险费;(商)溢价；adj. 高价的；优质的",
     "tag": "GMAT"
   },
@@ -14185,7 +14185,7 @@
   },
   {
     "word": "presentation",
-    "phonetic": "",
+    "phonetic": "/prez(ə)n'teɪʃ(ə)n/",
     "meaning": "n. 展示；描述，陈述；介绍；赠送",
     "tag": "GMAT"
   },
@@ -14215,7 +14215,7 @@
   },
   {
     "word": "pressboard",
-    "phonetic": "",
+    "phonetic": "/'presbɔːd/",
     "meaning": "n. 纸板；绝缘用合成纤维板；小熨烫板",
     "tag": "GMAT"
   },
@@ -14245,7 +14245,7 @@
   },
   {
     "word": "pretax",
-    "phonetic": "",
+    "phonetic": "/priː'tæks/",
     "meaning": "adj. 纳税前的",
     "tag": "GMAT"
   },
@@ -14353,7 +14353,7 @@
   },
   {
     "word": "privilege",
-    "phonetic": "",
+    "phonetic": "/ˈprɪvəlɪdʒ/",
     "meaning": "n. 特权；优待；v. 给与…特权；特免",
     "tag": "GMAT"
   },
@@ -14383,7 +14383,7 @@
   },
   {
     "word": "proceed",
-    "phonetic": "",
+    "phonetic": "/prə'siːd/",
     "meaning": "v. 开始；继续进行；发生；行进；n. 收入，获利",
     "tag": "GMAT"
   },
@@ -14449,7 +14449,7 @@
   },
   {
     "word": "profitability",
-    "phonetic": "",
+    "phonetic": "/prɑfɪtʌbɪlɪti/",
     "meaning": "n. 盈利能力；收益性；利益率",
     "tag": "GMAT"
   },
@@ -14491,7 +14491,7 @@
   },
   {
     "word": "project",
-    "phonetic": "",
+    "phonetic": "/prəˈdʒekt; ˈprɒdʒekt/",
     "meaning": "v.  预计；n.  工程； 计划",
     "tag": "GMAT"
   },
@@ -14611,7 +14611,7 @@
   },
   {
     "word": "proportion",
-    "phonetic": "",
+    "phonetic": "/prə'pɔːʃ(ə)n/",
     "meaning": "n. 比例，占比；部分；面积；均衡；v. 使成比例；使均衡；分摊",
     "tag": "GMAT"
   },
@@ -14689,7 +14689,7 @@
   },
   {
     "word": "protestant",
-    "phonetic": "",
+    "phonetic": "/'prɒtɪstənt/",
     "meaning": "adj. 抗议的；持异议的；新教的；n. 抗议者；持异议者；新教徒",
     "tag": "GMAT"
   },
@@ -14701,7 +14701,7 @@
   },
   {
     "word": "protogalaxy",
-    "phonetic": "",
+    "phonetic": "/,prəʊtəʊ'ɡæləksɪ/",
     "meaning": "abstract:. [天] 原星系",
     "tag": "GMAT"
   },
@@ -14713,7 +14713,7 @@
   },
   {
     "word": "protons",
-    "phonetic": "",
+    "phonetic": "/proʊtɑnz/",
     "meaning": "n. [物] 质子；氢核（proton的复数）",
     "tag": "GMAT"
   },
@@ -14725,7 +14725,7 @@
   },
   {
     "word": "protégé",
-    "phonetic": "",
+    "phonetic": "/'proutəʒeɪ/",
     "meaning": "n.  被保护人； 门徒",
     "tag": "GMAT"
   },
@@ -14773,7 +14773,7 @@
   },
   {
     "word": "proximity",
-    "phonetic": "",
+    "phonetic": "/prɒk'sɪmɪtɪ/",
     "meaning": "n. 接近，[数]邻近；接近；接近度，距离；亲近",
     "tag": "GMAT"
   },
@@ -15115,7 +15115,7 @@
   },
   {
     "word": "rally",
-    "phonetic": "",
+    "phonetic": "/'ræli/",
     "meaning": "n.  跌后复升， 反弹",
     "tag": "GMAT"
   },
@@ -15139,7 +15139,7 @@
   },
   {
     "word": "range",
-    "phonetic": "",
+    "phonetic": "/reɪn(d)ʒ/",
     "meaning": "n. 范围；幅度；排；山脉；v. （在内）变动；平行，列为一行；延伸；漫游；射程达到",
     "tag": "GMAT"
   },
@@ -15277,7 +15277,7 @@
   },
   {
     "word": "recipe",
-    "phonetic": "",
+    "phonetic": "/'resɪpɪ/",
     "meaning": "n. 食谱；[临床] 处方；秘诀；烹饪法",
     "tag": "GMAT"
   },
@@ -15403,7 +15403,7 @@
   },
   {
     "word": "referral",
-    "phonetic": "",
+    "phonetic": "/rɪ'fɜːr(ə)l/",
     "meaning": "n. n参照；提及；被推举的人；转诊病人",
     "tag": "GMAT"
   },
@@ -15553,7 +15553,7 @@
   },
   {
     "word": "reinvest",
-    "phonetic": "",
+    "phonetic": "/'riɪn'vɛst/",
     "meaning": "v. 再投资于；再授给",
     "tag": "GMAT"
   },
@@ -15625,7 +15625,7 @@
   },
   {
     "word": "relief",
-    "phonetic": "",
+    "phonetic": "/rɪ'liːf/",
     "meaning": "n. 救济；减轻，解除；安慰；浮雕",
     "tag": "GMAT"
   },
@@ -15835,7 +15835,7 @@
   },
   {
     "word": "reserve",
-    "phonetic": "",
+    "phonetic": "/rɪ'zɜːv/",
     "meaning": "n. 储备，储存；自然保护区；预备队；缄默；[金融] 储备金；v. 储备；保留；预约",
     "tag": "GMAT"
   },
@@ -15847,7 +15847,7 @@
   },
   {
     "word": "reside",
-    "phonetic": "",
+    "phonetic": "/rɪ'zaɪd/",
     "meaning": "v. 住，居住；属于",
     "tag": "GMAT"
   },
@@ -16141,7 +16141,7 @@
   },
   {
     "word": "rewind",
-    "phonetic": "",
+    "phonetic": "/riː'waɪnd/",
     "meaning": "n. 重绕；倒带器；v. 倒回；重绕",
     "tag": "GMAT"
   },
@@ -16567,7 +16567,7 @@
   },
   {
     "word": "scramjet",
-    "phonetic": "",
+    "phonetic": "/'skræmdʒet/",
     "meaning": "n. 超音速燃烧冲压喷气发动机",
     "tag": "GMAT"
   },
@@ -16681,7 +16681,7 @@
   },
   {
     "word": "secular",
-    "phonetic": "",
+    "phonetic": "/'sekjʊlə/",
     "meaning": "adj. 世俗的；长期的；现世的；不朽的；n. 修道院外的教士，(对宗教家而言的) 俗人",
     "tag": "GMAT"
   },
@@ -16771,7 +16771,7 @@
   },
   {
     "word": "seminal",
-    "phonetic": "",
+    "phonetic": "/'semɪn(ə)l/",
     "meaning": "adj. 种子的；精液的；生殖的",
     "tag": "GMAT"
   },
@@ -16801,13 +16801,13 @@
   },
   {
     "word": "sensible",
-    "phonetic": "",
+    "phonetic": "/'sensɪb(ə)l/",
     "meaning": "adj. 明智的; 通情达理的; 合乎情理的; 意识到的，能感觉到的;；n. 可感觉到的东西; 敏感的人;",
     "tag": "GMAT"
   },
   {
     "word": "sensitive",
-    "phonetic": "",
+    "phonetic": "/'sensɪtɪv/",
     "meaning": "adj. 敏感的；感觉的；[仪] 灵敏的；感光的；易受伤害的；易受影响的；n. 敏感的人；有灵异能力的人",
     "tag": "GMAT"
   },
@@ -16843,7 +16843,7 @@
   },
   {
     "word": "separate",
-    "phonetic": "",
+    "phonetic": "/(for v.) ˈsepəreɪt; (for adj.) ˈseprət/",
     "meaning": "adj.  分开的； 单个的； 不同的；v.  分开； 分类",
     "tag": "GMAT"
   },
@@ -16915,7 +16915,7 @@
   },
   {
     "word": "sheer",
-    "phonetic": "",
+    "phonetic": "/ʃɪə/",
     "meaning": "adj. 绝对的；透明的；峻峭的；纯粹的；adv. 完全；陡峭地；v. 偏航；n. 偏航；透明薄织物",
     "tag": "GMAT"
   },
@@ -16963,7 +16963,7 @@
   },
   {
     "word": "shrink",
-    "phonetic": "",
+    "phonetic": "/ʃrɪŋk/",
     "meaning": "n. 收缩；畏缩；<俚>精神病学家；v. 使缩小，使收缩",
     "tag": "GMAT"
   },
@@ -17065,7 +17065,7 @@
   },
   {
     "word": "single-entry",
-    "phonetic": "",
+    "phonetic": "/'sɪŋgl'entrɪ/",
     "meaning": "adj.  单式的； 单式记录的",
     "tag": "GMAT"
   },
@@ -17101,7 +17101,7 @@
   },
   {
     "word": "skeptic",
-    "phonetic": "",
+    "phonetic": "/'skɛptɪk/",
     "meaning": "n. 怀疑论者；怀疑者；无神论者",
     "tag": "GMAT"
   },
@@ -17185,7 +17185,7 @@
   },
   {
     "word": "slump",
-    "phonetic": "",
+    "phonetic": "/slʌmp/",
     "meaning": "v. 下降，衰落；倒下；大幅度下降，暴跌；n. 衰退；暴跌；消沉",
     "tag": "GMAT"
   },
@@ -17437,7 +17437,7 @@
   },
   {
     "word": "spiced",
-    "phonetic": "",
+    "phonetic": "/spaɪst/",
     "meaning": "adj. 五香的；调过味的；含香料的",
     "tag": "GMAT"
   },
@@ -17587,7 +17587,7 @@
   },
   {
     "word": "staggering",
-    "phonetic": "",
+    "phonetic": "/'stæɡərɪŋ/",
     "meaning": "adj. 惊人的，令人震惊的",
     "tag": "GMAT"
   },
@@ -17671,7 +17671,7 @@
   },
   {
     "word": "status",
-    "phonetic": "",
+    "phonetic": "/'steɪtəs/",
     "meaning": "n. 地位；状态；情形；重要身份",
     "tag": "GMAT"
   },
@@ -17761,7 +17761,7 @@
   },
   {
     "word": "stimuli",
-    "phonetic": "",
+    "phonetic": "/'stɪmjʊlaɪ/",
     "meaning": "n. 刺激；刺激物；促进因素（stimulus的复数）",
     "tag": "GMAT"
   },
@@ -17773,7 +17773,7 @@
   },
   {
     "word": "stinger",
-    "phonetic": "",
+    "phonetic": "/'stɪŋə/",
     "meaning": "n. 讽刺者；好讽刺人的人；针，刺；有刺的动物；鸡尾酒",
     "tag": "GMAT"
   },
@@ -17797,7 +17797,7 @@
   },
   {
     "word": "stock",
-    "phonetic": "",
+    "phonetic": "/stɒk/",
     "meaning": "n. 股份，股票；库存；血统；树干；家畜；adj. 存货的，常备的；平凡的；v. 进货；备有；装把手于…",
     "tag": "GMAT"
   },
@@ -17809,7 +17809,7 @@
   },
   {
     "word": "strain",
-    "phonetic": "",
+    "phonetic": "/streɪn/",
     "meaning": "n. 张力；拉紧；负担；扭伤；血缘；v. 拉紧；尽力",
     "tag": "GMAT"
   },
@@ -17863,13 +17863,13 @@
   },
   {
     "word": "string",
-    "phonetic": "",
+    "phonetic": "/strɪŋ/",
     "meaning": "n. 线，弦，细绳；一串，一行",
     "tag": "GMAT"
   },
   {
     "word": "stringent",
-    "phonetic": "",
+    "phonetic": "/'strɪn(d)ʒ(ə)nt/",
     "meaning": "adj. 严格的；严厉的；紧缩的；短缺的",
     "tag": "GMAT"
   },
@@ -17887,7 +17887,7 @@
   },
   {
     "word": "stroke",
-    "phonetic": "",
+    "phonetic": "/strəʊk/",
     "meaning": "n. （游泳或划船的）划；中风；（打、击等的）一下；冲程；（成功的）举动；尝试；轻抚；v. （用笔等）画；轻抚；轻挪；敲击；划尾桨；划掉；（打字时）击打键盘",
     "tag": "GMAT"
   },
@@ -17953,7 +17953,7 @@
   },
   {
     "word": "sublanguage",
-    "phonetic": "",
+    "phonetic": "/'sʌb,læŋgwɪdʒ/",
     "meaning": "n. [计] 子语言，次语言（指社会中某一集团或阶层专用的言语）",
     "tag": "GMAT"
   },
@@ -18139,7 +18139,7 @@
   },
   {
     "word": "superficial",
-    "phonetic": "",
+    "phonetic": "/,suːpə'fɪʃ(ə)l; ,sjuː-/",
     "meaning": "adj. 表面的；肤浅的 ；表面文章的；外表的；（人）浅薄的",
     "tag": "GMAT"
   },
@@ -18175,7 +18175,7 @@
   },
   {
     "word": "supplement",
-    "phonetic": "",
+    "phonetic": "/'sʌplɪm(ə)nt/",
     "meaning": "v.  补充， 增补；n.  补充， 增补",
     "tag": "GMAT"
   },
@@ -18205,7 +18205,7 @@
   },
   {
     "word": "surge",
-    "phonetic": "",
+    "phonetic": "/sɜːdʒ/",
     "meaning": "n. 汹涌；大浪，波涛；汹涌澎湃；巨涌；v. 汹涌；起大浪，蜂拥而来",
     "tag": "GMAT"
   },
@@ -18229,7 +18229,7 @@
   },
   {
     "word": "survey",
-    "phonetic": "",
+    "phonetic": "/ˈsəːveɪ; (for v.) səˈveɪ/",
     "meaning": "v.  调查； 视察；n.  调查",
     "tag": "GMAT"
   },
@@ -18241,7 +18241,7 @@
   },
   {
     "word": "suspect",
-    "phonetic": "",
+    "phonetic": "/ˈsʌspekt; (for v.) səˈspekt/",
     "meaning": "v.  怀疑； 推测；n.  嫌疑犯",
     "tag": "GMAT"
   },
@@ -18313,7 +18313,7 @@
   },
   {
     "word": "syndrome",
-    "phonetic": "",
+    "phonetic": "/'sɪndrəʊm/",
     "meaning": "n. [临床] 综合症状；并发症状；校验子；并发位",
     "tag": "GMAT"
   },
@@ -18379,7 +18379,7 @@
   },
   {
     "word": "tap",
-    "phonetic": "",
+    "phonetic": "/tæp/",
     "meaning": "v. 轻敲；轻打；装上嘴子；n. 水龙头；轻打",
     "tag": "GMAT"
   },
@@ -18469,7 +18469,7 @@
   },
   {
     "word": "tens",
-    "phonetic": "",
+    "phonetic": "/tɛnz/",
     "meaning": "n. 十位",
     "tag": "GMAT"
   },
@@ -18481,7 +18481,7 @@
   },
   {
     "word": "tenths",
-    "phonetic": "",
+    "phonetic": "/tɛnθs/",
     "meaning": "n. 十分位（tenth的复数形式）",
     "tag": "GMAT"
   },
@@ -18493,7 +18493,7 @@
   },
   {
     "word": "term",
-    "phonetic": "",
+    "phonetic": "/tɜːm/",
     "meaning": "n. 术语；学期；期限；条款；(代数式等的)项；v. 把…叫做",
     "tag": "GMAT"
   },
@@ -18583,7 +18583,7 @@
   },
   {
     "word": "thermal",
-    "phonetic": "",
+    "phonetic": "/'θɜːm(ə)l/",
     "meaning": "adj. 热的；热量的；保热的；n. 上升的热气流",
     "tag": "GMAT"
   },
@@ -18643,13 +18643,13 @@
   },
   {
     "word": "tissue",
-    "phonetic": "",
+    "phonetic": "/'tɪʃuː; 'tɪsjuː/",
     "meaning": "n. 组织；纸巾；薄纱；一套；v. 饰以薄纱；用化妆纸揩去",
     "tag": "GMAT"
   },
   {
     "word": "toll",
-    "phonetic": "",
+    "phonetic": "/təʊl/",
     "meaning": "n. 通行费；代价；钟声；伤亡人数；v. 征收；敲钟",
     "tag": "GMAT"
   },
@@ -18709,7 +18709,7 @@
   },
   {
     "word": "transfer",
-    "phonetic": "",
+    "phonetic": "/træns'fɜː; trɑːns-; -nz-/",
     "meaning": "v.  转移；n.  调动； 转让",
     "tag": "GMAT"
   },
@@ -18739,7 +18739,7 @@
   },
   {
     "word": "transmit",
-    "phonetic": "",
+    "phonetic": "/træns'mɪt/",
     "meaning": "v.  传送)； 传播(to spread)",
     "tag": "GMAT"
   },
@@ -18793,7 +18793,7 @@
   },
   {
     "word": "tremendous",
-    "phonetic": "",
+    "phonetic": "/trɪ'mendəs/",
     "meaning": "adj. 极大的，巨大的；惊人的；极好的",
     "tag": "GMAT"
   },
@@ -18805,7 +18805,7 @@
   },
   {
     "word": "tri-state",
-    "phonetic": "",
+    "phonetic": "/'traɪ'steɪt/",
     "meaning": "adj.  三州的",
     "tag": "GMAT"
   },
@@ -18829,7 +18829,7 @@
   },
   {
     "word": "tribute",
-    "phonetic": "",
+    "phonetic": "/'trɪbjuːt/",
     "meaning": "n. 礼物；[税收] 贡物；颂词；（尤指对死者的）致敬，悼念，吊唁礼物",
     "tag": "GMAT"
   },
@@ -18847,7 +18847,7 @@
   },
   {
     "word": "trinomial",
-    "phonetic": "",
+    "phonetic": "/traɪ'nəʊmɪəl/",
     "meaning": "n. [数] 三项式；[生物] 三名法；adj. 三项式的",
     "tag": "GMAT"
   },
@@ -18877,7 +18877,7 @@
   },
   {
     "word": "trout",
-    "phonetic": "",
+    "phonetic": "/traʊt/",
     "meaning": "n. 鳟鱼，鲑鱼",
     "tag": "GMAT"
   },
@@ -18913,7 +18913,7 @@
   },
   {
     "word": "turbulent",
-    "phonetic": "",
+    "phonetic": "/'tɜːbjʊl(ə)nt/",
     "meaning": "adj. 骚乱的，混乱的；狂暴的；吵闹的；激流的，湍流的",
     "tag": "GMAT"
   },
@@ -19009,7 +19009,7 @@
   },
   {
     "word": "undercapitalize",
-    "phonetic": "",
+    "phonetic": "/ʌndə'kæpɪt(ə)laɪz/",
     "meaning": "vt. 投资不足（等于undercapitalise）；vi. 投资不足（等于undercapitalise）",
     "tag": "GMAT"
   },
@@ -19105,7 +19105,7 @@
   },
   {
     "word": "unequivocally",
-    "phonetic": "",
+    "phonetic": "/ʌnɨˈkwɪvək(ə)lɪ/",
     "meaning": "adv. 明确地",
     "tag": "GMAT"
   },
@@ -19117,19 +19117,19 @@
   },
   {
     "word": "unfavorable",
-    "phonetic": "",
+    "phonetic": "/ʌn'feɪvərəbl/",
     "meaning": "adj.  不宜的； 令人不快的； 不顺利的",
     "tag": "GMAT"
   },
   {
     "word": "unification",
-    "phonetic": "",
+    "phonetic": "/ˌjuːnɪfɪ'keɪʃn/",
     "meaning": "n.  统一； 联合",
     "tag": "GMAT"
   },
   {
     "word": "uniform",
-    "phonetic": "",
+    "phonetic": "/'juːnɪfɔːrm/",
     "meaning": "adj.  统一的； 相同的；n. 制服；",
     "tag": "GMAT"
   },
@@ -19165,7 +19165,7 @@
   },
   {
     "word": "units",
-    "phonetic": "",
+    "phonetic": "/ˈjuːnɪts/",
     "meaning": "n. [计量] 单位",
     "tag": "GMAT"
   },
@@ -19243,7 +19243,7 @@
   },
   {
     "word": "unreimbursed",
-    "phonetic": "",
+    "phonetic": "/ˌʌnriːɪm'bɜːrsd/",
     "meaning": "adj.  未偿还",
     "tag": "GMAT"
   },
@@ -19333,7 +19333,7 @@
   },
   {
     "word": "urchin",
-    "phonetic": "",
+    "phonetic": "/'ɜːtʃɪn/",
     "meaning": "n. 顽童，淘气鬼；海胆；刺猬",
     "tag": "GMAT"
   },
@@ -19453,7 +19453,7 @@
   },
   {
     "word": "velocity",
-    "phonetic": "",
+    "phonetic": "/vəˈlɒsəti/",
     "meaning": "n. 【物】速度",
     "tag": "GMAT"
   },
@@ -19501,7 +19501,7 @@
   },
   {
     "word": "versatility",
-    "phonetic": "",
+    "phonetic": "/,vɜːsə'tɪləti:/",
     "meaning": "n. 多功能性；多才多艺；用途广泛",
     "tag": "GMAT"
   },
@@ -19627,7 +19627,7 @@
   },
   {
     "word": "viscosity",
-    "phonetic": "",
+    "phonetic": "/vɪ'skɒsɪtɪ/",
     "meaning": "n. [物] 黏性，[物] 黏度",
     "tag": "GMAT"
   },
@@ -19639,13 +19639,13 @@
   },
   {
     "word": "vocal",
-    "phonetic": "",
+    "phonetic": "/'vəʊk(ə)l/",
     "meaning": "adj. 歌唱的；声音的，有声的；n. 声乐作品；元音",
     "tag": "GMAT"
   },
   {
     "word": "volatile",
-    "phonetic": "",
+    "phonetic": "/'vɒlətaɪl/",
     "meaning": "adj. [化学] 挥发性的；不稳定的；爆炸性的；反复无常的；n. 挥发物；有翅的动物",
     "tag": "GMAT"
   },
@@ -19669,7 +19669,7 @@
   },
   {
     "word": "vortices",
-    "phonetic": "",
+    "phonetic": "/ˈvɔː.tɪ.siːz/",
     "meaning": "n. 旋涡；（指水或风形成的）涡流( vortex的名词复数 )",
     "tag": "GMAT"
   },
@@ -19687,7 +19687,7 @@
   },
   {
     "word": "wanton",
-    "phonetic": "",
+    "phonetic": "/'wɒntən/",
     "meaning": "adj. 嬉戏的；繁茂的；荒唐的；无节制的；放纵的；n. 荡妇；水性杨花的女人；v. 放肆；嬉戏；闲荡",
     "tag": "GMAT"
   },
@@ -19723,7 +19723,7 @@
   },
   {
     "word": "well-being",
-    "phonetic": "",
+    "phonetic": "/ˌwel'bɪŋ/",
     "meaning": "n.  健康， 幸福； 福利",
     "tag": "GMAT"
   },
@@ -19819,7 +19819,7 @@
   },
   {
     "word": "wreak",
-    "phonetic": "",
+    "phonetic": "/riːk/",
     "meaning": "v. 发泄；报仇；造成（巨大的破坏或伤害）",
     "tag": "GMAT"
   },
@@ -19843,7 +19843,7 @@
   },
   {
     "word": "y-axis",
-    "phonetic": "",
+    "phonetic": "/'waɪ'æksɪs/",
     "meaning": "n.  坐标轴中的Y轴",
     "tag": "GMAT"
   },
@@ -19867,7 +19867,7 @@
   },
   {
     "word": "yield",
-    "phonetic": "",
+    "phonetic": "/jiːld/",
     "meaning": "v. 屈服；出产，产生；放弃；n. 产量；收益",
     "tag": "GMAT"
   }

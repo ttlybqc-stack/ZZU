@@ -1,7 +1,7 @@
 [
   {
     "word": "a",
-    "phonetic": "",
+    "phonetic": "/ə ; æn/",
     "meaning": "indefinite article. 一，一个〔用于未曾提及或对方不知道的人或物的名称前〕",
     "tag": "中考"
   },
@@ -55,7 +55,7 @@
   },
   {
     "word": "accessory",
-    "phonetic": "",
+    "phonetic": "/ək'sesəri/",
     "meaning": "n.  附件， 零件， 配件； 装饰品",
     "tag": "中考"
   },
@@ -73,7 +73,7 @@
   },
   {
     "word": "achieve",
-    "phonetic": "",
+    "phonetic": "/ə'tʃiːv/",
     "meaning": "v. 取得；获得；实现；成功",
     "tag": "中考"
   },
@@ -115,31 +115,31 @@
   },
   {
     "word": "address",
-    "phonetic": "",
+    "phonetic": "/ə'dres/",
     "meaning": "v. 演说；从事；忙于；写姓名地址；向…致辞；与…说话；提出；处理；n. 地址；演讲；致辞；说话的技巧；称呼",
     "tag": "中考"
   },
   {
     "word": "adj.",
-    "phonetic": "",
+    "phonetic": "/səb'dʒek/",
     "meaning": "abbr. 调整（adjacent）",
     "tag": "中考"
   },
   {
     "word": "adult",
-    "phonetic": "",
+    "phonetic": "/'ædʌlt; ə'dʌlt/",
     "meaning": "adj.  发育成熟的； 成熟的， 成人的；n. 成年人；成年动物",
     "tag": "中考"
   },
   {
     "word": "advantage",
-    "phonetic": "",
+    "phonetic": "/əd'vɑːntɪdʒ/",
     "meaning": "n.  优点， 好处， 优势",
     "tag": "中考"
   },
   {
     "word": "adverb",
-    "phonetic": "",
+    "phonetic": "/'ædvɜːb/",
     "meaning": "n.  副词",
     "tag": "中考"
   },
@@ -175,7 +175,7 @@
   },
   {
     "word": "africa",
-    "phonetic": "",
+    "phonetic": "/'æfrikə/",
     "meaning": "n.  非洲",
     "tag": "中考"
   },
@@ -193,13 +193,13 @@
   },
   {
     "word": "again",
-    "phonetic": "",
+    "phonetic": "/ə'gen; ə'geɪn/",
     "meaning": "adv. 又，此外；再一次；再说；增加；n. （英、保）阿盖恩",
     "tag": "中考"
   },
   {
     "word": "against",
-    "phonetic": "",
+    "phonetic": "/ə'genst; ə'geɪnst/",
     "meaning": "prep. 反对，违反；靠；倚；防备；adj. 不利的；对立的",
     "tag": "中考"
   },
@@ -211,13 +211,13 @@
   },
   {
     "word": "agent",
-    "phonetic": "",
+    "phonetic": "/'eɪdʒənt/",
     "meaning": "n.  代理人， 代理商， 经纪人",
     "tag": "中考"
   },
   {
     "word": "aggressive",
-    "phonetic": "",
+    "phonetic": "/ə'gresɪv/",
     "meaning": "adj.  侵犯的， 侵略的， 挑衅的； 敢作敢为的， 有进取心的",
     "tag": "中考"
   },
@@ -229,7 +229,7 @@
   },
   {
     "word": "agree",
-    "phonetic": "",
+    "phonetic": "/ə'griː/",
     "meaning": "v. 同意，赞成；承认；约定，商定",
     "tag": "中考"
   },
@@ -241,13 +241,13 @@
   },
   {
     "word": "aid",
-    "phonetic": "",
+    "phonetic": "/eɪd/",
     "meaning": "v.  帮助， 救助；n. 帮助，救助；助手；辅助手段",
     "tag": "中考"
   },
   {
     "word": "aim",
-    "phonetic": "",
+    "phonetic": "/eɪm/",
     "meaning": "v.  瞄准， 对准； 目的是， 旨在； 针对； 力争做到；n. 目的，目标；瞄准",
     "tag": "中考"
   },
@@ -277,13 +277,13 @@
   },
   {
     "word": "album",
-    "phonetic": "",
+    "phonetic": "/'ælbəm/",
     "meaning": "n.  粘贴簿； 集邮簿； 相册； 音乐专辑",
     "tag": "中考"
   },
   {
     "word": "alien",
-    "phonetic": "",
+    "phonetic": "/'eɪliən/",
     "meaning": "adj. 外国的；外星的；陌生的；格格不入的；n.  外国人； 外星人",
     "tag": "中考"
   },
@@ -337,7 +337,7 @@
   },
   {
     "word": "alright",
-    "phonetic": "",
+    "phonetic": "/ɔːl'raɪt/",
     "meaning": "adv.  好， 好吧",
     "tag": "中考"
   },
@@ -349,7 +349,7 @@
   },
   {
     "word": "although",
-    "phonetic": "",
+    "phonetic": "/ɔːl'ðəʊ; ɒl-/",
     "meaning": "conj. 尽管；虽然；但是；然而",
     "tag": "中考"
   },
@@ -361,13 +361,13 @@
   },
   {
     "word": "am",
-    "phonetic": "",
+    "phonetic": "/æm/",
     "meaning": "v.  是",
     "tag": "中考"
   },
   {
     "word": "amazing",
-    "phonetic": "",
+    "phonetic": "/ə'meɪzɪŋ/",
     "meaning": "adj.  令人惊异的",
     "tag": "中考"
   },
@@ -379,25 +379,25 @@
   },
   {
     "word": "american",
-    "phonetic": "",
+    "phonetic": "/əmerɪkən/",
     "meaning": "n. 美国人，美洲人；美国英语；adj. 美国的，美洲的；地道美国式的",
     "tag": "中考"
   },
   {
     "word": "among",
-    "phonetic": "",
+    "phonetic": "/ə'mʌŋ/",
     "meaning": "prep. 在…中间；在…之中",
     "tag": "中考"
   },
   {
     "word": "amount",
-    "phonetic": "",
+    "phonetic": "/ə'maunt/",
     "meaning": "v.  合计；n. 总额",
     "tag": "中考"
   },
   {
     "word": "an",
-    "phonetic": "",
+    "phonetic": "/ə ; æn/",
     "meaning": "indefinite article. 一（个）〔用于以元音开头的单词前〕",
     "tag": "中考"
   },
@@ -409,7 +409,7 @@
   },
   {
     "word": "and",
-    "phonetic": "",
+    "phonetic": "/ənd; (ə)n; ænd/",
     "meaning": "conj. 和，与；就；而且；但是；然后；n. (And)人名；(土、瑞典)安德",
     "tag": "中考"
   },
@@ -427,7 +427,7 @@
   },
   {
     "word": "announce",
-    "phonetic": "",
+    "phonetic": "/ə'nauns/",
     "meaning": "v.  宣布， 声称； 预告",
     "tag": "中考"
   },
@@ -451,7 +451,7 @@
   },
   {
     "word": "anxious",
-    "phonetic": "",
+    "phonetic": "/'æŋkʃəs/",
     "meaning": "adj.  焦虑的， 发愁的， 令人焦急的； 渴望的， 急",
     "tag": "中考"
   },
@@ -463,19 +463,19 @@
   },
   {
     "word": "anybody",
-    "phonetic": "",
+    "phonetic": "/'enibɒdi/",
     "meaning": "pron.  任何人； 随便哪一个人",
     "tag": "中考"
   },
   {
     "word": "anymore",
-    "phonetic": "",
+    "phonetic": "/'eniˌmɒ:(r)/",
     "meaning": "adv.  再， 更， 还； 目前， 现在， 今后",
     "tag": "中考"
   },
   {
     "word": "anyone",
-    "phonetic": "",
+    "phonetic": "/'enɪwʌn/",
     "meaning": "pron. 任何人；任何一个",
     "tag": "中考"
   },
@@ -499,19 +499,19 @@
   },
   {
     "word": "appear",
-    "phonetic": "",
+    "phonetic": "/ə'pɪə/",
     "meaning": "v. 出现；显得；似乎；出庭；登场",
     "tag": "中考"
   },
   {
     "word": "apple",
-    "phonetic": "",
+    "phonetic": "/'æp(ə)l/",
     "meaning": "n. 苹果，苹果树，苹果似的东西；[美俚]炸弹，手榴弹，（棒球的）球；[美俚]人，家伙。",
     "tag": "中考"
   },
   {
     "word": "appointment",
-    "phonetic": "",
+    "phonetic": "/ə'pɔɪntmənt/",
     "meaning": "n.  约会； 约定； 任命， 委派； 职务， 职位",
     "tag": "中考"
   },
@@ -523,7 +523,7 @@
   },
   {
     "word": "are",
-    "phonetic": "",
+    "phonetic": "/ɑːr/",
     "meaning": "v.  存在， 是",
     "tag": "中考"
   },
@@ -535,13 +535,13 @@
   },
   {
     "word": "argue",
-    "phonetic": "",
+    "phonetic": "/'ɑːgjuː/",
     "meaning": "v.  争论， 争吵， 争辩； 提出理由证明， 主张； 说服， 劝说",
     "tag": "中考"
   },
   {
     "word": "arm",
-    "phonetic": "",
+    "phonetic": "/ɑːm/",
     "meaning": "n. 手臂；武器；袖子；装备；部门；v. 武装起来",
     "tag": "中考"
   },
@@ -559,7 +559,7 @@
   },
   {
     "word": "arrive",
-    "phonetic": "",
+    "phonetic": "/ə'raɪv/",
     "meaning": "v. 到达；成功；达成；出生；n. (Arrive)人名；(法)阿里夫",
     "tag": "中考"
   },
@@ -577,7 +577,7 @@
   },
   {
     "word": "artist",
-    "phonetic": "",
+    "phonetic": "/'ɑːtɪst/",
     "meaning": "n.  艺术家， 画家； 能手",
     "tag": "中考"
   },
@@ -613,19 +613,19 @@
   },
   {
     "word": "assistant",
-    "phonetic": "",
+    "phonetic": "/ə'sɪstənt/",
     "meaning": "adj.  助理的， 辅助的；n. 助手；助教",
     "tag": "中考"
   },
   {
     "word": "association",
-    "phonetic": "",
+    "phonetic": "/əˌsəuʃi'eɪʃn/",
     "meaning": "n.  协会， 联盟， 社团； 联合， 结合",
     "tag": "中考"
   },
   {
     "word": "at",
-    "phonetic": "",
+    "phonetic": "/æt; ət/",
     "meaning": "prep. 在（表示存在或出现的地点、场所、位置、空间）；以（某种价格、速度等）；向；达；因为；朝；忙于；n. 阿特（老挝货币基本单位att）；[化]砹（极不稳定放射性元素）；abbr. 密封的（airtight）；气温（air temperature）",
     "tag": "中考"
   },
@@ -637,13 +637,13 @@
   },
   {
     "word": "attempt",
-    "phonetic": "",
+    "phonetic": "/ə'tempt/",
     "meaning": "n&v.  尝试， 企图； 努力",
     "tag": "中考"
   },
   {
     "word": "attendant",
-    "phonetic": "",
+    "phonetic": "/ə'tendənt/",
     "meaning": "adj.  伴随的， 随之而产生的；n. 服务人员，侍者；随从",
     "tag": "中考"
   },
@@ -655,7 +655,7 @@
   },
   {
     "word": "attitude",
-    "phonetic": "",
+    "phonetic": "/'ætɪtjuːd/",
     "meaning": "n.  态度； 看法， 意见",
     "tag": "中考"
   },
@@ -685,19 +685,19 @@
   },
   {
     "word": "author",
-    "phonetic": "",
+    "phonetic": "/'ɔːθə(r)/",
     "meaning": "n.  作家， 作者； 创始人， 发起者",
     "tag": "中考"
   },
   {
     "word": "authority",
-    "phonetic": "",
+    "phonetic": "/ɔ'θɒrəti/",
     "meaning": "n. 权力，管辖权；",
     "tag": "中考"
   },
   {
     "word": "autograph",
-    "phonetic": "",
+    "phonetic": "/'ɔːtəgrɑːf/",
     "meaning": "v.  签名；n. 亲笔签名",
     "tag": "中考"
   },
@@ -709,13 +709,13 @@
   },
   {
     "word": "available",
-    "phonetic": "",
+    "phonetic": "/ə'veɪləb(ə)l/",
     "meaning": "adj. 可获得的；可购得的；可找到的；有空的",
     "tag": "中考"
   },
   {
     "word": "avenue",
-    "phonetic": "",
+    "phonetic": "/'ævənjuː/",
     "meaning": "n.  林荫道； 道路， 大街",
     "tag": "中考"
   },
@@ -727,13 +727,13 @@
   },
   {
     "word": "awake",
-    "phonetic": "",
+    "phonetic": "/ə'weɪk/",
     "meaning": "adj. 醒着的；v.  [awoke-awaken] 醒， 唤醒； 意识到， 醒悟",
     "tag": "中考"
   },
   {
     "word": "award",
-    "phonetic": "",
+    "phonetic": "/ə'wɔːd/",
     "meaning": "v. 授予，给予；判给；n.  奖， 奖品； 报酬， 津贴",
     "tag": "中考"
   },
@@ -745,7 +745,7 @@
   },
   {
     "word": "awful",
-    "phonetic": "",
+    "phonetic": "/'ɔːfl/",
     "meaning": "adj.  极坏的； 糟糕的， 令人不快的； 可怕的； 非常的",
     "tag": "中考"
   },
@@ -757,7 +757,7 @@
   },
   {
     "word": "back",
-    "phonetic": "",
+    "phonetic": "/bæk/",
     "meaning": "n. 后面；背部；靠背；足球等的后卫；书报等的末尾；v. 支持；后退；背书；下赌注；adv. 以前；向后地；来回地；上溯；回来；回原处；adj. 后面的；过去的；拖欠的",
     "tag": "中考"
   },
@@ -769,7 +769,7 @@
   },
   {
     "word": "bad",
-    "phonetic": "",
+    "phonetic": "/bæd/",
     "meaning": "adj.  坏的； 不利的； 差的， 有缺陷的； 邪恶的， 道德败坏的； 严重的， 厉害的；",
     "tag": "中考"
   },
@@ -781,7 +781,7 @@
   },
   {
     "word": "balance",
-    "phonetic": "",
+    "phonetic": "/'bæləns/",
     "meaning": "v.  使平衡， 使均衡； 称； 权衡；n. 天平，称；均衡，平衡；结存，结欠",
     "tag": "中考"
   },
@@ -811,7 +811,7 @@
   },
   {
     "word": "band",
-    "phonetic": "",
+    "phonetic": "/bænd/",
     "meaning": "n.  乐队； 群， 伙； 带， 箍； 条纹； 波段， 频带",
     "tag": "中考"
   },
@@ -823,13 +823,13 @@
   },
   {
     "word": "barbecue",
-    "phonetic": "",
+    "phonetic": "/'bɑːbɪkjuː/",
     "meaning": "v.  在烤架上烧烤；n. 烧烤野餐；金属烤架",
     "tag": "中考"
   },
   {
     "word": "baseball",
-    "phonetic": "",
+    "phonetic": "/'beɪsbɔːl/",
     "meaning": "n.  棒球",
     "tag": "中考"
   },
@@ -859,13 +859,13 @@
   },
   {
     "word": "battery",
-    "phonetic": "",
+    "phonetic": "/'bætri/",
     "meaning": "n.  电池， 蓄电池； 排炮， 炮组； 一系列， 一套",
     "tag": "中考"
   },
   {
     "word": "be",
-    "phonetic": "",
+    "phonetic": "/biː/",
     "meaning": "v. 是； 有，存在； 做，成为； 发生；n. (Be)人名；(缅)拜；(日)部(姓)；(朝)培；(中非)贝",
     "tag": "中考"
   },
@@ -877,19 +877,19 @@
   },
   {
     "word": "bear",
-    "phonetic": "",
+    "phonetic": "/beə/",
     "meaning": "v. 结果实，开花（正式）；n. 熊",
     "tag": "中考"
   },
   {
     "word": "beard",
-    "phonetic": "",
+    "phonetic": "/bɪəd/",
     "meaning": "n.  胡须",
     "tag": "中考"
   },
   {
     "word": "beat",
-    "phonetic": "",
+    "phonetic": "/biːt/",
     "meaning": "v.  [beat-beaten]　打， 击， 敲； 打败， 胜过； 跳动",
     "tag": "中考"
   },
@@ -901,19 +901,19 @@
   },
   {
     "word": "beauty",
-    "phonetic": "",
+    "phonetic": "/'bjuːti/",
     "meaning": "n.  美， 美丽； 美人； 美的东西",
     "tag": "中考"
   },
   {
     "word": "because",
-    "phonetic": "",
+    "phonetic": "/bɪ'kɒz/",
     "meaning": "conj. 因为",
     "tag": "中考"
   },
   {
     "word": "become",
-    "phonetic": "",
+    "phonetic": "/bɪ'kʌm/",
     "meaning": "v.  [became-become] 变成， 成为； 开始变得",
     "tag": "中考"
   },
@@ -949,19 +949,19 @@
   },
   {
     "word": "begin",
-    "phonetic": "",
+    "phonetic": "/bɪ'gɪn/",
     "meaning": "v.  [began-begun, beginning] 开始",
     "tag": "中考"
   },
   {
     "word": "behave",
-    "phonetic": "",
+    "phonetic": "/bɪ'heɪv/",
     "meaning": "v.  表现； 表现得体， 有礼貌； 运转； 起作用",
     "tag": "中考"
   },
   {
     "word": "behaviour",
-    "phonetic": "",
+    "phonetic": "/bɪ'heɪvjə/",
     "meaning": "n. 行为；习性；运行状况（=behavior）",
     "tag": "中考"
   },
@@ -985,7 +985,7 @@
   },
   {
     "word": "belong",
-    "phonetic": "",
+    "phonetic": "/bɪ'lɒŋ/",
     "meaning": "v.  属于， 应归入",
     "tag": "中考"
   },
@@ -997,13 +997,13 @@
   },
   {
     "word": "belt",
-    "phonetic": "",
+    "phonetic": "/belt/",
     "meaning": "n.  地带， 地区； 腰带， 皮带",
     "tag": "中考"
   },
   {
     "word": "beside",
-    "phonetic": "",
+    "phonetic": "/bɪ'saɪd/",
     "meaning": "prep. 在旁边；与…相比；和…无关",
     "tag": "中考"
   },
@@ -1015,13 +1015,13 @@
   },
   {
     "word": "best",
-    "phonetic": "",
+    "phonetic": "/best/",
     "meaning": "adv.  最好， 最；adj. 最好的",
     "tag": "中考"
   },
   {
     "word": "better",
-    "phonetic": "",
+    "phonetic": "/'betə(r)/",
     "meaning": "adv.  更， 更好地；adj. 更好的；有好转的",
     "tag": "中考"
   },
@@ -1039,7 +1039,7 @@
   },
   {
     "word": "bicycle",
-    "phonetic": "",
+    "phonetic": "/'baɪsɪkl/",
     "meaning": "v.  骑自行车；n. 自行车",
     "tag": "中考"
   },
@@ -1063,7 +1063,7 @@
   },
   {
     "word": "biology",
-    "phonetic": "",
+    "phonetic": "/baɪ'ɒlədʒi/",
     "meaning": "n.  生物学",
     "tag": "中考"
   },
@@ -1093,7 +1093,7 @@
   },
   {
     "word": "bit",
-    "phonetic": "",
+    "phonetic": "/bɪt/",
     "meaning": "n. [计] 比特（二进位制信息单位）；少量；马嚼子；辅币；老一套；一点，一块；vt. 控制；adj. 很小的；微不足道的；adv. 有点儿；相当",
     "tag": "中考"
   },
@@ -1117,7 +1117,7 @@
   },
   {
     "word": "blank",
-    "phonetic": "",
+    "phonetic": "/blæŋk/",
     "meaning": "adj.  空白的， 空着的； 茫然的， 无表情的",
     "tag": "中考"
   },
@@ -1129,7 +1129,7 @@
   },
   {
     "word": "block",
-    "phonetic": "",
+    "phonetic": "/blɒk/",
     "meaning": "v. 阻碍；堵塞；n.  大块； 一排房屋； 街区",
     "tag": "中考"
   },
@@ -1141,13 +1141,13 @@
   },
   {
     "word": "blow",
-    "phonetic": "",
+    "phonetic": "/bləu/",
     "meaning": "v. 〔风〕吹，刮；n. 打击",
     "tag": "中考"
   },
   {
     "word": "blue",
-    "phonetic": "",
+    "phonetic": "/bluː/",
     "meaning": "n. 蓝色；[复数]（美国海、陆、空三军穿的）蓝色制服；蓝颜料；[the blue(s)][用作单数或复数]布鲁斯（歌曲）（一种伤感的美国黑人民歌）；adj. 蓝色的；沮丧的，忧郁的；下流的；v. 把…染成蓝色；使成蓝色；给…用上蓝剂；用上蓝剂于",
     "tag": "中考"
   },
@@ -1171,7 +1171,7 @@
   },
   {
     "word": "boil",
-    "phonetic": "",
+    "phonetic": "/bɔɪl/",
     "meaning": "v. 沸腾，煮沸；n.  沸腾",
     "tag": "中考"
   },
@@ -1183,19 +1183,19 @@
   },
   {
     "word": "bookcase",
-    "phonetic": "",
+    "phonetic": "/'bukkeɪs/",
     "meaning": "n.  书柜， 书架",
     "tag": "中考"
   },
   {
     "word": "border",
-    "phonetic": "",
+    "phonetic": "/'bɔːdə(r)/",
     "meaning": "v.  给…加上边， 围； 邻接， 毗连； 近似， 接近；n. 边，边缘；边界，边境",
     "tag": "中考"
   },
   {
     "word": "bored",
-    "phonetic": "",
+    "phonetic": "/bɔːd/",
     "meaning": "adj.  无聊的， 无趣的； 厌烦的",
     "tag": "中考"
   },
@@ -1231,7 +1231,7 @@
   },
   {
     "word": "bother",
-    "phonetic": "",
+    "phonetic": "/'bɒðə(r)/",
     "meaning": "v. 打扰，麻烦；使不安，迷惑；n.  麻烦， 焦急； 令人烦恼的人",
     "tag": "中考"
   },
@@ -1249,7 +1249,7 @@
   },
   {
     "word": "bow",
-    "phonetic": "",
+    "phonetic": "/baʊ/",
     "meaning": "n&v.  鞠躬， 低头； 鞠躬， 低头",
     "tag": "中考"
   },
@@ -1285,7 +1285,7 @@
   },
   {
     "word": "brazilian",
-    "phonetic": "",
+    "phonetic": "/brə'zɪliən/",
     "meaning": "adj.  巴西的； 巴西人的；n. 巴西人",
     "tag": "中考"
   },
@@ -1297,7 +1297,7 @@
   },
   {
     "word": "break",
-    "phonetic": "",
+    "phonetic": "/breɪk/",
     "meaning": "v.  [broke-broken] 打破； 损坏， 弄坏； 破坏， 违反； 中止， 中断； 打破；",
     "tag": "中考"
   },
@@ -1333,7 +1333,7 @@
   },
   {
     "word": "bring",
-    "phonetic": "",
+    "phonetic": "/brɪŋ/",
     "meaning": "v.  [brought-brought] 带来， 拿来； 把…引来； 促使， 使发生",
     "tag": "中考"
   },
@@ -1351,13 +1351,13 @@
   },
   {
     "word": "brush",
-    "phonetic": "",
+    "phonetic": "/brʌʃ/",
     "meaning": "n. 刷子；画笔；毛笔；争吵；与某人有效冲突；灌木丛地带；矮树丛；狐狸尾巴；v. 刷；画；",
     "tag": "中考"
   },
   {
     "word": "build",
-    "phonetic": "",
+    "phonetic": "/bɪld/",
     "meaning": "v. 建筑，建造，盖；造；n. 体格；体形，身材",
     "tag": "中考"
   },
@@ -1369,13 +1369,13 @@
   },
   {
     "word": "bulb",
-    "phonetic": "",
+    "phonetic": "/bʌlb/",
     "meaning": "n.  植物的球茎； 灯泡",
     "tag": "中考"
   },
   {
     "word": "burn",
-    "phonetic": "",
+    "phonetic": "/bɜːn/",
     "meaning": "v.  [burnt/burned-burnt/burned] 燃烧， 点燃；",
     "tag": "中考"
   },
@@ -1387,7 +1387,7 @@
   },
   {
     "word": "bush",
-    "phonetic": "",
+    "phonetic": "/buʃ/",
     "meaning": "n.  灌木， 灌木丛",
     "tag": "中考"
   },
@@ -1423,13 +1423,13 @@
   },
   {
     "word": "buy",
-    "phonetic": "",
+    "phonetic": "/baɪ/",
     "meaning": "v.  [bought-bought] 买， 买得； 向…行贿， 收买",
     "tag": "中考"
   },
   {
     "word": "by",
-    "phonetic": "",
+    "phonetic": "/baɪ/",
     "meaning": "prep. 通过；被；依据；经由；在附近；在……之前；adv. 通过；经过；附近；[互联网] 白俄罗斯的国家代码顶级域名",
     "tag": "中考"
   },
@@ -1441,13 +1441,13 @@
   },
   {
     "word": "cabbage",
-    "phonetic": "",
+    "phonetic": "/ˈkæbɪdʒ/",
     "meaning": "n. 卷心菜，甘蓝菜，洋白菜；（俚)脑袋；（非正式、侮辱）植物人（常用于英式英语）；（俚）钱，尤指纸币（常用于美式俚语）",
     "tag": "中考"
   },
   {
     "word": "cage",
-    "phonetic": "",
+    "phonetic": "/keɪdʒ/",
     "meaning": "n.  笼子",
     "tag": "中考"
   },
@@ -1459,13 +1459,13 @@
   },
   {
     "word": "calculator",
-    "phonetic": "",
+    "phonetic": "/'kælkjuleɪtə(r)/",
     "meaning": "n.  计算器",
     "tag": "中考"
   },
   {
     "word": "calendar",
-    "phonetic": "",
+    "phonetic": "/'kælɪndə(r)/",
     "meaning": "n.  日历， 月历； 日程表",
     "tag": "中考"
   },
@@ -1477,7 +1477,7 @@
   },
   {
     "word": "calm",
-    "phonetic": "",
+    "phonetic": "/kɑːm/",
     "meaning": "adj. 镇静的，镇定的；平静的，无风的；v.  平静； 镇静",
     "tag": "中考"
   },
@@ -1501,7 +1501,7 @@
   },
   {
     "word": "can",
-    "phonetic": "",
+    "phonetic": "/kæn/",
     "meaning": "v. 将…装入密封罐中保存；aux. 能； 能够； 可以； 可能；n. 罐头； （用金属或塑料制作的）容器； （马口铁或其他金属制作的）食品罐头",
     "tag": "中考"
   },
@@ -1513,7 +1513,7 @@
   },
   {
     "word": "cancel",
-    "phonetic": "",
+    "phonetic": "/'kæns(ə)l/",
     "meaning": "v. 取消；删去；n. 取消，撤销",
     "tag": "中考"
   },
@@ -1585,7 +1585,7 @@
   },
   {
     "word": "carrot",
-    "phonetic": "",
+    "phonetic": "/'kærət/",
     "meaning": "n.  胡萝卜",
     "tag": "中考"
   },
@@ -1597,25 +1597,25 @@
   },
   {
     "word": "case",
-    "phonetic": "",
+    "phonetic": "/keɪs/",
     "meaning": "n.  事例， 实例； 情况， 事实； 病例； 案件； 箱， 盒； 手提箱",
     "tag": "中考"
   },
   {
     "word": "casually",
-    "phonetic": "",
+    "phonetic": "/'kæʒuəli/",
     "meaning": "adv.  偶然地； 随便地； 临时地",
     "tag": "中考"
   },
   {
     "word": "cat",
-    "phonetic": "",
+    "phonetic": "/kæt/",
     "meaning": "n. 猫，猫科动物",
     "tag": "中考"
   },
   {
     "word": "catch",
-    "phonetic": "",
+    "phonetic": "/kætʃ/",
     "meaning": "v.  [caught-caught] 抓住， 接住； 偶然撞见； 染上， 感染； 赶上， 追上；",
     "tag": "中考"
   },
@@ -1639,7 +1639,7 @@
   },
   {
     "word": "celebrate",
-    "phonetic": "",
+    "phonetic": "/'selɪbreɪt/",
     "meaning": "v. 庆祝；举行；赞美；祝贺；宣告",
     "tag": "中考"
   },
@@ -1651,7 +1651,7 @@
   },
   {
     "word": "center",
-    "phonetic": "",
+    "phonetic": "/'sentə(r)/",
     "meaning": "v.  集中于；n. 圆心，正中；中心",
     "tag": "中考"
   },
@@ -1693,13 +1693,13 @@
   },
   {
     "word": "challenge",
-    "phonetic": "",
+    "phonetic": "/'tʃæləndʒ/",
     "meaning": "v.  向…挑战； 对…质疑；；n. 挑战，艰巨任务；质疑，质询；邀请",
     "tag": "中考"
   },
   {
     "word": "champion",
-    "phonetic": "",
+    "phonetic": "/'tʃæmpiən/",
     "meaning": "v.  拥护；n. 冠军；拥护者",
     "tag": "中考"
   },
@@ -1717,31 +1717,31 @@
   },
   {
     "word": "chant",
-    "phonetic": "",
+    "phonetic": "/tʃɑːnt/",
     "meaning": "n. 圣歌；赞美诗；v. 唱；诵扬",
     "tag": "中考"
   },
   {
     "word": "character",
-    "phonetic": "",
+    "phonetic": "/'kærəktə(r)/",
     "meaning": "n.  性格； 特色， 特性； 人物， 角色； 符号， 字",
     "tag": "中考"
   },
   {
     "word": "charity",
-    "phonetic": "",
+    "phonetic": "/'tʃærəti/",
     "meaning": "n.  慈善， 施舍； 慈善机构",
     "tag": "中考"
   },
   {
     "word": "chase",
-    "phonetic": "",
+    "phonetic": "/tʃeɪs/",
     "meaning": "v.  追捕； 追求； 寻求",
     "tag": "中考"
   },
   {
     "word": "chat",
-    "phonetic": "",
+    "phonetic": "/tʃæt/",
     "meaning": "n&v.  [chatted-chatted, chatting] 闲谈， 聊天",
     "tag": "中考"
   },
@@ -1759,7 +1759,7 @@
   },
   {
     "word": "check",
-    "phonetic": "",
+    "phonetic": "/tʃek/",
     "meaning": "v. 检查，核对；制止，抑制；在…上打勾；n. <美>支票；制止，抑制；检验，核对",
     "tag": "中考"
   },
@@ -1795,25 +1795,25 @@
   },
   {
     "word": "chew",
-    "phonetic": "",
+    "phonetic": "/tʃuː/",
     "meaning": "v.  咀嚼； 咬住， 不停地啃",
     "tag": "中考"
   },
   {
     "word": "chicken",
-    "phonetic": "",
+    "phonetic": "/'tʃɪkɪn/",
     "meaning": "n. 鸡肉；小鸡；胆小鬼，懦夫；adj. 鸡肉的；胆怯的；幼小的",
     "tag": "中考"
   },
   {
     "word": "child",
-    "phonetic": "",
+    "phonetic": "/'tʃaɪld/",
     "meaning": "n. 儿童，小孩",
     "tag": "中考"
   },
   {
     "word": "china",
-    "phonetic": "",
+    "phonetic": "/tʃaɪnə/",
     "meaning": "n. 中国；adj. 中国的；中国制造的",
     "tag": "中考"
   },
@@ -1825,7 +1825,7 @@
   },
   {
     "word": "chip",
-    "phonetic": "",
+    "phonetic": "/tʃɪp/",
     "meaning": "v.  削下；n. 碎片；芯片",
     "tag": "中考"
   },
@@ -1843,31 +1843,31 @@
   },
   {
     "word": "choose",
-    "phonetic": "",
+    "phonetic": "/tʃuːz/",
     "meaning": "v.  [chose-chosen] 选择， 挑选",
     "tag": "中考"
   },
   {
     "word": "chop",
-    "phonetic": "",
+    "phonetic": "/tʃɒp/",
     "meaning": "v. 切，劈，砍；n. 〔羊、猪等〕排骨",
     "tag": "中考"
   },
   {
     "word": "chopsticks",
-    "phonetic": "",
+    "phonetic": "/'tʃɒpstɪks/",
     "meaning": "n. 筷子",
     "tag": "中考"
   },
   {
     "word": "chore",
-    "phonetic": "",
+    "phonetic": "/tʃɔː(r)/",
     "meaning": "n.  家庭杂务； 困难的工作； 令人厌烦的工作",
     "tag": "中考"
   },
   {
     "word": "christmas",
-    "phonetic": "",
+    "phonetic": "/ˈkrɪsməs/",
     "meaning": "n. 圣诞节；圣诞节期间",
     "tag": "中考"
   },
@@ -1879,7 +1879,7 @@
   },
   {
     "word": "cigarette",
-    "phonetic": "",
+    "phonetic": "/'sɪgəret/",
     "meaning": "n.  香烟",
     "tag": "中考"
   },
@@ -1909,7 +1909,7 @@
   },
   {
     "word": "class",
-    "phonetic": "",
+    "phonetic": "/klɑːs/",
     "meaning": "n. 阶级；班级；种类；班；等级；v. 分类；把…分等级；把…归入某等级，把…看作（或分类、归类）；把…编入某一班级；adj. 极好的；很好的，优秀的，出色的",
     "tag": "中考"
   },
@@ -1939,13 +1939,13 @@
   },
   {
     "word": "clerk",
-    "phonetic": "",
+    "phonetic": "/klɑːk/",
     "meaning": "n.  〈美〉店员； 办事员， 职员",
     "tag": "中考"
   },
   {
     "word": "clever",
-    "phonetic": "",
+    "phonetic": "/'klevə/",
     "meaning": "adj. 聪明的；机灵的；熟练的",
     "tag": "中考"
   },
@@ -1981,7 +1981,7 @@
   },
   {
     "word": "clothing",
-    "phonetic": "",
+    "phonetic": "/'kləuðɪŋ/",
     "meaning": "n.  服装， 衣着",
     "tag": "中考"
   },
@@ -2005,7 +2005,7 @@
   },
   {
     "word": "coach",
-    "phonetic": "",
+    "phonetic": "/kəʊtʃ/",
     "meaning": "n. 教练；旅客车厢；长途公车；四轮大马车；v. 训练；指导",
     "tag": "中考"
   },
@@ -2041,13 +2041,13 @@
   },
   {
     "word": "coke",
-    "phonetic": "",
+    "phonetic": "/kəʊk/",
     "meaning": "n. 焦炭；可卡因；可口可乐（Coca-Cola）；v. 焦化",
     "tag": "中考"
   },
   {
     "word": "cola",
-    "phonetic": "",
+    "phonetic": "/'kəulə/",
     "meaning": "n.  可乐饮料",
     "tag": "中考"
   },
@@ -2071,25 +2071,25 @@
   },
   {
     "word": "color",
-    "phonetic": "",
+    "phonetic": "/'kʌlə/",
     "meaning": "n. 颜色；颜料；肤色；vt.  给…着色",
     "tag": "中考"
   },
   {
     "word": "combine",
-    "phonetic": "",
+    "phonetic": "/kəm'baɪn/",
     "meaning": "v. 联合，结合；n.  联合企业； 联合收割机",
     "tag": "中考"
   },
   {
     "word": "come",
-    "phonetic": "",
+    "phonetic": "/kʌm/",
     "meaning": "v.  [came-come] 来， 来到； 达到， 至； 产生， 来； 变成； 实现； 开始；",
     "tag": "中考"
   },
   {
     "word": "comedy",
-    "phonetic": "",
+    "phonetic": "/'kɒmədi/",
     "meaning": "n.  喜剧， 喜剧性",
     "tag": "中考"
   },
@@ -2101,13 +2101,13 @@
   },
   {
     "word": "comma",
-    "phonetic": "",
+    "phonetic": "/'kɒmə/",
     "meaning": "n.  逗号",
     "tag": "中考"
   },
   {
     "word": "comment",
-    "phonetic": "",
+    "phonetic": "/'kɒment/",
     "meaning": "v.  评论；n. 评论，意见；闲话，议论",
     "tag": "中考"
   },
@@ -2119,13 +2119,13 @@
   },
   {
     "word": "communicate",
-    "phonetic": "",
+    "phonetic": "/kə'mjuːnɪkeɪt/",
     "meaning": "v. 通讯，传达；相通；交流；感染",
     "tag": "中考"
   },
   {
     "word": "communication",
-    "phonetic": "",
+    "phonetic": "/kəmjuːnɪ'keɪʃ(ə)n/",
     "meaning": "n. 通讯，[通信] 通信；交流；信函",
     "tag": "中考"
   },
@@ -2137,7 +2137,7 @@
   },
   {
     "word": "compare",
-    "phonetic": "",
+    "phonetic": "/kəm'peə/",
     "meaning": "n. 比较；v. 比拟，喻为；[语]构成",
     "tag": "中考"
   },
@@ -2149,7 +2149,7 @@
   },
   {
     "word": "complain",
-    "phonetic": "",
+    "phonetic": "/kəm'pleɪn/",
     "meaning": "v.  抱怨， 诉苦； 投诉， 控告",
     "tag": "中考"
   },
@@ -2161,7 +2161,7 @@
   },
   {
     "word": "composition",
-    "phonetic": "",
+    "phonetic": "/kɒmpə'zɪʃ(ə)n/",
     "meaning": "n. 作文，作曲，作品；[材] 构成；合成物；成分",
     "tag": "中考"
   },
@@ -2173,13 +2173,13 @@
   },
   {
     "word": "con",
-    "phonetic": "",
+    "phonetic": "/kɒn/",
     "meaning": "n.  反对票， 反对论",
     "tag": "中考"
   },
   {
     "word": "concentrate",
-    "phonetic": "",
+    "phonetic": "/'kɒnsntreɪt/",
     "meaning": "v. 全神贯注，全力以赴；集中，聚集；浓缩；n.  浓缩物， 浓缩液",
     "tag": "中考"
   },
@@ -2197,19 +2197,19 @@
   },
   {
     "word": "conference",
-    "phonetic": "",
+    "phonetic": "/'kɒnf(ə)r(ə)ns/",
     "meaning": "n. 会议；讨论；协商；联盟；（正式）讨论会；[工会、工党用语]（每年的）大会；vi. 举行或参加（系列）会议",
     "tag": "中考"
   },
   {
     "word": "confident",
-    "phonetic": "",
+    "phonetic": "/'kɒnfɪdənt/",
     "meaning": "adj.  确信的， 肯定的； 有信心的， 自信的",
     "tag": "中考"
   },
   {
     "word": "conjunction",
-    "phonetic": "",
+    "phonetic": "/kən'dʒʌŋkʃn/",
     "meaning": "n.  联合； 连词",
     "tag": "中考"
   },
@@ -2221,7 +2221,7 @@
   },
   {
     "word": "consider",
-    "phonetic": "",
+    "phonetic": "/kən'sɪdə(r)/",
     "meaning": "v.  考虑， 细想； 认为， 把…看作； 关心， 照顾",
     "tag": "中考"
   },
@@ -2239,13 +2239,13 @@
   },
   {
     "word": "convenient",
-    "phonetic": "",
+    "phonetic": "/kən'viːniənt/",
     "meaning": "adj.  方便的， 便利的",
     "tag": "中考"
   },
   {
     "word": "conversation",
-    "phonetic": "",
+    "phonetic": "/kɒnvə'seɪʃ(ə)n/",
     "meaning": "n. 交谈，会话；社交；交往，交际；会谈；（人与计算机的）人机对话",
     "tag": "中考"
   },
@@ -2263,7 +2263,7 @@
   },
   {
     "word": "cookie",
-    "phonetic": "",
+    "phonetic": "/'kuki/",
     "meaning": "n.  饼干",
     "tag": "中考"
   },
@@ -2293,13 +2293,13 @@
   },
   {
     "word": "cost",
-    "phonetic": "",
+    "phonetic": "/kɒst/",
     "meaning": "n. 费用；成本；v. 价格为；需支付〔某一数量的钱〕",
     "tag": "中考"
   },
   {
     "word": "costume",
-    "phonetic": "",
+    "phonetic": "/'kɒstjuːm/",
     "meaning": "n.  戏装； 成套服装",
     "tag": "中考"
   },
@@ -2329,7 +2329,7 @@
   },
   {
     "word": "country",
-    "phonetic": "",
+    "phonetic": "/'kʌntrɪ/",
     "meaning": "n. 国家，国土；国民；乡下，农村；乡村；故乡；adj. 祖国的，故乡的；地方的，乡村的；国家的；粗鲁的；乡村音乐的",
     "tag": "中考"
   },
@@ -2353,13 +2353,13 @@
   },
   {
     "word": "course",
-    "phonetic": "",
+    "phonetic": "/kɔːs/",
     "meaning": "n. 科目；课程；过程；进程；道路；路线，航向；一道菜；v. 追赶；跑过",
     "tag": "中考"
   },
   {
     "word": "court",
-    "phonetic": "",
+    "phonetic": "/kɔːt/",
     "meaning": "v.  献殷勤； 追求， 求爱； 招致， 导致；n. 法庭，法院；宫廷，朝廷；球场",
     "tag": "中考"
   },
@@ -2371,7 +2371,7 @@
   },
   {
     "word": "cover",
-    "phonetic": "",
+    "phonetic": "/'kʌvə/",
     "meaning": "v. 包括；采访，报导；涉及；n. 封面，封皮；盖子；掩蔽物;幌子，借口",
     "tag": "中考"
   },
@@ -2395,7 +2395,7 @@
   },
   {
     "word": "cream",
-    "phonetic": "",
+    "phonetic": "/'kriːm/",
     "meaning": "adj.  奶油色的；n. 奶油；护肤霜；奶油色",
     "tag": "中考"
   },
@@ -2407,31 +2407,31 @@
   },
   {
     "word": "creative",
-    "phonetic": "",
+    "phonetic": "/kri'eɪtɪv/",
     "meaning": "adj.  创造性的， 具有创造力的",
     "tag": "中考"
   },
   {
     "word": "creature",
-    "phonetic": "",
+    "phonetic": "/'kriːtʃə(r)/",
     "meaning": "n.  生物， 动物， 人； 创造物， 产物",
     "tag": "中考"
   },
   {
     "word": "criticize",
-    "phonetic": "",
+    "phonetic": "/'krɪtɪsaɪz/",
     "meaning": "v.  批评； 评论； 非难",
     "tag": "中考"
   },
   {
     "word": "cross",
-    "phonetic": "",
+    "phonetic": "/krɒs/",
     "meaning": "n. 交叉，十字；十字架，十字形物；v. 交叉；杂交；横过；adj. 交叉的，相反的；乖戾的；生气的",
     "tag": "中考"
   },
   {
     "word": "crowd",
-    "phonetic": "",
+    "phonetic": "/kraud/",
     "meaning": "v.  聚集， 群集； 挤， 推；n. 人群，群众；一群，一批",
     "tag": "中考"
   },
@@ -2461,31 +2461,31 @@
   },
   {
     "word": "cupboard",
-    "phonetic": "",
+    "phonetic": "/'kʌbəd/",
     "meaning": "n.  柜橱",
     "tag": "中考"
   },
   {
     "word": "custom",
-    "phonetic": "",
+    "phonetic": "/'kʌstəm/",
     "meaning": "n. 习惯，风俗；惯例；",
     "tag": "中考"
   },
   {
     "word": "cut",
-    "phonetic": "",
+    "phonetic": "/kʌt/",
     "meaning": "v.  [cut-cut, cutting] 切， 剪； 修剪， 剪短； 割破， 划破； 减少， 削减； 中断， 停止",
     "tag": "中考"
   },
   {
     "word": "cute",
-    "phonetic": "",
+    "phonetic": "/kjuːt/",
     "meaning": "adj.  漂亮的， 娇小可爱的； 聪明的， 伶俐的",
     "tag": "中考"
   },
   {
     "word": "dad",
-    "phonetic": "",
+    "phonetic": "/dæd/",
     "meaning": "n.  爸爸",
     "tag": "中考"
   },
@@ -2599,7 +2599,7 @@
   },
   {
     "word": "degree",
-    "phonetic": "",
+    "phonetic": "/dɪ'griː/",
     "meaning": "n.  度， 度数； 程度； 学位； 地位， 身份",
     "tag": "中考"
   },
@@ -2617,7 +2617,7 @@
   },
   {
     "word": "department",
-    "phonetic": "",
+    "phonetic": "/dɪ'pɑːtmənt/",
     "meaning": "n.  部， 局， 处， 科； 系",
     "tag": "中考"
   },
@@ -2635,25 +2635,25 @@
   },
   {
     "word": "design",
-    "phonetic": "",
+    "phonetic": "/dɪ'zaɪn/",
     "meaning": "v.  设计； 预订， 指定； 谋划， 构思；n. 设计，构想；图样，图案；企图，图谋",
     "tag": "中考"
   },
   {
     "word": "desk",
-    "phonetic": "",
+    "phonetic": "/desk/",
     "meaning": "n.  书桌， 办公桌",
     "tag": "中考"
   },
   {
     "word": "dessert",
-    "phonetic": "",
+    "phonetic": "/dɪ'zɜːt/",
     "meaning": "n.  甜食， 甜点",
     "tag": "中考"
   },
   {
     "word": "destroy",
-    "phonetic": "",
+    "phonetic": "/dɪ'strɔɪ/",
     "meaning": "v.  破坏， 毁灭",
     "tag": "中考"
   },
@@ -2695,13 +2695,13 @@
   },
   {
     "word": "diet",
-    "phonetic": "",
+    "phonetic": "/'daɪət/",
     "meaning": "v.  进特种饮食， 节食；n. 日常饮食；特种饮食，规定饮食",
     "tag": "中考"
   },
   {
     "word": "difference",
-    "phonetic": "",
+    "phonetic": "/'dɪf(ə)r(ə)ns/",
     "meaning": "n. 差异；不同；争执",
     "tag": "中考"
   },
@@ -2725,7 +2725,7 @@
   },
   {
     "word": "dig",
-    "phonetic": "",
+    "phonetic": "/dɪg/",
     "meaning": "v. 挖（土等），掘（洞）；n. 挖苦，嘲讽",
     "tag": "中考"
   },
@@ -2749,19 +2749,19 @@
   },
   {
     "word": "disabled",
-    "phonetic": "",
+    "phonetic": "/dɪs'eɪbld/",
     "meaning": "adj.  有残疾的",
     "tag": "中考"
   },
   {
     "word": "disadvantage",
-    "phonetic": "",
+    "phonetic": "/ˌdɪsəd'væntɪdʒ/",
     "meaning": "n.  缺点， 不利条件",
     "tag": "中考"
   },
   {
     "word": "disappointing",
-    "phonetic": "",
+    "phonetic": "/ˌdɪsə'pɔɪntɪŋ/",
     "meaning": "adj.  令人失望的， 令人扫兴的",
     "tag": "中考"
   },
@@ -2797,37 +2797,37 @@
   },
   {
     "word": "dish",
-    "phonetic": "",
+    "phonetic": "/dɪʃ/",
     "meaning": "n. 盘；餐具；一盘食物；外貌有吸引力的人；v. 盛于碟盘中；分发；使某人的希望破灭；说（某人）的闲话",
     "tag": "中考"
   },
   {
     "word": "dislike",
-    "phonetic": "",
+    "phonetic": "/dɪs'laɪk/",
     "meaning": "n&v.  不喜欢， 讨厌",
     "tag": "中考"
   },
   {
     "word": "dismiss",
-    "phonetic": "",
+    "phonetic": "/dɪs'mɪs/",
     "meaning": "v. 解散；解雇；开除；让离开；不予理会、不予考虑",
     "tag": "中考"
   },
   {
     "word": "display",
-    "phonetic": "",
+    "phonetic": "/dɪ'spleɪ/",
     "meaning": "n&v.  陈列， 展览； 显示， 表现",
     "tag": "中考"
   },
   {
     "word": "distance",
-    "phonetic": "",
+    "phonetic": "/'dɪstəns/",
     "meaning": "n.  距离， 间距； 遥远， 远方； 冷淡， 疏远； 久远",
     "tag": "中考"
   },
   {
     "word": "district",
-    "phonetic": "",
+    "phonetic": "/'dɪstrɪkt/",
     "meaning": "n.  地区， 区域； 管区， 行政区",
     "tag": "中考"
   },
@@ -2845,19 +2845,19 @@
   },
   {
     "word": "do",
-    "phonetic": "",
+    "phonetic": "/duː/",
     "meaning": "v.  [did-done] 做， 从事； 实行， 进行； 尽力； 可用； 制作； 算出， 解答",
     "tag": "中考"
   },
   {
     "word": "doctor",
-    "phonetic": "",
+    "phonetic": "/'dɒktə/",
     "meaning": "v. 修理；篡改，伪造；为…治病；授以博士学位；n. 医生；博士",
     "tag": "中考"
   },
   {
     "word": "documentary",
-    "phonetic": "",
+    "phonetic": "/ˌdɒkju'mentri/",
     "meaning": "adj. 文件的，文献的；n.  纪录片",
     "tag": "中考"
   },
@@ -2881,7 +2881,7 @@
   },
   {
     "word": "donate",
-    "phonetic": "",
+    "phonetic": "/dəu'neɪt/",
     "meaning": "v.  捐赠， 赠送",
     "tag": "中考"
   },
@@ -2893,7 +2893,7 @@
   },
   {
     "word": "dormitory",
-    "phonetic": "",
+    "phonetic": "/'dɔː(r)mətɔːri/",
     "meaning": "n.  宿舍",
     "tag": "中考"
   },
@@ -2929,19 +2929,19 @@
   },
   {
     "word": "draw",
-    "phonetic": "",
+    "phonetic": "/drɔː/",
     "meaning": "v.  [drew-drawn] 画， 描绘； 拖， 拉； 拔出， 抽出； 提取， 汲取； 引起； 吸引； 推",
     "tag": "中考"
   },
   {
     "word": "drawer",
-    "phonetic": "",
+    "phonetic": "/drɔ:(r)/",
     "meaning": "n. 抽屉；开票人；出票人；起草者；酒馆侍",
     "tag": "中考"
   },
   {
     "word": "dream",
-    "phonetic": "",
+    "phonetic": "/driːm/",
     "meaning": "n. 梦；v. 梦想，希望",
     "tag": "中考"
   },
@@ -2953,13 +2953,13 @@
   },
   {
     "word": "drink",
-    "phonetic": "",
+    "phonetic": "/drɪŋk/",
     "meaning": "v. 喝，饮；n. 一杯[份]饮料；饮，喝",
     "tag": "中考"
   },
   {
     "word": "drive",
-    "phonetic": "",
+    "phonetic": "/draɪv/",
     "meaning": "v. 驱赶，驱使，迫使…去〔某处〕；n. 驱车出行",
     "tag": "中考"
   },
@@ -3001,7 +3001,7 @@
   },
   {
     "word": "dull",
-    "phonetic": "",
+    "phonetic": "/dʌl/",
     "meaning": "adj.  乏味的， 单调的； 晦暗的； 愚钝的， 笨的； 钝的",
     "tag": "中考"
   },
@@ -3013,7 +3013,7 @@
   },
   {
     "word": "during",
-    "phonetic": "",
+    "phonetic": "/'djʊərɪŋ/",
     "meaning": "prep. 在…的时候，在…的期间；n. (During)人名；(法)迪兰；(瑞典、利比)杜林",
     "tag": "中考"
   },
@@ -3043,19 +3043,19 @@
   },
   {
     "word": "earth",
-    "phonetic": "",
+    "phonetic": "/ɜːθ/",
     "meaning": "n. 地球；地表，陆地；土地，土壤；尘事，俗事；兽穴；v. 把（电线）[电] 接地；盖（土）；追赶入洞穴",
     "tag": "中考"
   },
   {
     "word": "earthquake",
-    "phonetic": "",
+    "phonetic": "/'ɜːθkweɪk/",
     "meaning": "n.  地震",
     "tag": "中考"
   },
   {
     "word": "easily",
-    "phonetic": "",
+    "phonetic": "/'iːzəli/",
     "meaning": "adv.  容易地， 不费力地",
     "tag": "中考"
   },
@@ -3067,7 +3067,7 @@
   },
   {
     "word": "eastern",
-    "phonetic": "",
+    "phonetic": "/'iːstən/",
     "meaning": "adj.  东方的， 东部的",
     "tag": "中考"
   },
@@ -3079,7 +3079,7 @@
   },
   {
     "word": "eat",
-    "phonetic": "",
+    "phonetic": "/iːt/",
     "meaning": "v.  [ate-eaten] 吃， 吃饭",
     "tag": "中考"
   },
@@ -3091,7 +3091,7 @@
   },
   {
     "word": "educate",
-    "phonetic": "",
+    "phonetic": "/'edʒukeɪt/",
     "meaning": "v.  教育； 培养， 训练",
     "tag": "中考"
   },
@@ -3109,7 +3109,7 @@
   },
   {
     "word": "egg",
-    "phonetic": "",
+    "phonetic": "/eg/",
     "meaning": "n. 蛋；卵子；家伙；鸡蛋；v. 煽动；怂恿",
     "tag": "中考"
   },
@@ -3127,7 +3127,7 @@
   },
   {
     "word": "eighteenth",
-    "phonetic": "",
+    "phonetic": "/ˌeɪ'tiːnθ/",
     "meaning": "num.  第十八",
     "tag": "中考"
   },
@@ -3145,13 +3145,13 @@
   },
   {
     "word": "either",
-    "phonetic": "",
+    "phonetic": "/'aɪðə; 'iː-/",
     "meaning": "adj. 两者之中任一的；两者之中每一的；prep. 任何一个；conj. 也（用于否定句或否定词组后）；根本；pron. 任一，两方，随便哪一个；两者中的一个或另一个",
     "tag": "中考"
   },
   {
     "word": "elbow",
-    "phonetic": "",
+    "phonetic": "/'elbəu/",
     "meaning": "v.  用肘推， 用肘挤；n. 肘部",
     "tag": "中考"
   },
@@ -3169,7 +3169,7 @@
   },
   {
     "word": "elementary",
-    "phonetic": "",
+    "phonetic": "/ˌelɪ'mentri/",
     "meaning": "adj.  基本的， 基础的； 初级的， 小学的",
     "tag": "中考"
   },
@@ -3181,7 +3181,7 @@
   },
   {
     "word": "elevator",
-    "phonetic": "",
+    "phonetic": "/'elɪveɪtə(r)/",
     "meaning": "n.  电梯； 升降机",
     "tag": "中考"
   },
@@ -3193,7 +3193,7 @@
   },
   {
     "word": "eleventh",
-    "phonetic": "",
+    "phonetic": "/ɪ'levnθ/",
     "meaning": "num.  第十一",
     "tag": "中考"
   },
@@ -3205,13 +3205,13 @@
   },
   {
     "word": "embarrassed",
-    "phonetic": "",
+    "phonetic": "/ɪm'bærəst/",
     "meaning": "adj.  尴尬的， 为难的； 陷入困境的， 窘迫的",
     "tag": "中考"
   },
   {
     "word": "emotion",
-    "phonetic": "",
+    "phonetic": "/ɪ'məuʃn/",
     "meaning": "n.  感情； 激情； 情绪",
     "tag": "中考"
   },
@@ -3253,7 +3253,7 @@
   },
   {
     "word": "england",
-    "phonetic": "",
+    "phonetic": "/ˈɪŋɡlənd/",
     "meaning": "n. 英格兰",
     "tag": "中考"
   },
@@ -3283,13 +3283,13 @@
   },
   {
     "word": "entertainment",
-    "phonetic": "",
+    "phonetic": "/ˌentə'teɪnmənt/",
     "meaning": "n.  娱乐； 表演会； 招待， 款待",
     "tag": "中考"
   },
   {
     "word": "envelope",
-    "phonetic": "",
+    "phonetic": "/'envələup/",
     "meaning": "n.  信封",
     "tag": "中考"
   },
@@ -3301,25 +3301,25 @@
   },
   {
     "word": "equipment",
-    "phonetic": "",
+    "phonetic": "/ɪ'kwɪpmənt/",
     "meaning": "n.  装备， 配备",
     "tag": "中考"
   },
   {
     "word": "eraser",
-    "phonetic": "",
+    "phonetic": "/ɪ'reɪzə/",
     "meaning": "n. 橡皮；擦除器；[计] 清除器",
     "tag": "中考"
   },
   {
     "word": "escalator",
-    "phonetic": "",
+    "phonetic": "/'eskəleɪtə(r)/",
     "meaning": "n.  〈美〉自动扶梯",
     "tag": "中考"
   },
   {
     "word": "escape",
-    "phonetic": "",
+    "phonetic": "/ɪ'skeɪp/",
     "meaning": "v. 逃脱，逃走；避免，躲避；n.  逃脱， 逃跑； 逃避",
     "tag": "中考"
   },
@@ -3331,19 +3331,19 @@
   },
   {
     "word": "essay",
-    "phonetic": "",
+    "phonetic": "/'eseɪ/",
     "meaning": "n.  短文， 文章； 随笔， 散文",
     "tag": "中考"
   },
   {
     "word": "establish",
-    "phonetic": "",
+    "phonetic": "/ɪ'stæblɪʃ/",
     "meaning": "v.  建立， 设立； 确定， 证实",
     "tag": "中考"
   },
   {
     "word": "etiquette",
-    "phonetic": "",
+    "phonetic": "/'etɪket; -kət/",
     "meaning": "n.  礼节， 礼仪",
     "tag": "中考"
   },
@@ -3385,7 +3385,7 @@
   },
   {
     "word": "everybody",
-    "phonetic": "",
+    "phonetic": "/'evrɪbɒdɪ/",
     "meaning": "pron. 每个人；人人",
     "tag": "中考"
   },
@@ -3397,13 +3397,13 @@
   },
   {
     "word": "everyone",
-    "phonetic": "",
+    "phonetic": "/'evrɪwʌn/",
     "meaning": "pron. 每个人；人人；n. 每个人",
     "tag": "中考"
   },
   {
     "word": "everything",
-    "phonetic": "",
+    "phonetic": "/'evrɪθɪŋ/",
     "meaning": "pron. 每件事物；最重要的东西；（有关的）一切；万事",
     "tag": "中考"
   },
@@ -3415,7 +3415,7 @@
   },
   {
     "word": "exam",
-    "phonetic": "",
+    "phonetic": "/ɪg'zæm/",
     "meaning": "n.  考试； 试题； 检查， 调查",
     "tag": "中考"
   },
@@ -3445,7 +3445,7 @@
   },
   {
     "word": "exchange",
-    "phonetic": "",
+    "phonetic": "/ɪks'tʃeɪndʒ/",
     "meaning": "v.  调换，；n. 交换，互换；交易所；兑换，兑换率",
     "tag": "中考"
   },
@@ -3469,7 +3469,7 @@
   },
   {
     "word": "exhibition",
-    "phonetic": "",
+    "phonetic": "/ˌeksɪ'bɪʃn/",
     "meaning": "n.  展览",
     "tag": "中考"
   },
@@ -3511,7 +3511,7 @@
   },
   {
     "word": "extra",
-    "phonetic": "",
+    "phonetic": "/'ekstrə/",
     "meaning": "adv. 特别地；adj. 额外的；特别的；n.  额外的事物， 另外收费的事物",
     "tag": "中考"
   },
@@ -3553,13 +3553,13 @@
   },
   {
     "word": "fall",
-    "phonetic": "",
+    "phonetic": "/fɔːl/",
     "meaning": "v.  [fell-fallen] 落下， 降落； 跌倒， 塌倒； 降临， 来临； 失势， 垮台； 下垂， 倾",
     "tag": "中考"
   },
   {
     "word": "family",
-    "phonetic": "",
+    "phonetic": "/'fæmɪlɪ; -m(ə)l-/",
     "meaning": "n. 家庭；亲属；家族；子女；[生]科；语族；[化]族；adj. 家庭的；家族的；适合于全家的",
     "tag": "中考"
   },
@@ -3577,13 +3577,13 @@
   },
   {
     "word": "fantastic",
-    "phonetic": "",
+    "phonetic": "/fæn'tæstɪk/",
     "meaning": "adj. 奇异的；空想的；异想天开的；古怪的；极好的，极出色的；不可思议的；不切实际的；n. 古怪的人",
     "tag": "中考"
   },
   {
     "word": "far",
-    "phonetic": "",
+    "phonetic": "/fɑː(r)/",
     "meaning": "adv. 远；久远；很大程度上，极；adj.  远的，　远方的；　久远的",
     "tag": "中考"
   },
@@ -3601,7 +3601,7 @@
   },
   {
     "word": "fashion",
-    "phonetic": "",
+    "phonetic": "/'fæʃn/",
     "meaning": "n.  流行款式， 时兴式样；　时尚，　时兴",
     "tag": "中考"
   },
@@ -3625,13 +3625,13 @@
   },
   {
     "word": "favorite",
-    "phonetic": "",
+    "phonetic": "/'feɪvərɪt/",
     "meaning": "adj.  特别喜爱的；n. 特别喜欢的人或事物",
     "tag": "中考"
   },
   {
     "word": "fax",
-    "phonetic": "",
+    "phonetic": "/fæks/",
     "meaning": "v.  传真；n. 传真；传真电文",
     "tag": "中考"
   },
@@ -3643,7 +3643,7 @@
   },
   {
     "word": "feature",
-    "phonetic": "",
+    "phonetic": "/'fiːtʃə(r)/",
     "meaning": "n. 特征，特色；",
     "tag": "中考"
   },
@@ -3655,13 +3655,13 @@
   },
   {
     "word": "feed",
-    "phonetic": "",
+    "phonetic": "/fiːd/",
     "meaning": "v.  [fed-fed] 喂， 为…提供食物； 吃， 以…为",
     "tag": "中考"
   },
   {
     "word": "feel",
-    "phonetic": "",
+    "phonetic": "/fiːl/",
     "meaning": "v. 感受到，觉得，体会到；n. 感觉",
     "tag": "中考"
   },
@@ -3673,7 +3673,7 @@
   },
   {
     "word": "fence",
-    "phonetic": "",
+    "phonetic": "/fens/",
     "meaning": "v.  围住，　隔开； 回避，　搪塞；n. 栅栏，篱笆",
     "tag": "中考"
   },
@@ -3703,7 +3703,7 @@
   },
   {
     "word": "fiction",
-    "phonetic": "",
+    "phonetic": "/'fɪkʃn/",
     "meaning": "n.  小说",
     "tag": "中考"
   },
@@ -3721,7 +3721,7 @@
   },
   {
     "word": "fifteenth",
-    "phonetic": "",
+    "phonetic": "/ˌfɪf'tiːnθ/",
     "meaning": "num. 第十五；n.  十五分之一",
     "tag": "中考"
   },
@@ -3739,7 +3739,7 @@
   },
   {
     "word": "fight",
-    "phonetic": "",
+    "phonetic": "/faɪt/",
     "meaning": "v. 打（仗），与（…）作战，战斗；n. 打斗，打架",
     "tag": "中考"
   },
@@ -3763,7 +3763,7 @@
   },
   {
     "word": "find",
-    "phonetic": "",
+    "phonetic": "/faɪnd/",
     "meaning": "v. 发现，找到 〔一直在寻找之物〕；n. 〔尤指通过挖掘或水下打捞找到的〕发现物",
     "tag": "中考"
   },
@@ -3793,7 +3793,7 @@
   },
   {
     "word": "firm",
-    "phonetic": "",
+    "phonetic": "/fɜːm/",
     "meaning": "adj.  坚实的， 结实的； 稳固的； 坚定的， 坚决的；n. 公司，商行",
     "tag": "中考"
   },
@@ -3841,19 +3841,19 @@
   },
   {
     "word": "flat",
-    "phonetic": "",
+    "phonetic": "/flæt/",
     "meaning": "adj. 平的；单调的；不景气的；干脆的；平坦的；扁平的；浅的；adv. （尤指贴着另一表面）平直地；断然地；水平地；直接地，完全地；n. 平地；公寓；平面；vt. 使变平；[音乐]使（音调）下降，尤指降半音；vi. 逐渐变平；[音乐]以降调唱（或奏）",
     "tag": "中考"
   },
   {
     "word": "flee",
-    "phonetic": "",
+    "phonetic": "/fliː/",
     "meaning": "v.  [fled-fled] 逃离， 逃跑",
     "tag": "中考"
   },
   {
     "word": "flight",
-    "phonetic": "",
+    "phonetic": "/flaɪt/",
     "meaning": "n.  航班， 班机； 飞行， 飞翔",
     "tag": "中考"
   },
@@ -3883,7 +3883,7 @@
   },
   {
     "word": "fold",
-    "phonetic": "",
+    "phonetic": "/fəuld/",
     "meaning": "v.  折叠， 合拢；n. 褶痕，褶缝",
     "tag": "中考"
   },
@@ -3901,13 +3901,13 @@
   },
   {
     "word": "fool",
-    "phonetic": "",
+    "phonetic": "/fuːl/",
     "meaning": "v. 欺骗，愚弄；干蠢事；adj.  愚蠢的；n. 蠢人，笨蛋",
     "tag": "中考"
   },
   {
     "word": "foot",
-    "phonetic": "",
+    "phonetic": "/fut/",
     "meaning": "n. 脚，足",
     "tag": "中考"
   },
@@ -3919,13 +3919,13 @@
   },
   {
     "word": "for",
-    "phonetic": "",
+    "phonetic": "/fə(r); strong form fɔ:(r)/",
     "meaning": "prep. 为，为了；因为；给；对于；至于；适合于；conj. 因为",
     "tag": "中考"
   },
   {
     "word": "forbid",
-    "phonetic": "",
+    "phonetic": "/fə'bɪd/",
     "meaning": "v.  [forbade-forbidden] 不许， 禁止； 妨碍， 阻止",
     "tag": "中考"
   },
@@ -3955,7 +3955,7 @@
   },
   {
     "word": "forget",
-    "phonetic": "",
+    "phonetic": "/fə'get/",
     "meaning": "v.  [forgot-forgotten] 忘记， 遗忘",
     "tag": "中考"
   },
@@ -3985,7 +3985,7 @@
   },
   {
     "word": "found",
-    "phonetic": "",
+    "phonetic": "/faund/",
     "meaning": "v.  创立， 创办， 创建",
     "tag": "中考"
   },
@@ -3997,13 +3997,13 @@
   },
   {
     "word": "fourteen",
-    "phonetic": "",
+    "phonetic": "/fɔː'tiːn; 'fɔːtiːn/",
     "meaning": "num. 十四；十四个；第十四；n. 十四的记号；十四岁；十四点钟；十五世纪",
     "tag": "中考"
   },
   {
     "word": "fourteenth",
-    "phonetic": "",
+    "phonetic": "/ˌfɔː'tiːnθ/",
     "meaning": "num. 第十四；n.  十四分之一",
     "tag": "中考"
   },
@@ -4021,7 +4021,7 @@
   },
   {
     "word": "france",
-    "phonetic": "",
+    "phonetic": "/frɑːns/",
     "meaning": "n.  法国",
     "tag": "中考"
   },
@@ -4033,13 +4033,13 @@
   },
   {
     "word": "freeze",
-    "phonetic": "",
+    "phonetic": "/friːz/",
     "meaning": "v. （使）结冰，（使）冻结；n. 〔价格、工资等的〕冻结",
     "tag": "中考"
   },
   {
     "word": "french",
-    "phonetic": "",
+    "phonetic": "/frentʃ/",
     "meaning": "n. 法国人；",
     "tag": "中考"
   },
@@ -4087,7 +4087,7 @@
   },
   {
     "word": "from",
-    "phonetic": "",
+    "phonetic": "/frəm/",
     "meaning": "prep.  从…来， 出自； 离； 去除， 免掉； 从， 据； 因",
     "tag": "中考"
   },
@@ -4105,13 +4105,13 @@
   },
   {
     "word": "frustrate",
-    "phonetic": "",
+    "phonetic": "/'frʌstreɪt/",
     "meaning": "v.  使沮丧， 使灰心； 失败",
     "tag": "中考"
   },
   {
     "word": "fry",
-    "phonetic": "",
+    "phonetic": "/fraɪ/",
     "meaning": "v.  油煎， 油炸",
     "tag": "中考"
   },
@@ -4129,19 +4129,19 @@
   },
   {
     "word": "funny",
-    "phonetic": "",
+    "phonetic": "/'fʌnɪ/",
     "meaning": "adj. 有趣的，好笑的，滑稽的；（口）稀奇的，古怪的，奇异的；有病的，不舒服的；狡猾的，欺骗（性）的，可疑的，不光明；n. 滑稽人物；笑话，有趣的故事；滑稽连环漫画栏；（英）（比赛用）单人双桨小艇",
     "tag": "中考"
   },
   {
     "word": "furniture",
-    "phonetic": "",
+    "phonetic": "/'fɜːnɪtʃə(r)/",
     "meaning": "n.  家具",
     "tag": "中考"
   },
   {
     "word": "furry",
-    "phonetic": "",
+    "phonetic": "/'fɜːri/",
     "meaning": "adj.  毛皮的， 盖着毛皮的",
     "tag": "中考"
   },
@@ -4153,7 +4153,7 @@
   },
   {
     "word": "gallery",
-    "phonetic": "",
+    "phonetic": "/'gæləri/",
     "meaning": "n.  画廊， 美术馆； 楼座； 廊台， 走廊",
     "tag": "中考"
   },
@@ -4165,7 +4165,7 @@
   },
   {
     "word": "garage",
-    "phonetic": "",
+    "phonetic": "/'gærɑːʒ； gə'rɑːʒ/",
     "meaning": "n.  车库； 汽车修理行",
     "tag": "中考"
   },
@@ -4183,19 +4183,19 @@
   },
   {
     "word": "general",
-    "phonetic": "",
+    "phonetic": "/'dʒen(ə)r(ə)l/",
     "meaning": "adj. 一般的，普通的；综合的；大体的；n. 一般；将军，上将；常规",
     "tag": "中考"
   },
   {
     "word": "gentle",
-    "phonetic": "",
+    "phonetic": "/'dʒentl/",
     "meaning": "adj.  温柔的， 慈祥的； 文雅的， 有礼貌的； 温和的， 暖和的",
     "tag": "中考"
   },
   {
     "word": "gentleman",
-    "phonetic": "",
+    "phonetic": "/'dʒent(ə)lmən/",
     "meaning": "n. 先生；绅士；有身份的人",
     "tag": "中考"
   },
@@ -4207,7 +4207,7 @@
   },
   {
     "word": "get",
-    "phonetic": "",
+    "phonetic": "/get/",
     "meaning": "v.  [got-gotten/got] 获得， 弄到； 收到； 变得； 拿来； 理解， 听到； 到达",
     "tag": "中考"
   },
@@ -4219,25 +4219,25 @@
   },
   {
     "word": "giraffe",
-    "phonetic": "",
+    "phonetic": "/dʒə'rɑ:f/",
     "meaning": "n. 长颈鹿",
     "tag": "中考"
   },
   {
     "word": "girl",
-    "phonetic": "",
+    "phonetic": "/gɜːl/",
     "meaning": "n. 女孩；姑娘，未婚女子；女职员，女演员；（男人的）女朋友",
     "tag": "中考"
   },
   {
     "word": "girlfriend",
-    "phonetic": "",
+    "phonetic": "/'gɜːlfrend/",
     "meaning": "n.  女朋友； 女性朋友",
     "tag": "中考"
   },
   {
     "word": "give",
-    "phonetic": "",
+    "phonetic": "/gɪv/",
     "meaning": "v.  [gave-given] 给予， 赠送； 供给， 提供； 做出， 发出",
     "tag": "中考"
   },
@@ -4333,7 +4333,7 @@
   },
   {
     "word": "granny",
-    "phonetic": "",
+    "phonetic": "/'grænɪ/",
     "meaning": "n. 奶奶；外婆；婆婆妈妈的人",
     "tag": "中考"
   },
@@ -4369,7 +4369,7 @@
   },
   {
     "word": "ground",
-    "phonetic": "",
+    "phonetic": "/graʊnd/",
     "meaning": "n. 地面；土地；范围；战场;根据；v. 使接触地面；打基础；使搁浅；adj. 土地的；地面上的；磨碎的；磨过的",
     "tag": "中考"
   },
@@ -4387,7 +4387,7 @@
   },
   {
     "word": "guess",
-    "phonetic": "",
+    "phonetic": "/ges/",
     "meaning": "v. 猜测；认为；推测；猜中；n. 猜测；推测",
     "tag": "中考"
   },
@@ -4399,7 +4399,7 @@
   },
   {
     "word": "gun",
-    "phonetic": "",
+    "phonetic": "/gʌn/",
     "meaning": "n. 枪支；枪状物；持枪歹徒；v. 用枪射击；加大油门快速前进",
     "tag": "中考"
   },
@@ -4423,13 +4423,13 @@
   },
   {
     "word": "hall",
-    "phonetic": "",
+    "phonetic": "/hɔːl/",
     "meaning": "n. 过道，门厅，走廊；会堂；食堂；学生宿舍；大厅，前厅；娱乐中心，会所",
     "tag": "中考"
   },
   {
     "word": "hallway",
-    "phonetic": "",
+    "phonetic": "/'hɔːlweɪ/",
     "meaning": "n.  走廊， 回廊； 门厅， 过道",
     "tag": "中考"
   },
@@ -4441,7 +4441,7 @@
   },
   {
     "word": "hamburger",
-    "phonetic": "",
+    "phonetic": "/ˈhæmbɜ:gə/",
     "meaning": "n. 汉堡包，火腿汉堡；牛肉饼，肉饼；碎牛肉",
     "tag": "中考"
   },
@@ -4465,7 +4465,7 @@
   },
   {
     "word": "hang",
-    "phonetic": "",
+    "phonetic": "/hæŋ/",
     "meaning": "v.  [hung-hung] 悬挂， 吊； 徘徊； [hanged-hanged] 吊",
     "tag": "中考"
   },
@@ -4507,7 +4507,7 @@
   },
   {
     "word": "have",
-    "phonetic": "",
+    "phonetic": "/hæv/",
     "meaning": "v.  有； 进行， 从事； 享受， 经受； 使， 让； 必须， 不得不",
     "tag": "中考"
   },
@@ -4525,7 +4525,7 @@
   },
   {
     "word": "headache",
-    "phonetic": "",
+    "phonetic": "/'hedeɪk/",
     "meaning": "n.  头痛； 令人头痛的人",
     "tag": "中考"
   },
@@ -4543,7 +4543,7 @@
   },
   {
     "word": "hear",
-    "phonetic": "",
+    "phonetic": "/hɪə(r)/",
     "meaning": "v.  [heard-heard] 听见； 听到， 得知； 审讯， 听证； 收到…的信",
     "tag": "中考"
   },
@@ -4567,13 +4567,13 @@
   },
   {
     "word": "heavy",
-    "phonetic": "",
+    "phonetic": "/'hevɪ/",
     "meaning": "adj. 沉重的；繁重的，巨大的；拥挤的；阴沉的；n. 重物；严肃角色；adv. 大量地；笨重地",
     "tag": "中考"
   },
   {
     "word": "heel",
-    "phonetic": "",
+    "phonetic": "/hiːl/",
     "meaning": "n.  脚后跟， 踵； 后跟",
     "tag": "中考"
   },
@@ -4585,13 +4585,13 @@
   },
   {
     "word": "helicopter",
-    "phonetic": "",
+    "phonetic": "/'helɪkɒptə(r)/",
     "meaning": "n.  直升机",
     "tag": "中考"
   },
   {
     "word": "hello",
-    "phonetic": "",
+    "phonetic": "/hə'ləu/",
     "meaning": "int.  喂， 你好",
     "tag": "中考"
   },
@@ -4615,7 +4615,7 @@
   },
   {
     "word": "her",
-    "phonetic": "",
+    "phonetic": "/hɜː/",
     "meaning": "pron. 她（she的宾格）；她的（she的所有格）；她（指某个国家；一艘船）；n. （法）埃尔（人名）",
     "tag": "中考"
   },
@@ -4627,31 +4627,31 @@
   },
   {
     "word": "hero",
-    "phonetic": "",
+    "phonetic": "/'hɪərəu/",
     "meaning": "n.  英雄， 勇士； 男主角， 男主人公",
     "tag": "中考"
   },
   {
     "word": "hers",
-    "phonetic": "",
+    "phonetic": "/hɜːz/",
     "meaning": "pron. 她的（所有格）；n. (Hers)人名；(法)埃尔",
     "tag": "中考"
   },
   {
     "word": "herself",
-    "phonetic": "",
+    "phonetic": "/hɜː'self/",
     "meaning": "pron. 她自己（she的反身代词）；她亲自",
     "tag": "中考"
   },
   {
     "word": "hey",
-    "phonetic": "",
+    "phonetic": "/heɪ/",
     "meaning": "int.   嘿",
     "tag": "中考"
   },
   {
     "word": "hide",
-    "phonetic": "",
+    "phonetic": "/haɪd/",
     "meaning": "v. 把…藏起来，隐藏；n. 〔可观察鸟兽行动的〕隐匿处，埋伏处",
     "tag": "中考"
   },
@@ -4669,19 +4669,19 @@
   },
   {
     "word": "him",
-    "phonetic": "",
+    "phonetic": "/hɪm/",
     "meaning": "pron. 他（宾格）；n. (Him)人名；(东南亚国家华语)欣；(柬)亨；(中)谦(广东话·威妥玛)",
     "tag": "中考"
   },
   {
     "word": "himself",
-    "phonetic": "",
+    "phonetic": "/hɪm'self/",
     "meaning": "pron. 他自己；他亲自，他本人",
     "tag": "中考"
   },
   {
     "word": "his",
-    "phonetic": "",
+    "phonetic": "/hɪz/",
     "meaning": "pron. 他的；n. (His)人名；(法)伊斯",
     "tag": "中考"
   },
@@ -4693,7 +4693,7 @@
   },
   {
     "word": "hit",
-    "phonetic": "",
+    "phonetic": "/hɪt/",
     "meaning": "v.  [hit-hit; hitting] 打， 击中； 碰撞",
     "tag": "中考"
   },
@@ -4705,13 +4705,13 @@
   },
   {
     "word": "hold",
-    "phonetic": "",
+    "phonetic": "/həuld/",
     "meaning": "v.  [held-held] 拿， 握； 使保持某种状态；",
     "tag": "中考"
   },
   {
     "word": "hole",
-    "phonetic": "",
+    "phonetic": "/həul/",
     "meaning": "n.  洞， 孔眼； 漏洞， 缺陷",
     "tag": "中考"
   },
@@ -4729,13 +4729,13 @@
   },
   {
     "word": "homeland",
-    "phonetic": "",
+    "phonetic": "/'həumlænd/",
     "meaning": "n.  祖国， 家乡",
     "tag": "中考"
   },
   {
     "word": "homeless",
-    "phonetic": "",
+    "phonetic": "/'həumləs/",
     "meaning": "adj.  无家的， 无家可归的",
     "tag": "中考"
   },
@@ -4759,13 +4759,13 @@
   },
   {
     "word": "honey",
-    "phonetic": "",
+    "phonetic": "/'hʌni/",
     "meaning": "n.  蜜， 蜂蜜； 甜蜜； 宝贝儿， 亲爱的",
     "tag": "中考"
   },
   {
     "word": "honor",
-    "phonetic": "",
+    "phonetic": "/'ɒnə(r)/",
     "meaning": "v.  尊敬；n. 尊敬，敬意；荣誉，光荣",
     "tag": "中考"
   },
@@ -4789,7 +4789,7 @@
   },
   {
     "word": "host",
-    "phonetic": "",
+    "phonetic": "/həust/",
     "meaning": "n.  主人； 东道主； 节目主持人； 许多， 大量",
     "tag": "中考"
   },
@@ -4825,13 +4825,13 @@
   },
   {
     "word": "how",
-    "phonetic": "",
+    "phonetic": "/haʊ/",
     "meaning": "adv. 如何；多少；多么；n. 方法；方式；conj. 如何",
     "tag": "中考"
   },
   {
     "word": "however",
-    "phonetic": "",
+    "phonetic": "/haʊ'evə/",
     "meaning": "adv. 无论如何；不管怎样（接副词或形容词）；然而；可是；conj. 无论以何种方式; 不管怎样",
     "tag": "中考"
   },
@@ -4843,7 +4843,7 @@
   },
   {
     "word": "hum",
-    "phonetic": "",
+    "phonetic": "/hʌm/",
     "meaning": "v.  [hummed-hummed, humming] 哼曲子； 发出嗡嗡声； 忙碌， 充满活力",
     "tag": "中考"
   },
@@ -4855,7 +4855,7 @@
   },
   {
     "word": "humorous",
-    "phonetic": "",
+    "phonetic": "/'hjuːmərəs/",
     "meaning": "adj.  幽默的， 诙谐的",
     "tag": "中考"
   },
@@ -4867,7 +4867,7 @@
   },
   {
     "word": "hunger",
-    "phonetic": "",
+    "phonetic": "/'hʌŋgə(r)/",
     "meaning": "v.  渴望， 渴望得到；n. 饿，饥饿；食欲，胃口；渴望",
     "tag": "中考"
   },
@@ -4879,13 +4879,13 @@
   },
   {
     "word": "hurry",
-    "phonetic": "",
+    "phonetic": "/'hʌrɪ/",
     "meaning": "n. 匆忙，急忙；v. 仓促（做某事）；催促；（朝某方向）迅速移动；迅速处理",
     "tag": "中考"
   },
   {
     "word": "hurt",
-    "phonetic": "",
+    "phonetic": "/hɜːt/",
     "meaning": "v. 弄伤；adj. 痛的；受伤的；n. 〔对感情造成的〕伤害，痛苦",
     "tag": "中考"
   },
@@ -4915,7 +4915,7 @@
   },
   {
     "word": "if",
-    "phonetic": "",
+    "phonetic": "/ɪf/",
     "meaning": "conj. （表条件）如果；即使；是否；（表假设）假如；n. 条件；设想",
     "tag": "中考"
   },
@@ -4945,13 +4945,13 @@
   },
   {
     "word": "impolite",
-    "phonetic": "",
+    "phonetic": "/ˌɪmpə'laɪt/",
     "meaning": "adj.  不礼貌的， 粗鲁的",
     "tag": "中考"
   },
   {
     "word": "importance",
-    "phonetic": "",
+    "phonetic": "/ɪm'pɔːtns/",
     "meaning": "n.  重要",
     "tag": "中考"
   },
@@ -4963,13 +4963,13 @@
   },
   {
     "word": "impossible",
-    "phonetic": "",
+    "phonetic": "/ɪm'pɒsəbl/",
     "meaning": "adj.  不可能的， 办不到的",
     "tag": "中考"
   },
   {
     "word": "impress",
-    "phonetic": "",
+    "phonetic": "/ɪm'pres/",
     "meaning": "v.  给…深刻印象， 使铭记",
     "tag": "中考"
   },
@@ -5017,7 +5017,7 @@
   },
   {
     "word": "indoors",
-    "phonetic": "",
+    "phonetic": "/ˌɪn'dɔːz/",
     "meaning": "adv.  在屋内， 在室内",
     "tag": "中考"
   },
@@ -5029,7 +5029,7 @@
   },
   {
     "word": "infinitive",
-    "phonetic": "",
+    "phonetic": "/ɪn'fɪnətɪv/",
     "meaning": "n.  原形； 不定式",
     "tag": "中考"
   },
@@ -5047,7 +5047,7 @@
   },
   {
     "word": "injure",
-    "phonetic": "",
+    "phonetic": "/'ɪndʒə(r)/",
     "meaning": "v.  伤害， 损害， 损伤",
     "tag": "中考"
   },
@@ -5059,7 +5059,7 @@
   },
   {
     "word": "insect",
-    "phonetic": "",
+    "phonetic": "/'ɪnsekt/",
     "meaning": "n.  昆虫， 虫",
     "tag": "中考"
   },
@@ -5077,13 +5077,13 @@
   },
   {
     "word": "instance",
-    "phonetic": "",
+    "phonetic": "/'ɪnstəns/",
     "meaning": "n.  例子， 实例， 事例； 情况",
     "tag": "中考"
   },
   {
     "word": "instead",
-    "phonetic": "",
+    "phonetic": "/ɪn'sted/",
     "meaning": "adv. 代替；反而；相反",
     "tag": "中考"
   },
@@ -5095,7 +5095,7 @@
   },
   {
     "word": "instrument",
-    "phonetic": "",
+    "phonetic": "/'ɪnstrəmənt/",
     "meaning": "n.  乐器； 仪器， 器械",
     "tag": "中考"
   },
@@ -5119,7 +5119,7 @@
   },
   {
     "word": "international",
-    "phonetic": "",
+    "phonetic": "/ɪntə'næʃ(ə)n(ə)l/",
     "meaning": "n. 国际组织；国际体育比赛；外国居留者；国际股票；adj. 国际的；两国（或以上）国家的；超越国界的；国际关系的；世界的",
     "tag": "中考"
   },
@@ -5137,7 +5137,7 @@
   },
   {
     "word": "into",
-    "phonetic": "",
+    "phonetic": "/'ɪntʊ; 'ɪntə/",
     "meaning": "prep. 到…里；深入…之中；成为…状况；进入到…之内；n. (Into)人名；(芬、英)因托",
     "tag": "中考"
   },
@@ -5179,7 +5179,7 @@
   },
   {
     "word": "is",
-    "phonetic": "",
+    "phonetic": "/ɪz/",
     "meaning": "v.  存在， 是",
     "tag": "中考"
   },
@@ -5191,7 +5191,7 @@
   },
   {
     "word": "it",
-    "phonetic": "",
+    "phonetic": "/aɪ ti/",
     "meaning": "pron. [指无生命的东西、动物、植物]它；这；那；abbr. 信息技术information technology",
     "tag": "中考"
   },
@@ -5203,13 +5203,13 @@
   },
   {
     "word": "itself",
-    "phonetic": "",
+    "phonetic": "/ɪt'self/",
     "meaning": "pron. 它自己；它本身",
     "tag": "中考"
   },
   {
     "word": "jacket",
-    "phonetic": "",
+    "phonetic": "/'dʒækɪt/",
     "meaning": "n. 羽绒滑雪衫；西装短外套；短上衣，夹克；土豆皮；书籍的护封；文件套，公文夹；v. 给…穿夹克；给…装护套；给…包上护封；〈口〉打",
     "tag": "中考"
   },
@@ -5233,7 +5233,7 @@
   },
   {
     "word": "jazz",
-    "phonetic": "",
+    "phonetic": "/dʒæz/",
     "meaning": "adj.  爵士乐的；n. 爵士乐",
     "tag": "中考"
   },
@@ -5245,7 +5245,7 @@
   },
   {
     "word": "jew",
-    "phonetic": "",
+    "phonetic": "/dʒuː/",
     "meaning": "n.  犹太人； 犹太教徒",
     "tag": "中考"
   },
@@ -5281,7 +5281,7 @@
   },
   {
     "word": "july",
-    "phonetic": "",
+    "phonetic": "/dʒu'laɪ/",
     "meaning": "n.  七月",
     "tag": "中考"
   },
@@ -5293,19 +5293,19 @@
   },
   {
     "word": "june",
-    "phonetic": "",
+    "phonetic": "/dʒu:n/",
     "meaning": "n. 六月；琼（人名，来源于拉丁语，含义是“年轻气盛的六月”）",
     "tag": "中考"
   },
   {
     "word": "jungle",
-    "phonetic": "",
+    "phonetic": "/'dʒʌŋgl/",
     "meaning": "n.  丛林， 密林",
     "tag": "中考"
   },
   {
     "word": "junk",
-    "phonetic": "",
+    "phonetic": "/dʒʌŋk/",
     "meaning": "v.  丢弃， 废弃；n. 废旧物品，破烂",
     "tag": "中考"
   },
@@ -5317,19 +5317,19 @@
   },
   {
     "word": "kangaroo",
-    "phonetic": "",
+    "phonetic": "/ˌkæŋgə'ruː/",
     "meaning": "n.  袋鼠",
     "tag": "中考"
   },
   {
     "word": "keen",
-    "phonetic": "",
+    "phonetic": "/kiːn/",
     "meaning": "adj.  热心的； 激烈的； 敏锐的",
     "tag": "中考"
   },
   {
     "word": "keep",
-    "phonetic": "",
+    "phonetic": "/kiːp/",
     "meaning": "v.  [kept-kept] 使保持， 使继续； 阻止， 防止； 履行， 遵守； 保存， 保",
     "tag": "中考"
   },
@@ -5401,7 +5401,7 @@
   },
   {
     "word": "kite",
-    "phonetic": "",
+    "phonetic": "/kaɪt/",
     "meaning": "n. 风筝；v. 使用空头支票；像风筝一样飞；轻快地移动",
     "tag": "中考"
   },
@@ -5413,7 +5413,7 @@
   },
   {
     "word": "knife",
-    "phonetic": "",
+    "phonetic": "/naɪf/",
     "meaning": "n.  刀， 餐刀",
     "tag": "中考"
   },
@@ -5425,7 +5425,7 @@
   },
   {
     "word": "know",
-    "phonetic": "",
+    "phonetic": "/nəu/",
     "meaning": "v.  [knew-known] 知道， 了解； 认识， 熟悉； 通晓， 会； 认出， 分辨",
     "tag": "中考"
   },
@@ -5443,13 +5443,13 @@
   },
   {
     "word": "labor",
-    "phonetic": "",
+    "phonetic": "/'leɪbə(r)/",
     "meaning": "n.  劳动； 工作",
     "tag": "中考"
   },
   {
     "word": "laboratory",
-    "phonetic": "",
+    "phonetic": "/'læbrətɔːrɪ/",
     "meaning": "n.  实验室， 研究室",
     "tag": "中考"
   },
@@ -5491,7 +5491,7 @@
   },
   {
     "word": "lap",
-    "phonetic": "",
+    "phonetic": "/læp/",
     "meaning": "n.  腰以下到膝为止的大腿部； 一圈； 一段旅程",
     "tag": "中考"
   },
@@ -5515,13 +5515,13 @@
   },
   {
     "word": "later",
-    "phonetic": "",
+    "phonetic": "/'leɪtə(r)/",
     "meaning": "adv. 后来；过一会儿；adj.  后来的， 以后的， 后面的； 新近的； 晚年的",
     "tag": "中考"
   },
   {
     "word": "latest",
-    "phonetic": "",
+    "phonetic": "/'leɪtɪst/",
     "meaning": "adj.  最近的",
     "tag": "中考"
   },
@@ -5539,7 +5539,7 @@
   },
   {
     "word": "lay",
-    "phonetic": "",
+    "phonetic": "/leɪ/",
     "meaning": "v. 躺下；产卵；搁放；放置；铺放；涂，敷；adj. 世俗的；外行的；没有经验的；n. 位置；短诗；花纹方向；叙事诗；性伙伴",
     "tag": "中考"
   },
@@ -5581,13 +5581,13 @@
   },
   {
     "word": "leave",
-    "phonetic": "",
+    "phonetic": "/liːv/",
     "meaning": "v.  [left-left] 离开， 出发； 留下， 遗留； 遗忘； 听任， 让； 交托， 委托",
     "tag": "中考"
   },
   {
     "word": "left",
-    "phonetic": "",
+    "phonetic": "/left/",
     "meaning": "adj. 左边的；左派的；剩下的；adv. 在左面；n. 左边；左派；激进分子；v. 离开（leave的过去式）",
     "tag": "中考"
   },
@@ -5599,7 +5599,7 @@
   },
   {
     "word": "legend",
-    "phonetic": "",
+    "phonetic": "/'ledʒənd/",
     "meaning": "n.  传说； 传奇人物",
     "tag": "中考"
   },
@@ -5611,13 +5611,13 @@
   },
   {
     "word": "lend",
-    "phonetic": "",
+    "phonetic": "/lend/",
     "meaning": "v.  [lent-lent] 把…借给， 出借； 贷",
     "tag": "中考"
   },
   {
     "word": "less",
-    "phonetic": "",
+    "phonetic": "/les/",
     "meaning": "adv.  更少地， 更小地；adj. 更少的，更小的",
     "tag": "中考"
   },
@@ -5629,7 +5629,7 @@
   },
   {
     "word": "let",
-    "phonetic": "",
+    "phonetic": "/let/",
     "meaning": "v.  [let-let]　允许， 让； 假设； 出租； 排放",
     "tag": "中考"
   },
@@ -5665,13 +5665,13 @@
   },
   {
     "word": "life",
-    "phonetic": "",
+    "phonetic": "/laɪf/",
     "meaning": "n.  生命， 性命； 一生， 寿命； 生活， 生存； 人生； 生物； 生气， 活力",
     "tag": "中考"
   },
   {
     "word": "lifestyle",
-    "phonetic": "",
+    "phonetic": "/'laɪfstaɪl/",
     "meaning": "n.  生活方式",
     "tag": "中考"
   },
@@ -5683,13 +5683,13 @@
   },
   {
     "word": "light",
-    "phonetic": "",
+    "phonetic": "/laɪt/",
     "meaning": "n. 光；光线；灯；打火机；领悟；浅色；天窗；adj. 轻的；浅色的；明亮的；轻松的；容易的；清淡的；v. 点着；变亮；着火；adv. 轻地；清楚地；轻便地",
     "tag": "中考"
   },
   {
     "word": "lighting",
-    "phonetic": "",
+    "phonetic": "/'laɪtɪŋ/",
     "meaning": "n.  照明； 照明设备； 光线",
     "tag": "中考"
   },
@@ -5731,7 +5731,7 @@
   },
   {
     "word": "little",
-    "phonetic": "",
+    "phonetic": "/'lɪtl/",
     "meaning": "adj.  小的， 矮小的； 短的； 琐碎的， 微不足道的； 不多的， 少到",
     "tag": "中考"
   },
@@ -5749,7 +5749,7 @@
   },
   {
     "word": "local",
-    "phonetic": "",
+    "phonetic": "/'ləukl/",
     "meaning": "adj. 地方性的，本地的；局部的；狭隘的；n.  当地人， 本地人",
     "tag": "中考"
   },
@@ -5773,7 +5773,7 @@
   },
   {
     "word": "long",
-    "phonetic": "",
+    "phonetic": "/lɒŋ/",
     "meaning": "n. 长时间；[语] 长音节；（服装的）长尺寸；长裤；adj. 长的；过长的；做多头的；长时间的；冗长的，长音；v. 渴望；热望；adv. 长期地；始终",
     "tag": "中考"
   },
@@ -5785,25 +5785,25 @@
   },
   {
     "word": "lookout",
-    "phonetic": "",
+    "phonetic": "/'lukaut/",
     "meaning": "n.  警戒， 监视； ■望台， 监视哨； ■望员， 监视者； 与个人有关的事情， 任务",
     "tag": "中考"
   },
   {
     "word": "lose",
-    "phonetic": "",
+    "phonetic": "/luːz/",
     "meaning": "v.  [lost-lost] 失去， 损失； 迷失， 使迷路； 输， 输掉； 白费， 浪费； 走慢",
     "tag": "中考"
   },
   {
     "word": "lost",
-    "phonetic": "",
+    "phonetic": "/lɒst/",
     "meaning": "adj.  失去的， 丧失的； 错过的； 迷惑的",
     "tag": "中考"
   },
   {
     "word": "lot",
-    "phonetic": "",
+    "phonetic": "/lɒt/",
     "meaning": "n. 份额；许多；命运；阄；adv. （与形容词和副词连用）很，非常；（与动词连用）非常；pron. 大量，许多；v. 分组，把…划分（常与out连用）；把（土地）划分成块",
     "tag": "中考"
   },
@@ -5815,19 +5815,19 @@
   },
   {
     "word": "love",
-    "phonetic": "",
+    "phonetic": "/lʌv/",
     "meaning": "n. 恋爱；亲爱的；酷爱；喜爱的事物；爱情，爱意；疼爱；热爱；爱人，所爱之物；v. 爱，热爱；爱戴；赞美，称赞；喜爱；喜好；喜欢；爱慕",
     "tag": "中考"
   },
   {
     "word": "lovely",
-    "phonetic": "",
+    "phonetic": "/'lʌvlɪ/",
     "meaning": "adj. 可爱的；令人愉快的；爱恋的；秀丽的，优美的；n. 美女；可爱的东西",
     "tag": "中考"
   },
   {
     "word": "loving",
-    "phonetic": "",
+    "phonetic": "/'lʌvɪŋ/",
     "meaning": "adj.  爱的； 充满爱的；  钟爱的",
     "tag": "中考"
   },
@@ -5851,7 +5851,7 @@
   },
   {
     "word": "lunch",
-    "phonetic": "",
+    "phonetic": "/lʌn(t)ʃ/",
     "meaning": "n. 午餐；v. 吃午餐；供给午餐",
     "tag": "中考"
   },
@@ -5875,7 +5875,7 @@
   },
   {
     "word": "magazine",
-    "phonetic": "",
+    "phonetic": "/mægə'ziːn/",
     "meaning": "n. 杂志；弹药库；胶卷盒",
     "tag": "中考"
   },
@@ -5899,31 +5899,31 @@
   },
   {
     "word": "major",
-    "phonetic": "",
+    "phonetic": "/'meɪdʒə(r)/",
     "meaning": "adj. 较大的；主要的；v.  主修， 专攻；n. 专业；少校",
     "tag": "中考"
   },
   {
     "word": "make",
-    "phonetic": "",
+    "phonetic": "/meɪk/",
     "meaning": "v.  [made-made] 做， 制造； 作出， 制定； 使， 迫使； 获得， 挣得； 成为， 到达",
     "tag": "中考"
   },
   {
     "word": "mall",
-    "phonetic": "",
+    "phonetic": "/mɔːl/",
     "meaning": "n.  购物中心， 商店区",
     "tag": "中考"
   },
   {
     "word": "man",
-    "phonetic": "",
+    "phonetic": "/mæn/",
     "meaning": "n. 成年男子，男人；v. 在〔某系统、设备等上〕工作；使用，操纵〔某系统、设备等〕；interjection. 喂，嘿，啊呀〔用于强调正在说的话，尤在生气、吃惊、失望等时使用〕",
     "tag": "中考"
   },
   {
     "word": "manage",
-    "phonetic": "",
+    "phonetic": "/'mænɪdʒ/",
     "meaning": "v. 管理；经营；控制；设法",
     "tag": "中考"
   },
@@ -5935,13 +5935,13 @@
   },
   {
     "word": "manner",
-    "phonetic": "",
+    "phonetic": "/'mænə(r)/",
     "meaning": "n. 方式，方法；态度，举止；",
     "tag": "中考"
   },
   {
     "word": "many",
-    "phonetic": "",
+    "phonetic": "/'meni/",
     "meaning": "pron.  许多人， 许多；adj. 许多的，多的",
     "tag": "中考"
   },
@@ -5953,7 +5953,7 @@
   },
   {
     "word": "marathon",
-    "phonetic": "",
+    "phonetic": "/'mærəθən/",
     "meaning": "n.  马拉松长跑； 持久比赛； 〈喻〉拖时长久令人",
     "tag": "中考"
   },
@@ -5965,7 +5965,7 @@
   },
   {
     "word": "mark",
-    "phonetic": "",
+    "phonetic": "/mɑːk/",
     "meaning": "n. 标志；马克；符号；痕迹；分数；v. 作记号",
     "tag": "中考"
   },
@@ -5989,7 +5989,7 @@
   },
   {
     "word": "mars",
-    "phonetic": "",
+    "phonetic": "/mɑːz/",
     "meaning": "n.  火星； 战神",
     "tag": "中考"
   },
@@ -6007,7 +6007,7 @@
   },
   {
     "word": "material",
-    "phonetic": "",
+    "phonetic": "/mə'tɪəriəl/",
     "meaning": "adj.  物质的， 实际的； 客观存在的； 重要的；n. 材料，原料；素材；布料",
     "tag": "中考"
   },
@@ -6019,13 +6019,13 @@
   },
   {
     "word": "maths",
-    "phonetic": "",
+    "phonetic": "/mæθ; mæθs/",
     "meaning": "n.  数学",
     "tag": "中考"
   },
   {
     "word": "matter",
-    "phonetic": "",
+    "phonetic": "/'mætə(r)/",
     "meaning": "v.  要紧， 有关系；n. 事情，情况；物质；麻烦事，毛病",
     "tag": "中考"
   },
@@ -6055,7 +6055,7 @@
   },
   {
     "word": "mean",
-    "phonetic": "",
+    "phonetic": "/miːn/",
     "meaning": "v.  [meant-meant] 表示…的意思； 意欲， 打算； 意指， 意味着",
     "tag": "中考"
   },
@@ -6073,7 +6073,7 @@
   },
   {
     "word": "medal",
-    "phonetic": "",
+    "phonetic": "/'medl/",
     "meaning": "n.  奖牌， 奖章",
     "tag": "中考"
   },
@@ -6091,13 +6091,13 @@
   },
   {
     "word": "medium",
-    "phonetic": "",
+    "phonetic": "/'miːdiəm/",
     "meaning": "adj. 中等的；平均的；n.  媒介， 工具； 手段， 方法",
     "tag": "中考"
   },
   {
     "word": "meet",
-    "phonetic": "",
+    "phonetic": "/miːt/",
     "meaning": "v.  [met-met] 遇见， 碰到； 接； 和…见面， 和…会面",
     "tag": "中考"
   },
@@ -6139,7 +6139,7 @@
   },
   {
     "word": "mess",
-    "phonetic": "",
+    "phonetic": "/mes/",
     "meaning": "n.  凌乱的状态， 脏乱的状态； 混乱的局面， 困",
     "tag": "中考"
   },
@@ -6157,7 +6157,7 @@
   },
   {
     "word": "meter",
-    "phonetic": "",
+    "phonetic": "/'miːtə(r)/",
     "meaning": "n.  米， 公尺",
     "tag": "中考"
   },
@@ -6169,19 +6169,19 @@
   },
   {
     "word": "microwave",
-    "phonetic": "",
+    "phonetic": "/'maɪkrəweɪv/",
     "meaning": "n.  微波； 微波炉",
     "tag": "中考"
   },
   {
     "word": "middle",
-    "phonetic": "",
+    "phonetic": "/'mɪd(ə)l/",
     "meaning": "adj. 中间的，中部的；中级的，中等的；n. 中间，中央；腰部",
     "tag": "中考"
   },
   {
     "word": "might",
-    "phonetic": "",
+    "phonetic": "/maɪt/",
     "meaning": "modal verb. 可以〔用于礼貌地提出建议〕；n. 力量；威力；权力",
     "tag": "中考"
   },
@@ -6199,7 +6199,7 @@
   },
   {
     "word": "million",
-    "phonetic": "",
+    "phonetic": "/'mɪljən/",
     "meaning": "num. 百万",
     "tag": "中考"
   },
@@ -6217,7 +6217,7 @@
   },
   {
     "word": "minute",
-    "phonetic": "",
+    "phonetic": "/'mɪnɪt/",
     "meaning": "n. 分，分钟；片刻，一会儿；备忘录，笔记；会议记录；v. 将…记录下来；adj. 微小的，详细的 [maɪˈnjuːt; US -ˈnuːt; maɪˋnut]",
     "tag": "中考"
   },
@@ -6229,25 +6229,25 @@
   },
   {
     "word": "misleading",
-    "phonetic": "",
+    "phonetic": "/ˌmɪs'liːdɪŋ/",
     "meaning": "adj.  令人误解的， 导致错误结论的； 引入歧途的； 欺骗的； 迷惑人的",
     "tag": "中考"
   },
   {
     "word": "miss",
-    "phonetic": "",
+    "phonetic": "/mɪs/",
     "meaning": "n. 女士，小姐，年轻未婚女子",
     "tag": "中考"
   },
   {
     "word": "mistake",
-    "phonetic": "",
+    "phonetic": "/mɪ'steɪk/",
     "meaning": "n. 〔行为、看法、言辞等上的〕错误；v. 弄错，误解，误会",
     "tag": "中考"
   },
   {
     "word": "mix",
-    "phonetic": "",
+    "phonetic": "/mɪks/",
     "meaning": "v. 使混合，配制；相混，搞混；n.  混合， 搅和",
     "tag": "中考"
   },
@@ -6265,19 +6265,19 @@
   },
   {
     "word": "modest",
-    "phonetic": "",
+    "phonetic": "/'mɒdɪst/",
     "meaning": "adj.  谦虚的， 谨慎的； 适度的",
     "tag": "中考"
   },
   {
     "word": "mom",
-    "phonetic": "",
+    "phonetic": "/mɒm/",
     "meaning": "n.  妈妈",
     "tag": "中考"
   },
   {
     "word": "moment",
-    "phonetic": "",
+    "phonetic": "/'məʊm(ə)nt/",
     "meaning": "n. 片刻，瞬间，时刻；重要，契机",
     "tag": "中考"
   },
@@ -6295,7 +6295,7 @@
   },
   {
     "word": "monitor",
-    "phonetic": "",
+    "phonetic": "/'mɒnɪtə/",
     "meaning": "n. 监视器；监听器；监控器；显示屏；班长；v. 监控",
     "tag": "中考"
   },
@@ -6307,7 +6307,7 @@
   },
   {
     "word": "monster",
-    "phonetic": "",
+    "phonetic": "/'mɒnstə(r)/",
     "meaning": "adj.  巨大的， 庞大的；n. 怪物；妖怪；巨人，巨兽，巨大的东西",
     "tag": "中考"
   },
@@ -6325,7 +6325,7 @@
   },
   {
     "word": "more",
-    "phonetic": "",
+    "phonetic": "/mɔː(r)/",
     "meaning": "adv. 更，更多；adj.  更多的； 更大的",
     "tag": "中考"
   },
@@ -6337,7 +6337,7 @@
   },
   {
     "word": "most",
-    "phonetic": "",
+    "phonetic": "/məust/",
     "meaning": "adv. 最；极其，十分；adj.  最多的， 最大的； 大多数的， 大部分的",
     "tag": "中考"
   },
@@ -6361,7 +6361,7 @@
   },
   {
     "word": "mouse",
-    "phonetic": "",
+    "phonetic": "/maus/",
     "meaning": "n.  鼠； 胆小的人； 鼠标",
     "tag": "中考"
   },
@@ -6373,7 +6373,7 @@
   },
   {
     "word": "move",
-    "phonetic": "",
+    "phonetic": "/muːv/",
     "meaning": "n. 移动；步骤；迁居；策略；v. 移动；搬家，迁移；离开",
     "tag": "中考"
   },
@@ -6391,7 +6391,7 @@
   },
   {
     "word": "much",
-    "phonetic": "",
+    "phonetic": "/mʌtʃ/",
     "meaning": "adv. 十分，非常；pron.  许多， 大量",
     "tag": "中考"
   },
@@ -6415,7 +6415,7 @@
   },
   {
     "word": "musician",
-    "phonetic": "",
+    "phonetic": "/mju'zɪʃn/",
     "meaning": "n.  音乐家， 乐师",
     "tag": "中考"
   },
@@ -6427,31 +6427,31 @@
   },
   {
     "word": "my",
-    "phonetic": "",
+    "phonetic": "/maɪ/",
     "meaning": "pron. 我的；int. 哎呀（表示惊奇等）；喔唷；n. (My)人名；(越)美；(老、柬)米",
     "tag": "中考"
   },
   {
     "word": "myself",
-    "phonetic": "",
+    "phonetic": "/maɪ'self/",
     "meaning": "pron. 我自己；我亲自；我的正常的健康状况和正常情绪",
     "tag": "中考"
   },
   {
     "word": "mysterious",
-    "phonetic": "",
+    "phonetic": "/mɪ'stɪəriəs/",
     "meaning": "adj.  神秘的， 难以理解的",
     "tag": "中考"
   },
   {
     "word": "mystery",
-    "phonetic": "",
+    "phonetic": "/'mɪstri/",
     "meaning": "n.  秘密， 神秘的事物",
     "tag": "中考"
   },
   {
     "word": "name",
-    "phonetic": "",
+    "phonetic": "/neɪm/",
     "meaning": "n. 名称，名字；姓名；名誉；v. 命名，任命；指定；称呼；提名；叫出；adj. 姓名的；据以取名的",
     "tag": "中考"
   },
@@ -6463,7 +6463,7 @@
   },
   {
     "word": "native",
-    "phonetic": "",
+    "phonetic": "/'neɪtɪv/",
     "meaning": "adj. 出生地的；当地的；n.  土生土长者， 本国人",
     "tag": "中考"
   },
@@ -6487,7 +6487,7 @@
   },
   {
     "word": "nearby",
-    "phonetic": "",
+    "phonetic": "/ˌnɪə'baɪ/",
     "meaning": "adv.  在附近；adj. 附近的",
     "tag": "中考"
   },
@@ -6517,19 +6517,19 @@
   },
   {
     "word": "negative",
-    "phonetic": "",
+    "phonetic": "/'negətiv/",
     "meaning": "adj. 否定的；消极的；负的；n.  底片； 负数",
     "tag": "中考"
   },
   {
     "word": "neighbor",
-    "phonetic": "",
+    "phonetic": "/'neɪbə(r)/",
     "meaning": "n.  邻居； 邻国",
     "tag": "中考"
   },
   {
     "word": "neither",
-    "phonetic": "",
+    "phonetic": "/ˈnaɪðə; ˈniːðə/",
     "meaning": "conj. 也不；既不；adv. 两个都不；既不……也不；adj. 两者都不的；pron. 两者都不",
     "tag": "中考"
   },
@@ -6541,7 +6541,7 @@
   },
   {
     "word": "net",
-    "phonetic": "",
+    "phonetic": "/net/",
     "meaning": "adj.  净的， 纯的；n. 网；网状系统",
     "tag": "中考"
   },
@@ -6601,7 +6601,7 @@
   },
   {
     "word": "nineteenth",
-    "phonetic": "",
+    "phonetic": "/ˌnaɪn'tiːnθ/",
     "meaning": "num. 第十九；n.  十九分之一",
     "tag": "中考"
   },
@@ -6661,7 +6661,7 @@
   },
   {
     "word": "nor",
-    "phonetic": "",
+    "phonetic": "/nɔː; nə/",
     "meaning": "conj. 也不；也不是；adv. 也不；也没有；n. (Nor)人名；(中)挪(广东话·威妥玛)；(马来、俄)诺尔；(柬)诺",
     "tag": "中考"
   },
@@ -6691,7 +6691,7 @@
   },
   {
     "word": "not",
-    "phonetic": "",
+    "phonetic": "/nɒt/",
     "meaning": "adv. 表示否定，不；n. “非”（计算机中逻辑运算的一种）",
     "tag": "中考"
   },
@@ -6745,13 +6745,13 @@
   },
   {
     "word": "oak",
-    "phonetic": "",
+    "phonetic": "/əuk/",
     "meaning": "n.  橡树； 橡木",
     "tag": "中考"
   },
   {
     "word": "obey",
-    "phonetic": "",
+    "phonetic": "/ə'beɪ/",
     "meaning": "v.  服从， 听从",
     "tag": "中考"
   },
@@ -6763,7 +6763,7 @@
   },
   {
     "word": "ocean",
-    "phonetic": "",
+    "phonetic": "/'əuʃn/",
     "meaning": "n.  洋， 海洋； 许多， 大量",
     "tag": "中考"
   },
@@ -6775,7 +6775,7 @@
   },
   {
     "word": "of",
-    "phonetic": "",
+    "phonetic": "/ɒv; (ə)v/",
     "meaning": "prep. 关于；属于；…的；由…组成的",
     "tag": "中考"
   },
@@ -6787,7 +6787,7 @@
   },
   {
     "word": "offend",
-    "phonetic": "",
+    "phonetic": "/ə'fend/",
     "meaning": "v.  冒犯， 得罪； 伤害…的感情； 使厌恶， 使不舒服； 违犯， 违反",
     "tag": "中考"
   },
@@ -6853,19 +6853,19 @@
   },
   {
     "word": "oneself",
-    "phonetic": "",
+    "phonetic": "/wʌn'self/",
     "meaning": "pron. 自己；亲自",
     "tag": "中考"
   },
   {
     "word": "onion",
-    "phonetic": "",
+    "phonetic": "/'ʌnjən/",
     "meaning": "n.  洋葱， 洋葱类植物",
     "tag": "中考"
   },
   {
     "word": "online",
-    "phonetic": "",
+    "phonetic": "/ˌɒn'laɪn/",
     "meaning": "adj.  在线的； 联机的， 联网的",
     "tag": "中考"
   },
@@ -6883,13 +6883,13 @@
   },
   {
     "word": "opera",
-    "phonetic": "",
+    "phonetic": "/'ɒprə/",
     "meaning": "n.  歌剧",
     "tag": "中考"
   },
   {
     "word": "operate",
-    "phonetic": "",
+    "phonetic": "/'ɒpəreɪt/",
     "meaning": "v.  动手术； 起作用； 经营， 管理",
     "tag": "中考"
   },
@@ -6901,19 +6901,19 @@
   },
   {
     "word": "opinion",
-    "phonetic": "",
+    "phonetic": "/ə'pɪnjən/",
     "meaning": "n.  意见， 主张",
     "tag": "中考"
   },
   {
     "word": "opportunity",
-    "phonetic": "",
+    "phonetic": "/ˌɒpə'tjuːnəti/",
     "meaning": "n.  机会， 良机",
     "tag": "中考"
   },
   {
     "word": "opposite",
-    "phonetic": "",
+    "phonetic": "/'ɒpəzɪt/",
     "meaning": "adj. 对面的，对立的，相反的；n.  对立面； 对立物",
     "tag": "中考"
   },
@@ -6937,13 +6937,13 @@
   },
   {
     "word": "organize",
-    "phonetic": "",
+    "phonetic": "/'ɔːgənaɪz/",
     "meaning": "v.  组织， 安排； 使有条理； 使有机化",
     "tag": "中考"
   },
   {
     "word": "original",
-    "phonetic": "",
+    "phonetic": "/ə'rɪdʒənl/",
     "meaning": "adj. 最初的，原始的；新颖的，有创意的；原创性的；n.  原件",
     "tag": "中考"
   },
@@ -6955,19 +6955,19 @@
   },
   {
     "word": "our",
-    "phonetic": "",
+    "phonetic": "/aʊə/",
     "meaning": "pron. 我们的",
     "tag": "中考"
   },
   {
     "word": "ours",
-    "phonetic": "",
+    "phonetic": "/aʊəz/",
     "meaning": "pron. 我们的；n. (Ours)人名；(法)乌尔斯",
     "tag": "中考"
   },
   {
     "word": "ourselves",
-    "phonetic": "",
+    "phonetic": "/aʊə'selvz/",
     "meaning": "pron. 我们自己；我们亲自",
     "tag": "中考"
   },
@@ -6979,13 +6979,13 @@
   },
   {
     "word": "outdoor",
-    "phonetic": "",
+    "phonetic": "/'autdɔː(r)/",
     "meaning": "adv.  在户外， 在野外；adj. 户外的，野外的",
     "tag": "中考"
   },
   {
     "word": "outgoing",
-    "phonetic": "",
+    "phonetic": "/'autgəuɪŋ/",
     "meaning": "adj.  外出的， 离开的； 即将离职的； 友好的， 好交际的； 外向的",
     "tag": "中考"
   },
@@ -6997,7 +6997,7 @@
   },
   {
     "word": "outstanding",
-    "phonetic": "",
+    "phonetic": "/aut'stændɪŋ/",
     "meaning": "adj.  杰出的； 明显的； 未解决的； 未偿付的",
     "tag": "中考"
   },
@@ -7015,7 +7015,7 @@
   },
   {
     "word": "overseas",
-    "phonetic": "",
+    "phonetic": "/ˌəuvə'siːz/",
     "meaning": "adv. 在海外，在国外；adj.  海外的， 国外的，",
     "tag": "中考"
   },
@@ -7033,13 +7033,13 @@
   },
   {
     "word": "pacific",
-    "phonetic": "",
+    "phonetic": "/pə'sɪfɪk/",
     "meaning": "adj. 和平的；温和的；平静的；n. 太平洋",
     "tag": "中考"
   },
   {
     "word": "pack",
-    "phonetic": "",
+    "phonetic": "/pæk/",
     "meaning": "v.  捆扎， 打包； 挤在一起； 塞满",
     "tag": "中考"
   },
@@ -7057,13 +7057,13 @@
   },
   {
     "word": "pain",
-    "phonetic": "",
+    "phonetic": "/peɪn/",
     "meaning": "v.  使痛苦；n. 痛，疼痛；痛苦，悲痛；",
     "tag": "中考"
   },
   {
     "word": "paint",
-    "phonetic": "",
+    "phonetic": "/peɪnt/",
     "meaning": "v. 油漆；绘画；装饰；涂色于；描绘；（用语言，文字等）描写；擦脂粉等；n. 油漆；颜料，涂料；绘画作品；胭脂等化妆品；色彩，装饰",
     "tag": "中考"
   },
@@ -7111,7 +7111,7 @@
   },
   {
     "word": "paris",
-    "phonetic": "",
+    "phonetic": "/'pærɪs/",
     "meaning": "n.  巴黎",
     "tag": "中考"
   },
@@ -7123,31 +7123,31 @@
   },
   {
     "word": "parrot",
-    "phonetic": "",
+    "phonetic": "/'pærət/",
     "meaning": "n.  鹦鹉",
     "tag": "中考"
   },
   {
     "word": "part",
-    "phonetic": "",
+    "phonetic": "/pɑːt/",
     "meaning": "n. 部分；角色；零件；一些；片段；v. 分离；分配；分开；adv. 部分地；adj. 部分的",
     "tag": "中考"
   },
   {
     "word": "particular",
-    "phonetic": "",
+    "phonetic": "/pə'tɪkjələ(r)/",
     "meaning": "adj.  特定的， 某一的； 不寻常的， 特别的， 特有的； 讲究的， 挑剔的；",
     "tag": "中考"
   },
   {
     "word": "partner",
-    "phonetic": "",
+    "phonetic": "/'pɑːtnə(r)/",
     "meaning": "v.  做…的搭档；n. 配偶，搭档；伙伴，合伙人",
     "tag": "中考"
   },
   {
     "word": "party",
-    "phonetic": "",
+    "phonetic": "/'pɑːtɪ/",
     "meaning": "n. 政党，党派；聚会，派对；当事人 [复数 parties]；v. 参加社交聚会 [ 过去式 partied 过去分词 partied 现在分词 partying ]",
     "tag": "中考"
   },
@@ -7189,13 +7189,13 @@
   },
   {
     "word": "patient",
-    "phonetic": "",
+    "phonetic": "/'peɪʃ(ə)nt/",
     "meaning": "adj. 有耐心的，能容忍的；n. 病人；患者",
     "tag": "中考"
   },
   {
     "word": "pay",
-    "phonetic": "",
+    "phonetic": "/peɪ/",
     "meaning": "v. 付钱，支付，交纳；n.  工资， 薪金",
     "tag": "中考"
   },
@@ -7213,7 +7213,7 @@
   },
   {
     "word": "peel",
-    "phonetic": "",
+    "phonetic": "/piːl/",
     "meaning": "v. 削…的皮，剥…的壳；n.  皮； 外衣",
     "tag": "中考"
   },
@@ -7231,7 +7231,7 @@
   },
   {
     "word": "penny",
-    "phonetic": "",
+    "phonetic": "/'peni/",
     "meaning": "n.  便士， 分",
     "tag": "中考"
   },
@@ -7255,13 +7255,13 @@
   },
   {
     "word": "perform",
-    "phonetic": "",
+    "phonetic": "/pə'fɔːm/",
     "meaning": "v.  做， 履行， 完成； 演出， 表演",
     "tag": "中考"
   },
   {
     "word": "perhaps",
-    "phonetic": "",
+    "phonetic": "/pə'hæps/",
     "meaning": "adv. 或许；（表示不确定）也许；（用于粗略的估计）或许；（表示勉强同意或其实不赞成）也许；可能；n. 假定；猜想；未定之事",
     "tag": "中考"
   },
@@ -7273,7 +7273,7 @@
   },
   {
     "word": "permission",
-    "phonetic": "",
+    "phonetic": "/pə'mɪʃn/",
     "meaning": "n.  许可， 允许",
     "tag": "中考"
   },
@@ -7297,25 +7297,25 @@
   },
   {
     "word": "phone",
-    "phonetic": "",
+    "phonetic": "/fəun/",
     "meaning": "v.  打电话；n. 电话，电话机",
     "tag": "中考"
   },
   {
     "word": "photo",
-    "phonetic": "",
+    "phonetic": "/'fəutəu/",
     "meaning": "n.  照片",
     "tag": "中考"
   },
   {
     "word": "photograph",
-    "phonetic": "",
+    "phonetic": "/'fəutəgrɑːf/",
     "meaning": "v.  拍照；n. 照片，相片",
     "tag": "中考"
   },
   {
     "word": "phrase",
-    "phonetic": "",
+    "phonetic": "/freɪz/",
     "meaning": "v.  用语言表达， 叙述；n. 短语，词组，用语",
     "tag": "中考"
   },
@@ -7363,13 +7363,13 @@
   },
   {
     "word": "pierce",
-    "phonetic": "",
+    "phonetic": "/'piːəs/",
     "meaning": "v.  刺穿， 刺破， 穿透； 穿孔， 打眼",
     "tag": "中考"
   },
   {
     "word": "pig",
-    "phonetic": "",
+    "phonetic": "/pɪg/",
     "meaning": "n. 猪；猪肉；v. 生小猪；像猪一样过活",
     "tag": "中考"
   },
@@ -7453,13 +7453,13 @@
   },
   {
     "word": "player",
-    "phonetic": "",
+    "phonetic": "/'pleɪə(r)/",
     "meaning": "n.  选手， 队员； 做游戏的人； 演员； 演奏者； 播",
     "tag": "中考"
   },
   {
     "word": "playground",
-    "phonetic": "",
+    "phonetic": "/'pleɪgraʊnd/",
     "meaning": "n. 运动场，操场；游乐场",
     "tag": "中考"
   },
@@ -7507,7 +7507,7 @@
   },
   {
     "word": "polar",
-    "phonetic": "",
+    "phonetic": "/'pəulə(r)/",
     "meaning": "adj.  地极的， 近地极的； 磁极的； 正好相反的， 截然对立的",
     "tag": "中考"
   },
@@ -7531,7 +7531,7 @@
   },
   {
     "word": "pollution",
-    "phonetic": "",
+    "phonetic": "/pə'luːʃn/",
     "meaning": "n.  污染",
     "tag": "中考"
   },
@@ -7555,13 +7555,13 @@
   },
   {
     "word": "pop",
-    "phonetic": "",
+    "phonetic": "/pɒp/",
     "meaning": "v. 突然[出人意料]地从〔某物〕中出来，蹦出，离开，脱落；n. 流行音乐，流行歌曲",
     "tag": "中考"
   },
   {
     "word": "popcorn",
-    "phonetic": "",
+    "phonetic": "/'pɒpkɔːn/",
     "meaning": "n.  爆米花",
     "tag": "中考"
   },
@@ -7573,7 +7573,7 @@
   },
   {
     "word": "popularity",
-    "phonetic": "",
+    "phonetic": "/ˌpɒpju'lærəti/",
     "meaning": "n.  普及； 流行",
     "tag": "中考"
   },
@@ -7591,7 +7591,7 @@
   },
   {
     "word": "porridge",
-    "phonetic": "",
+    "phonetic": "/'pɒrɪdʒ/",
     "meaning": "n.  粥， 麦片粥",
     "tag": "中考"
   },
@@ -7603,7 +7603,7 @@
   },
   {
     "word": "positive",
-    "phonetic": "",
+    "phonetic": "/'pɒzətɪv/",
     "meaning": "adj.  积极的， 正面的； 肯定的； 【电】正的， 阳性的； 确实的， 明确的； 十足的，",
     "tag": "中考"
   },
@@ -7615,7 +7615,7 @@
   },
   {
     "word": "possibly",
-    "phonetic": "",
+    "phonetic": "/'pɒsəbli/",
     "meaning": "adv.  大概， 也许",
     "tag": "中考"
   },
@@ -7633,7 +7633,7 @@
   },
   {
     "word": "poster",
-    "phonetic": "",
+    "phonetic": "/'pəustə(r)/",
     "meaning": "n.  招贴， 海报， 广告",
     "tag": "中考"
   },
@@ -7657,7 +7657,7 @@
   },
   {
     "word": "pour",
-    "phonetic": "",
+    "phonetic": "/pɔː(r)/",
     "meaning": "v.  灌， 倒； 倾泻， 流出",
     "tag": "中考"
   },
@@ -7675,19 +7675,19 @@
   },
   {
     "word": "predict",
-    "phonetic": "",
+    "phonetic": "/prɪ'dɪkt/",
     "meaning": "v.  预言， 预测",
     "tag": "中考"
   },
   {
     "word": "prediction",
-    "phonetic": "",
+    "phonetic": "/prɪ'dɪkʃn/",
     "meaning": "n.  预言； 预料； 预报",
     "tag": "中考"
   },
   {
     "word": "prefer",
-    "phonetic": "",
+    "phonetic": "/prɪ'fɜː(r)/",
     "meaning": "v.  更喜欢， 宁愿",
     "tag": "中考"
   },
@@ -7705,31 +7705,31 @@
   },
   {
     "word": "president",
-    "phonetic": "",
+    "phonetic": "/'prezɪd(ə)nt/",
     "meaning": "n. 总统；董事长；校长；主席",
     "tag": "中考"
   },
   {
     "word": "press",
-    "phonetic": "",
+    "phonetic": "/pres/",
     "meaning": "v.  压， 按， 挤； 压榨， 压迫； 催促， 逼迫；n. 报刊，报界，新闻界；出版社；压，按",
     "tag": "中考"
   },
   {
     "word": "pressure",
-    "phonetic": "",
+    "phonetic": "/'preʃə(r)/",
     "meaning": "v.  对…施加压力； 迫使， 说服；n. 压；压强；强制，压迫",
     "tag": "中考"
   },
   {
     "word": "pretend",
-    "phonetic": "",
+    "phonetic": "/prɪ'tend/",
     "meaning": "v.  假装， 佯作",
     "tag": "中考"
   },
   {
     "word": "pretty",
-    "phonetic": "",
+    "phonetic": "/'prɪtɪ/",
     "meaning": "adj. 漂亮的；可爱的；优美的；adv. 相当地；颇；n. 有吸引力的事物（尤指饰品）；漂亮的人",
     "tag": "中考"
   },
@@ -7789,13 +7789,13 @@
   },
   {
     "word": "pro",
-    "phonetic": "",
+    "phonetic": "/prəu/",
     "meaning": "n. 〔相对于业余爱好者而言的〕专业人士，职业人员〔尤指职业运动员〕；adj. 职业性的；专业的；prep. 赞成的，支持的",
     "tag": "中考"
   },
   {
     "word": "probably",
-    "phonetic": "",
+    "phonetic": "/'prɒbəbli/",
     "meaning": "adv.  大概， 或许， 很可能",
     "tag": "中考"
   },
@@ -7807,25 +7807,25 @@
   },
   {
     "word": "produce",
-    "phonetic": "",
+    "phonetic": "/prə'djuːs/",
     "meaning": "v. 生产；引起；创作；生育，繁殖；n. 农产品，产品",
     "tag": "中考"
   },
   {
     "word": "product",
-    "phonetic": "",
+    "phonetic": "/'prɒdʌkt/",
     "meaning": "n.  产品， 产物； 乘积",
     "tag": "中考"
   },
   {
     "word": "professional",
-    "phonetic": "",
+    "phonetic": "/prə'feʃənl/",
     "meaning": "adj. 职业的；专业的；n.  专业人员； 自由职业者",
     "tag": "中考"
   },
   {
     "word": "program",
-    "phonetic": "",
+    "phonetic": "/'prəugræm/",
     "meaning": "n.  节目单； 节目， 表演， 演出； 计划， 方案； 程序",
     "tag": "中考"
   },
@@ -7837,7 +7837,7 @@
   },
   {
     "word": "project",
-    "phonetic": "",
+    "phonetic": "/prəˈdʒekt; ˈprɒdʒekt/",
     "meaning": "v.  投射， 发射； 放映； 凸出， 伸出； 设计， 规划； 投射， 发射； 放映； 凸出， 伸出； 设计， 规划",
     "tag": "中考"
   },
@@ -7849,7 +7849,7 @@
   },
   {
     "word": "pronoun",
-    "phonetic": "",
+    "phonetic": "/'prəunaun/",
     "meaning": "n.  代词",
     "tag": "中考"
   },
@@ -7897,7 +7897,7 @@
   },
   {
     "word": "province",
-    "phonetic": "",
+    "phonetic": "/'prɒvɪns/",
     "meaning": "n.  省； 领域； 范围",
     "tag": "中考"
   },
@@ -7933,31 +7933,31 @@
   },
   {
     "word": "purpose",
-    "phonetic": "",
+    "phonetic": "/'pɜːpəs/",
     "meaning": "n.  目的， 意图； 用途； 效果",
     "tag": "中考"
   },
   {
     "word": "purse",
-    "phonetic": "",
+    "phonetic": "/pɜːs/",
     "meaning": "n. (女士)手提袋；(国家、家庭、团体等的) 财力；v. （嘴巴）皱起，使缩拢；撅嘴",
     "tag": "中考"
   },
   {
     "word": "push",
-    "phonetic": "",
+    "phonetic": "/pʊʃ/",
     "meaning": "v. 推动，增加；对…施加压力，逼迫；按；说服；n. 推，决心；大规模攻势；矢志的追求",
     "tag": "中考"
   },
   {
     "word": "put",
-    "phonetic": "",
+    "phonetic": "/put/",
     "meaning": "v.  [put-put, putting] 放， 摆， 使处于； 说， 表达； 提出， 提交； 记下，",
     "tag": "中考"
   },
   {
     "word": "quality",
-    "phonetic": "",
+    "phonetic": "/'kwɒləti/",
     "meaning": "adj.  优良的， 优质的；n. 质，质量；品德，品质；性质，特性",
     "tag": "中考"
   },
@@ -7981,7 +7981,7 @@
   },
   {
     "word": "queue",
-    "phonetic": "",
+    "phonetic": "/kjuː/",
     "meaning": "v.  排队；n. 行列",
     "tag": "中考"
   },
@@ -7993,7 +7993,7 @@
   },
   {
     "word": "quiet",
-    "phonetic": "",
+    "phonetic": "/'kwaɪət/",
     "meaning": "adj. 安静的；安定的；不动的；温顺的；n. 安静；和平；v. 使平息；安慰",
     "tag": "中考"
   },
@@ -8011,7 +8011,7 @@
   },
   {
     "word": "race",
-    "phonetic": "",
+    "phonetic": "/reɪs/",
     "meaning": "n. 属，种；种族，人种；家庭，门第；v. 使参加比赛；和…竞赛；使急走，使全速行进",
     "tag": "中考"
   },
@@ -8053,7 +8053,7 @@
   },
   {
     "word": "rank",
-    "phonetic": "",
+    "phonetic": "/ræŋk/",
     "meaning": "v.  排列， 使排成行； 将…分等级； 属于某等级， 居某地位；n. 等级；军衔，职衔",
     "tag": "中考"
   },
@@ -8083,7 +8083,7 @@
   },
   {
     "word": "read",
-    "phonetic": "",
+    "phonetic": "/riːd/",
     "meaning": "v.  [read-read]　读， 阅读； 朗读， 宣读； 读懂； 观",
     "tag": "中考"
   },
@@ -8101,25 +8101,25 @@
   },
   {
     "word": "realistic",
-    "phonetic": "",
+    "phonetic": "/ˌriːə'lɪstɪk/",
     "meaning": "adj.  现实的； 现实主义的； 逼真的",
     "tag": "中考"
   },
   {
     "word": "realize",
-    "phonetic": "",
+    "phonetic": "/'riːəlaɪz/",
     "meaning": "v.  认识到； 了解； 实现",
     "tag": "中考"
   },
   {
     "word": "really",
-    "phonetic": "",
+    "phonetic": "/'riːəli/",
     "meaning": "adv.  真正地， 实际上； 很， 十分， 全然",
     "tag": "中考"
   },
   {
     "word": "reason",
-    "phonetic": "",
+    "phonetic": "/'riːzn/",
     "meaning": "v.  推断， 分析； 推论， 推理； 理喻， 劝告；n. 原因，理由；理性，理智",
     "tag": "中考"
   },
@@ -8137,7 +8137,7 @@
   },
   {
     "word": "recipe",
-    "phonetic": "",
+    "phonetic": "/'resəpi/",
     "meaning": "n.  烹饪法， 食谱； 方法； 秘诀， 诀窍",
     "tag": "中考"
   },
@@ -8161,7 +8161,7 @@
   },
   {
     "word": "recycle",
-    "phonetic": "",
+    "phonetic": "/ˌriː'saɪkl/",
     "meaning": "v.  回收利用， 再应用",
     "tag": "中考"
   },
@@ -8173,7 +8173,7 @@
   },
   {
     "word": "refrigerator",
-    "phonetic": "",
+    "phonetic": "/rɪ'frɪdʒəreɪtə(r)/",
     "meaning": "n.  电冰箱",
     "tag": "中考"
   },
@@ -8197,7 +8197,7 @@
   },
   {
     "word": "regular",
-    "phonetic": "",
+    "phonetic": "/'regjələ(r)/",
     "meaning": "adj.  规则的； 有规律的， 定期的； 整齐的， 匀称的； 正规的， 正式的； 常规的，",
     "tag": "中考"
   },
@@ -8209,7 +8209,7 @@
   },
   {
     "word": "relative",
-    "phonetic": "",
+    "phonetic": "/'relətɪv/",
     "meaning": "adj. 相对的；比较的；有关的，相关的；n.  亲属， 亲戚",
     "tag": "中考"
   },
@@ -8233,7 +8233,7 @@
   },
   {
     "word": "rent",
-    "phonetic": "",
+    "phonetic": "/rent/",
     "meaning": "v. 租借，租用；出租，出借；n.  租金； 出租； 裂缝， 分歧",
     "tag": "中考"
   },
@@ -8263,7 +8263,7 @@
   },
   {
     "word": "represent",
-    "phonetic": "",
+    "phonetic": "/ˌreprɪ'zent/",
     "meaning": "v.  作为…的代表； 描述； 表示； 象征； 描绘， 表现； 阐明， 说明； 扮演",
     "tag": "中考"
   },
@@ -8275,13 +8275,13 @@
   },
   {
     "word": "research",
-    "phonetic": "",
+    "phonetic": "/rɪ'sɜːtʃ; 'riːsɜːtʃ/",
     "meaning": "n. 研究；调查；v. 研究；调查",
     "tag": "中考"
   },
   {
     "word": "resolution",
-    "phonetic": "",
+    "phonetic": "/ˌrezə'luːʃn/",
     "meaning": "n.  正式决定， 决议； 坚决， 决心； 解决， 解答； 分辨率， 清晰度",
     "tag": "中考"
   },
@@ -8299,7 +8299,7 @@
   },
   {
     "word": "restroom",
-    "phonetic": "",
+    "phonetic": "/'restruːm/",
     "meaning": "n.  洗手间； 休息室",
     "tag": "中考"
   },
@@ -8317,7 +8317,7 @@
   },
   {
     "word": "retire",
-    "phonetic": "",
+    "phonetic": "/rɪ'taɪə(r)/",
     "meaning": "v.  退休， 退役； 退下， 退出； 退却， 撤退； 就寝",
     "tag": "中考"
   },
@@ -8329,7 +8329,7 @@
   },
   {
     "word": "reveal",
-    "phonetic": "",
+    "phonetic": "/rɪ'viːl/",
     "meaning": "v.  揭露， 揭示； 泄露； 展现， 显示",
     "tag": "中考"
   },
@@ -8347,7 +8347,7 @@
   },
   {
     "word": "rich",
-    "phonetic": "",
+    "phonetic": "/rɪtʃ/",
     "meaning": "adj. 富有的；肥沃的；昂贵的；n. (Rich)人名；(丹)里克；(捷)里赫；(英、西)里奇；(葡、法)里什",
     "tag": "中考"
   },
@@ -8359,7 +8359,7 @@
   },
   {
     "word": "ride",
-    "phonetic": "",
+    "phonetic": "/raɪd/",
     "meaning": "v.  骑； 乘",
     "tag": "中考"
   },
@@ -8371,13 +8371,13 @@
   },
   {
     "word": "ring",
-    "phonetic": "",
+    "phonetic": "/rɪŋ/",
     "meaning": "n.  戒指； 环， 圆圈； 铃声； 电话； 团伙， 帮派； 拳击台， 摔跤台， 马戏场",
     "tag": "中考"
   },
   {
     "word": "rise",
-    "phonetic": "",
+    "phonetic": "/raɪz/",
     "meaning": "v.  [rose-risen] 升起， 上升； 起立； 起床； 上涨， 增加； 反抗， 起义",
     "tag": "中考"
   },
@@ -8413,7 +8413,7 @@
   },
   {
     "word": "rocket",
-    "phonetic": "",
+    "phonetic": "/'rɒkɪt/",
     "meaning": "v.  迅速上升； 猛涨；n. 火箭",
     "tag": "中考"
   },
@@ -8425,13 +8425,13 @@
   },
   {
     "word": "room",
-    "phonetic": "",
+    "phonetic": "/ruːm; rʊm/",
     "meaning": "n. 房间；空间；余地；机会；房间里所有的人；v. 为…提供住处；租房，合住；投宿，住宿；留…住宿",
     "tag": "中考"
   },
   {
     "word": "root",
-    "phonetic": "",
+    "phonetic": "/ruːt/",
     "meaning": "v.  生根， 扎根；n. 根；根本，根源；",
     "tag": "中考"
   },
@@ -8443,7 +8443,7 @@
   },
   {
     "word": "rose",
-    "phonetic": "",
+    "phonetic": "/rəʊz/",
     "meaning": "n. 玫瑰；粉红色；蔷薇（花）；粉红色的葡萄酒；adj. 玫瑰花的；玫瑰色的；粉红色的；带有玫瑰香味的；vt. 使成玫瑰色，使（面颊）发红；使有玫瑰香味；vi. 起义( rise的过去式)；升起；（数量）增加；休会",
     "tag": "中考"
   },
@@ -8455,7 +8455,7 @@
   },
   {
     "word": "route",
-    "phonetic": "",
+    "phonetic": "/ruːt/",
     "meaning": "n.  路线， 路程",
     "tag": "中考"
   },
@@ -8479,7 +8479,7 @@
   },
   {
     "word": "rude",
-    "phonetic": "",
+    "phonetic": "/ruːd/",
     "meaning": "adj.  粗鲁的， 无礼的； 粗糙的， 粗陋的； 猛烈的",
     "tag": "中考"
   },
@@ -8497,13 +8497,13 @@
   },
   {
     "word": "run",
-    "phonetic": "",
+    "phonetic": "/rʌn/",
     "meaning": "v.  [run-run, running] 跑， 奔跑； 行驶， 驾驶； 蔓延， 伸展； 操作； 竞",
     "tag": "中考"
   },
   {
     "word": "rural",
-    "phonetic": "",
+    "phonetic": "/'ruərəl/",
     "meaning": "adj.  乡村的， 农村的",
     "tag": "中考"
   },
@@ -8521,7 +8521,7 @@
   },
   {
     "word": "russia",
-    "phonetic": "",
+    "phonetic": "/'rʌʃə/",
     "meaning": "n.  俄国， 俄罗斯",
     "tag": "中考"
   },
@@ -8593,7 +8593,7 @@
   },
   {
     "word": "satisfy",
-    "phonetic": "",
+    "phonetic": "/'sætɪsfaɪ/",
     "meaning": "v.  满足， 满意； 确信， 信服",
     "tag": "中考"
   },
@@ -8605,7 +8605,7 @@
   },
   {
     "word": "sauce",
-    "phonetic": "",
+    "phonetic": "/sɔːs/",
     "meaning": "n.  沙司； 调味汁， 酱汁； 佐料",
     "tag": "中考"
   },
@@ -8617,25 +8617,25 @@
   },
   {
     "word": "save",
-    "phonetic": "",
+    "phonetic": "/seɪv/",
     "meaning": "v. 节省；保存；储蓄；解救；prep. 除之外；n. 救援",
     "tag": "中考"
   },
   {
     "word": "say",
-    "phonetic": "",
+    "phonetic": "/seɪ/",
     "meaning": "v. 说；n. 决定权；发言权；interjection. 哎，我说〔用于表示惊讶或引起别人注意〕",
     "tag": "中考"
   },
   {
     "word": "saying",
-    "phonetic": "",
+    "phonetic": "/'seɪɪŋ/",
     "meaning": "n.  话， 言语； 俗话； 成语， 格言， 谚语； 口头禅",
     "tag": "中考"
   },
   {
     "word": "scared",
-    "phonetic": "",
+    "phonetic": "/skeəd/",
     "meaning": "adj.  惊恐的， 恐惧的",
     "tag": "中考"
   },
@@ -8647,13 +8647,13 @@
   },
   {
     "word": "scary",
-    "phonetic": "",
+    "phonetic": "/'skeəri/",
     "meaning": "adj.  恐怖的， 吓人的",
     "tag": "中考"
   },
   {
     "word": "scene",
-    "phonetic": "",
+    "phonetic": "/siːn/",
     "meaning": "n.  一场， 一个镜头， 一节； (戏剧、 事件",
     "tag": "中考"
   },
@@ -8671,7 +8671,7 @@
   },
   {
     "word": "schoolwork",
-    "phonetic": "",
+    "phonetic": "/'skuːlwɜːk/",
     "meaning": "n.  学校作业， 课堂作业； 家庭作业",
     "tag": "中考"
   },
@@ -8683,7 +8683,7 @@
   },
   {
     "word": "scientific",
-    "phonetic": "",
+    "phonetic": "/ˌsaɪən'tɪfɪk/",
     "meaning": "adj.  科学的， 科学上的",
     "tag": "中考"
   },
@@ -8713,7 +8713,7 @@
   },
   {
     "word": "seal",
-    "phonetic": "",
+    "phonetic": "/siːl/",
     "meaning": "v.  封， 密封；n. 封铅，封条；印，图章；海豹",
     "tag": "中考"
   },
@@ -8755,13 +8755,13 @@
   },
   {
     "word": "see",
-    "phonetic": "",
+    "phonetic": "/siː/",
     "meaning": "v.  [saw-seen] 看， 观看； 参见， 会晤； 领会， 理解； 想象； 把…看作； 发现； 体",
     "tag": "中考"
   },
   {
     "word": "seek",
-    "phonetic": "",
+    "phonetic": "/siːk/",
     "meaning": "v.  [sought-sought] 寻找， 追求； 征求， 请求； 试图， 设法； 探索",
     "tag": "中考"
   },
@@ -8779,25 +8779,25 @@
   },
   {
     "word": "sell",
-    "phonetic": "",
+    "phonetic": "/sel/",
     "meaning": "v.  [sold-sold] 卖， 出售； 推销",
     "tag": "中考"
   },
   {
     "word": "semester",
-    "phonetic": "",
+    "phonetic": "/sɪ'mestə(r)/",
     "meaning": "n.  学期",
     "tag": "中考"
   },
   {
     "word": "send",
-    "phonetic": "",
+    "phonetic": "/send/",
     "meaning": "v.  [sent-sent] 送， 寄； 派遣， 打发； 发送； 发射",
     "tag": "中考"
   },
   {
     "word": "sense",
-    "phonetic": "",
+    "phonetic": "/sens/",
     "meaning": "n. 感觉，功能；观念；道理；理智；v. 感觉到；检测",
     "tag": "中考"
   },
@@ -8809,7 +8809,7 @@
   },
   {
     "word": "separate",
-    "phonetic": "",
+    "phonetic": "/(for v.) ˈsepəreɪt; (for adj.) ˈseprət/",
     "meaning": "v. 使分离；使分开；使分居；adj. 单独的；分开的；不同的；各自的；；n. 分开；抽印本",
     "tag": "中考"
   },
@@ -8833,7 +8833,7 @@
   },
   {
     "word": "serve",
-    "phonetic": "",
+    "phonetic": "/sɜːv/",
     "meaning": "v.  为…服务； 任； 招待， 接待， 伺候； 符合， 适用于， 满足； 供应；",
     "tag": "中考"
   },
@@ -8845,7 +8845,7 @@
   },
   {
     "word": "set",
-    "phonetic": "",
+    "phonetic": "/set/",
     "meaning": "v. 〔小心地〕放置，放下；n. 〔物品的〕一套，一副，一组；adj. 在…位置的，位于…的",
     "tag": "中考"
   },
@@ -8863,7 +8863,7 @@
   },
   {
     "word": "seventeenth",
-    "phonetic": "",
+    "phonetic": "/ˌsevn'tiːnθ/",
     "meaning": "num. 第十七；n.  十七分之一",
     "tag": "中考"
   },
@@ -8887,13 +8887,13 @@
   },
   {
     "word": "shake",
-    "phonetic": "",
+    "phonetic": "/ʃeɪk/",
     "meaning": "n&v.  [shook-shaken] 摇动， 摇； 颤抖， 震动",
     "tag": "中考"
   },
   {
     "word": "shall",
-    "phonetic": "",
+    "phonetic": "/ʃæl/",
     "meaning": "modal verb. 〔某事〕必定，一定〔发生〕",
     "tag": "中考"
   },
@@ -8905,7 +8905,7 @@
   },
   {
     "word": "shampoo",
-    "phonetic": "",
+    "phonetic": "/ʃæm'puː/",
     "meaning": "n. 洗发剂；洗涤剂；vt.  用洗发剂洗头",
     "tag": "中考"
   },
@@ -8923,43 +8923,43 @@
   },
   {
     "word": "shark",
-    "phonetic": "",
+    "phonetic": "/ʃɑːk/",
     "meaning": "n.  鲨鱼； 勒索者， 诈骗者； 放高利贷的人",
     "tag": "中考"
   },
   {
     "word": "she",
-    "phonetic": "",
+    "phonetic": "/ʃiː/",
     "meaning": "pron. 她（主格）；它（用来指雌性动物或国家、船舶、地球、月亮等）；n. 女人；雌性动物",
     "tag": "中考"
   },
   {
     "word": "sheep",
-    "phonetic": "",
+    "phonetic": "/ʃiːp/",
     "meaning": "n. 羊，绵羊",
     "tag": "中考"
   },
   {
     "word": "shelf",
-    "phonetic": "",
+    "phonetic": "/ʃelf/",
     "meaning": "n.  架子， 搁板",
     "tag": "中考"
   },
   {
     "word": "shell",
-    "phonetic": "",
+    "phonetic": "/ʃel/",
     "meaning": "v.  剥…的壳； 炮击；n. 壳，贝壳；外壳，框架；炮弹",
     "tag": "中考"
   },
   {
     "word": "shine",
-    "phonetic": "",
+    "phonetic": "/ʃaɪn/",
     "meaning": "v. 照耀；发光，发亮；干得出色；n.  光泽， 光",
     "tag": "中考"
   },
   {
     "word": "shiny",
-    "phonetic": "",
+    "phonetic": "/'ʃaɪni/",
     "meaning": "adj.  光亮的， 有光泽的； 反光的",
     "tag": "中考"
   },
@@ -8977,7 +8977,7 @@
   },
   {
     "word": "shock",
-    "phonetic": "",
+    "phonetic": "/ʃɒk/",
     "meaning": "n.  震动， 冲击； 震惊， 惊愕； 电震， 电击， 触电",
     "tag": "中考"
   },
@@ -8989,7 +8989,7 @@
   },
   {
     "word": "shoot",
-    "phonetic": "",
+    "phonetic": "/ʃuːt/",
     "meaning": "v.  [shot-shot] 发射， 射击； 投， 射门， 投篮； 拍摄； 射杀， 射伤； 发芽",
     "tag": "中考"
   },
@@ -9013,7 +9013,7 @@
   },
   {
     "word": "should",
-    "phonetic": "",
+    "phonetic": "/ʃəd; strong form ʃʊd/",
     "meaning": "aux. 应该；就；可能；将要",
     "tag": "中考"
   },
@@ -9043,7 +9043,7 @@
   },
   {
     "word": "shut",
-    "phonetic": "",
+    "phonetic": "/ʃʌt/",
     "meaning": "v.  [shut-shut, shutting]　关闭， 关上； 打烊",
     "tag": "中考"
   },
@@ -9055,7 +9055,7 @@
   },
   {
     "word": "sick",
-    "phonetic": "",
+    "phonetic": "/sɪk/",
     "meaning": "adj. 厌恶的；病态的；不舒服；渴望的；恶心的 ；生病的；n. 病人；v. 使狗去咬；呕吐；追击",
     "tag": "中考"
   },
@@ -9073,7 +9073,7 @@
   },
   {
     "word": "sign",
-    "phonetic": "",
+    "phonetic": "/saɪn/",
     "meaning": "v.  签； 签署；n. 标志，符号；招牌；征兆，迹象",
     "tag": "中考"
   },
@@ -9097,13 +9097,13 @@
   },
   {
     "word": "silly",
-    "phonetic": "",
+    "phonetic": "/'sɪlɪ/",
     "meaning": "adj. 愚蠢的；不明事理的；没头脑的；n. 傻瓜",
     "tag": "中考"
   },
   {
     "word": "silver",
-    "phonetic": "",
+    "phonetic": "/'sɪlvə(r)/",
     "meaning": "v.  镀银；n. 银；银器；银币",
     "tag": "中考"
   },
@@ -9121,19 +9121,19 @@
   },
   {
     "word": "since",
-    "phonetic": "",
+    "phonetic": "/sɪns/",
     "meaning": "conj. 因为；由于；既然；自…以来；自…以后；prep. 自…以来；自…以后；adv. 后来",
     "tag": "中考"
   },
   {
     "word": "sing",
-    "phonetic": "",
+    "phonetic": "/sɪŋ/",
     "meaning": "v.  [sang-sung] 唱， 演唱； 鸡鸣",
     "tag": "中考"
   },
   {
     "word": "singer",
-    "phonetic": "",
+    "phonetic": "/'sɪŋə(r)/",
     "meaning": "n.  歌手",
     "tag": "中考"
   },
@@ -9145,31 +9145,31 @@
   },
   {
     "word": "singular",
-    "phonetic": "",
+    "phonetic": "/'sɪŋgjələ(r)/",
     "meaning": "adj.  单数的； 单一的",
     "tag": "中考"
   },
   {
     "word": "sink",
-    "phonetic": "",
+    "phonetic": "/sɪŋk/",
     "meaning": "v. 下沉，沉没；n. 洗脸盆；洗涤槽；洗碗池",
     "tag": "中考"
   },
   {
     "word": "sir",
-    "phonetic": "",
+    "phonetic": "/sɜː/",
     "meaning": "n. 先生；（用于姓名前）爵士；阁下；（中小学生对男教师的称呼）先生；老师",
     "tag": "中考"
   },
   {
     "word": "sister",
-    "phonetic": "",
+    "phonetic": "/'sɪstə/",
     "meaning": "n. 姐妹；（称志同道合者）姐妹；修女；护士；adj. 姐妹般的；同类型的",
     "tag": "中考"
   },
   {
     "word": "sit",
-    "phonetic": "",
+    "phonetic": "/sɪt/",
     "meaning": "v.  [sat-sat, sitting] 坐， 就座； 坐落， 被安放； 使坐， 使就座",
     "tag": "中考"
   },
@@ -9193,7 +9193,7 @@
   },
   {
     "word": "sixteenth",
-    "phonetic": "",
+    "phonetic": "/'sɪks'tiːnθ/",
     "meaning": "num. 第十六；n.  十六分之一",
     "tag": "中考"
   },
@@ -9229,7 +9229,7 @@
   },
   {
     "word": "skin",
-    "phonetic": "",
+    "phonetic": "/skɪn/",
     "meaning": "n.  皮； 兽皮， 毛皮； 外皮， 外壳",
     "tag": "中考"
   },
@@ -9247,7 +9247,7 @@
   },
   {
     "word": "sleep",
-    "phonetic": "",
+    "phonetic": "/sliːp/",
     "meaning": "n&v.  [slept-slept]　睡",
     "tag": "中考"
   },
@@ -9259,19 +9259,19 @@
   },
   {
     "word": "slice",
-    "phonetic": "",
+    "phonetic": "/slaɪs/",
     "meaning": "v. 切成片，削；n.  薄片， 切片； 一份， 部分",
     "tag": "中考"
   },
   {
     "word": "slide",
-    "phonetic": "",
+    "phonetic": "/slaɪd/",
     "meaning": "v. （使）滑行，（使）滑动；n. 滑梯",
     "tag": "中考"
   },
   {
     "word": "slipper",
-    "phonetic": "",
+    "phonetic": "/'slɪpə(r)/",
     "meaning": "v.  用拖鞋打；n. 拖鞋；轻便舞鞋",
     "tag": "中考"
   },
@@ -9295,7 +9295,7 @@
   },
   {
     "word": "smell",
-    "phonetic": "",
+    "phonetic": "/smel/",
     "meaning": "n. 气味；v. 闻出，闻到，嗅到",
     "tag": "中考"
   },
@@ -9349,7 +9349,7 @@
   },
   {
     "word": "soccer",
-    "phonetic": "",
+    "phonetic": "/'sɒkə(r)/",
     "meaning": "n.  足球",
     "tag": "中考"
   },
@@ -9367,13 +9367,13 @@
   },
   {
     "word": "sock",
-    "phonetic": "",
+    "phonetic": "/sɒk/",
     "meaning": "v. 重击，痛打",
     "tag": "中考"
   },
   {
     "word": "socks",
-    "phonetic": "",
+    "phonetic": "/sɒks/",
     "meaning": "n. 袜子（sock的复数）",
     "tag": "中考"
   },
@@ -9403,19 +9403,19 @@
   },
   {
     "word": "solution",
-    "phonetic": "",
+    "phonetic": "/sə'luːʃn/",
     "meaning": "n.  解决， 解答， 解决办法； 溶液",
     "tag": "中考"
   },
   {
     "word": "solve",
-    "phonetic": "",
+    "phonetic": "/sɒlv/",
     "meaning": "v.  解决， 处理； 解答",
     "tag": "中考"
   },
   {
     "word": "some",
-    "phonetic": "",
+    "phonetic": "/sʌm; s(ə)m/",
     "meaning": "adj. 一些；某个；大约；相当多的；pron. 一些；若干；其中的一部分；（数量不确切时用）有些人；adv. 非常；相当；<美>稍微",
     "tag": "中考"
   },
@@ -9505,7 +9505,7 @@
   },
   {
     "word": "southeast",
-    "phonetic": "",
+    "phonetic": "/ˌsau'θiːst/",
     "meaning": "adv. 向东南；adj.  东南方的， 东南部的， 来自东南的；n. 东南，东南",
     "tag": "中考"
   },
@@ -9523,13 +9523,13 @@
   },
   {
     "word": "spare",
-    "phonetic": "",
+    "phonetic": "/speə(r)/",
     "meaning": "adj. 备用的；多余的；空闲的；v.  留出， 抽出； 饶恕， 不伤害； 使免遭，",
     "tag": "中考"
   },
   {
     "word": "speak",
-    "phonetic": "",
+    "phonetic": "/spiːk/",
     "meaning": "v.  [spoke-spoken] 说话， 讲话； 演说， 发言； 表达意见； 说， 讲；",
     "tag": "中考"
   },
@@ -9547,19 +9547,19 @@
   },
   {
     "word": "specially",
-    "phonetic": "",
+    "phonetic": "/'speʃəli/",
     "meaning": "adv.  特意地， 专门地； 格外地， 特别地， 特殊地",
     "tag": "中考"
   },
   {
     "word": "specific",
-    "phonetic": "",
+    "phonetic": "/spə'sɪfɪk/",
     "meaning": "adj. 特定的，特有的；明确的，具体的",
     "tag": "中考"
   },
   {
     "word": "specifically",
-    "phonetic": "",
+    "phonetic": "/spə'sɪfɪkli/",
     "meaning": "adv.  明确地， 特定地， 具体地",
     "tag": "中考"
   },
@@ -9577,19 +9577,19 @@
   },
   {
     "word": "spell",
-    "phonetic": "",
+    "phonetic": "/spel/",
     "meaning": "n.  咒语， 符咒； 魅力； 连续的一段时间",
     "tag": "中考"
   },
   {
     "word": "spend",
-    "phonetic": "",
+    "phonetic": "/spend/",
     "meaning": "v.  [spent-spent] 花费， 用； 花； 度过， 消磨； 消耗， 用尽",
     "tag": "中考"
   },
   {
     "word": "spider",
-    "phonetic": "",
+    "phonetic": "/'spaɪdə(r)/",
     "meaning": "n.  蜘蛛",
     "tag": "中考"
   },
@@ -9601,7 +9601,7 @@
   },
   {
     "word": "spoken",
-    "phonetic": "",
+    "phonetic": "/'spəukən/",
     "meaning": "adj.  口头的， 口语的",
     "tag": "中考"
   },
@@ -9613,25 +9613,25 @@
   },
   {
     "word": "sport",
-    "phonetic": "",
+    "phonetic": "/spɔːt/",
     "meaning": "v.  炫耀， 卖弄；n. 运动；",
     "tag": "中考"
   },
   {
     "word": "spot",
-    "phonetic": "",
+    "phonetic": "/spɒt/",
     "meaning": "n.  地点， 处所； 斑点， 污点； 少量",
     "tag": "中考"
   },
   {
     "word": "spotlight",
-    "phonetic": "",
+    "phonetic": "/'spɒtlaɪt/",
     "meaning": "v.  用聚光灯照； 特别关注； 突出报道；n. 聚光灯；公众的注意",
     "tag": "中考"
   },
   {
     "word": "spread",
-    "phonetic": "",
+    "phonetic": "/spred/",
     "meaning": "v. 展开，伸开；散布，蔓延；涂，敷；n.  传播， 蔓延； 幅度， 范围； 涂抹在食物上",
     "tag": "中考"
   },
@@ -9649,19 +9649,19 @@
   },
   {
     "word": "staff",
-    "phonetic": "",
+    "phonetic": "/stɑːf/",
     "meaning": "v.  为…配备人员， 任职于；n. 全体职工，工作人员；杠，棒；参谋部",
     "tag": "中考"
   },
   {
     "word": "stage",
-    "phonetic": "",
+    "phonetic": "/steɪdʒ/",
     "meaning": "n.  舞台， 后台； 平台， 高台； 楼层， 楼架",
     "tag": "中考"
   },
   {
     "word": "stair",
-    "phonetic": "",
+    "phonetic": "/steə(r)/",
     "meaning": "n. 梯级",
     "tag": "中考"
   },
@@ -9679,7 +9679,7 @@
   },
   {
     "word": "stand",
-    "phonetic": "",
+    "phonetic": "/stænd/",
     "meaning": "v.  [stood-stood] 站， 站立； 坐落， 位于； 继续存在， 保持有效； 处于特定状态",
     "tag": "中考"
   },
@@ -9691,7 +9691,7 @@
   },
   {
     "word": "star",
-    "phonetic": "",
+    "phonetic": "/stɑː(r)/",
     "meaning": "n.  星； 星形； 明星， 名角",
     "tag": "中考"
   },
@@ -9709,13 +9709,13 @@
   },
   {
     "word": "statement",
-    "phonetic": "",
+    "phonetic": "/'steɪtmənt/",
     "meaning": "n.  陈述， 声明； 结算单， 报表",
     "tag": "中考"
   },
   {
     "word": "station",
-    "phonetic": "",
+    "phonetic": "/'steɪʃ(ə)n/",
     "meaning": "n. 车站；驻地；地位；身份；v. 配置；安置；驻扎",
     "tag": "中考"
   },
@@ -9727,7 +9727,7 @@
   },
   {
     "word": "steal",
-    "phonetic": "",
+    "phonetic": "/stiːl/",
     "meaning": "v.  [stole-stolen] 偷盗， 行窃； 悄悄地移动",
     "tag": "中考"
   },
@@ -9751,7 +9751,7 @@
   },
   {
     "word": "stick",
-    "phonetic": "",
+    "phonetic": "/stɪk/",
     "meaning": "v. 粘，贴；n. 柴枝，枝条",
     "tag": "中考"
   },
@@ -9799,7 +9799,7 @@
   },
   {
     "word": "straight",
-    "phonetic": "",
+    "phonetic": "/streɪt/",
     "meaning": "adj.  直的， 笔直的； 连续的， 不间断的； 直率的； 整齐的， 端正的； 正直的",
     "tag": "中考"
   },
@@ -9817,7 +9817,7 @@
   },
   {
     "word": "strategy",
-    "phonetic": "",
+    "phonetic": "/'strætədʒi/",
     "meaning": "n.  谋略， 战略， 策略",
     "tag": "中考"
   },
@@ -9841,7 +9841,7 @@
   },
   {
     "word": "stress",
-    "phonetic": "",
+    "phonetic": "/stres/",
     "meaning": "v.  强调， 着重； 重读；n. 压力，紧张；强调，重要性；重音",
     "tag": "中考"
   },
@@ -9853,7 +9853,7 @@
   },
   {
     "word": "string",
-    "phonetic": "",
+    "phonetic": "/strɪŋ/",
     "meaning": "n.  弦， 线， 细绳； 一串， 一行",
     "tag": "中考"
   },
@@ -9865,7 +9865,7 @@
   },
   {
     "word": "structure",
-    "phonetic": "",
+    "phonetic": "/'strʌktʃə(r)/",
     "meaning": "v.  构造， 建造；n. 结构，构造；建筑物",
     "tag": "中考"
   },
@@ -9889,7 +9889,7 @@
   },
   {
     "word": "style",
-    "phonetic": "",
+    "phonetic": "/staɪl/",
     "meaning": "n.  风格， 文体； 式样， 类型； 流行式样， 时尚",
     "tag": "中考"
   },
@@ -9901,7 +9901,7 @@
   },
   {
     "word": "subway",
-    "phonetic": "",
+    "phonetic": "/'sʌbweɪ/",
     "meaning": "n.  地铁； 地道， 地下过道",
     "tag": "中考"
   },
@@ -9943,7 +9943,7 @@
   },
   {
     "word": "suggest",
-    "phonetic": "",
+    "phonetic": "/sə'dʒest/",
     "meaning": "v. 提议，建议；启发；使人想起；显示；暗示",
     "tag": "中考"
   },
@@ -9955,25 +9955,25 @@
   },
   {
     "word": "suit",
-    "phonetic": "",
+    "phonetic": "/suːt/",
     "meaning": "n.  一套衣服； 套",
     "tag": "中考"
   },
   {
     "word": "suitable",
-    "phonetic": "",
+    "phonetic": "/'suːtəbl/",
     "meaning": "adj.  适当的， 相配的； 合适的， 适宜的",
     "tag": "中考"
   },
   {
     "word": "suitcase",
-    "phonetic": "",
+    "phonetic": "/'suːtkeɪs/",
     "meaning": "n.  手提箱， 衣箱",
     "tag": "中考"
   },
   {
     "word": "summer",
-    "phonetic": "",
+    "phonetic": "/'sʌmə(r)/",
     "meaning": "n.  夏天， 夏季",
     "tag": "中考"
   },
@@ -9997,7 +9997,7 @@
   },
   {
     "word": "super",
-    "phonetic": "",
+    "phonetic": "/'suːpə(r)/",
     "meaning": "adj.  极好的， 上等的； 超级的； 过分的",
     "tag": "中考"
   },
@@ -10009,7 +10009,7 @@
   },
   {
     "word": "supper",
-    "phonetic": "",
+    "phonetic": "/'sʌpə/",
     "meaning": "n. 晚餐，晚饭；夜宵",
     "tag": "中考"
   },
@@ -10021,7 +10021,7 @@
   },
   {
     "word": "support",
-    "phonetic": "",
+    "phonetic": "/sə'pɔːt/",
     "meaning": "v.  支撑， 扶持， 拥护； 供养， 赡养； 维持",
     "tag": "中考"
   },
@@ -10039,7 +10039,7 @@
   },
   {
     "word": "surf",
-    "phonetic": "",
+    "phonetic": "/sɜːf/",
     "meaning": "v.  冲浪； 冲浪， 浏览；n. 拍岸浪花；拍岸涛声；拍岸碎浪",
     "tag": "中考"
   },
@@ -10057,7 +10057,7 @@
   },
   {
     "word": "survey",
-    "phonetic": "",
+    "phonetic": "/ˈsəːveɪ; (for v.) səˈveɪ/",
     "meaning": "v.  调查， 检视； 测量， 勘测； 全面审视， 概括论述； 俯瞰， 眺望； 调查， 检视； 测量， 勘测； 全面审视， 概括论述； 俯瞰， 眺望",
     "tag": "中考"
   },
@@ -10069,7 +10069,7 @@
   },
   {
     "word": "sweep",
-    "phonetic": "",
+    "phonetic": "/swiːp/",
     "meaning": "v.  [swept-swept] 扫， 打扫， 拂； 扫过， 掠过，",
     "tag": "中考"
   },
@@ -10081,7 +10081,7 @@
   },
   {
     "word": "swim",
-    "phonetic": "",
+    "phonetic": "/swɪm/",
     "meaning": "v. 游水，游泳；n. 游泳",
     "tag": "中考"
   },
@@ -10105,7 +10105,7 @@
   },
   {
     "word": "symphony",
-    "phonetic": "",
+    "phonetic": "/'sɪmfəni/",
     "meaning": "n.  交响乐， 交响曲； 和谐， 协调",
     "tag": "中考"
   },
@@ -10117,7 +10117,7 @@
   },
   {
     "word": "tag",
-    "phonetic": "",
+    "phonetic": "/tæg/",
     "meaning": "n. 标签，标牌；v. 给…加上标签，给…挂上标牌",
     "tag": "中考"
   },
@@ -10129,7 +10129,7 @@
   },
   {
     "word": "take",
-    "phonetic": "",
+    "phonetic": "/teɪk/",
     "meaning": "v.  [took-taken] 带， 携带； 需要， 花费； 拿， 取得； 接受； 吃， 喝， 服(药",
     "tag": "中考"
   },
@@ -10141,13 +10141,13 @@
   },
   {
     "word": "talent",
-    "phonetic": "",
+    "phonetic": "/'tælənt/",
     "meaning": "n.  天资， 才能； 人才",
     "tag": "中考"
   },
   {
     "word": "talented",
-    "phonetic": "",
+    "phonetic": "/'tæləntɪd/",
     "meaning": "adj.  有才能的， 有才干的； 天才的",
     "tag": "中考"
   },
@@ -10183,7 +10183,7 @@
   },
   {
     "word": "tasty",
-    "phonetic": "",
+    "phonetic": "/'teɪsti/",
     "meaning": "adj. 美味的；引起食欲的；n.  好吃的东西； 吸引人的东西",
     "tag": "中考"
   },
@@ -10201,7 +10201,7 @@
   },
   {
     "word": "teach",
-    "phonetic": "",
+    "phonetic": "/tiːtʃ/",
     "meaning": "v.  [taught-taught] 教， 讲授； 教导， 教训",
     "tag": "中考"
   },
@@ -10225,13 +10225,13 @@
   },
   {
     "word": "teen",
-    "phonetic": "",
+    "phonetic": "/'tiːn/",
     "meaning": "adj.  青少年的；n. 少年男女，青少年",
     "tag": "中考"
   },
   {
     "word": "teenager",
-    "phonetic": "",
+    "phonetic": "/'tiːneɪdʒə(r)/",
     "meaning": "n.  十几岁的青少年",
     "tag": "中考"
   },
@@ -10249,13 +10249,13 @@
   },
   {
     "word": "tell",
-    "phonetic": "",
+    "phonetic": "/tel/",
     "meaning": "v.  [told-told] 讲， 告诉； 吩咐， 命令； 说明， 显示； 分辨， 区分",
     "tag": "中考"
   },
   {
     "word": "temperature",
-    "phonetic": "",
+    "phonetic": "/temprətʃə(r)/",
     "meaning": "n. 温度；体温；气温；发烧",
     "tag": "中考"
   },
@@ -10267,13 +10267,13 @@
   },
   {
     "word": "tennis",
-    "phonetic": "",
+    "phonetic": "/'tenɪs/",
     "meaning": "n.  网球",
     "tag": "中考"
   },
   {
     "word": "tense",
-    "phonetic": "",
+    "phonetic": "/tens/",
     "meaning": "adj. 紧张的；拉紧的，绷紧的；v. 拉紧，绷紧；n.  时态",
     "tag": "中考"
   },
@@ -10291,7 +10291,7 @@
   },
   {
     "word": "term",
-    "phonetic": "",
+    "phonetic": "/tɜːm/",
     "meaning": "n. 术语；学期；期限；条款；(代数式等的)项；v. 把…叫做",
     "tag": "中考"
   },
@@ -10303,7 +10303,7 @@
   },
   {
     "word": "terrorist",
-    "phonetic": "",
+    "phonetic": "/'terərɪst/",
     "meaning": "n.  恐怖主义者",
     "tag": "中考"
   },
@@ -10321,7 +10321,7 @@
   },
   {
     "word": "than",
-    "phonetic": "",
+    "phonetic": "/ðæn; ð(ə)n/",
     "meaning": "conj. 比（用于形容词、副词的比较级之后）；除…外（用于other等之后）；与其…（用于 rather等之后）；一…就（用于 no sooner等之后）；prep. 比；超过；n. (Than)人名；(老、柬、德)坦；(缅)丹",
     "tag": "中考"
   },
@@ -10333,55 +10333,55 @@
   },
   {
     "word": "that",
-    "phonetic": "",
+    "phonetic": "/ðæt; ðət/",
     "meaning": "pron. 那；那个；adv. 那么；那样；conj. 因为；以至于；adj. 那；那个；n. (That)人名；(德)塔特",
     "tag": "中考"
   },
   {
     "word": "the",
-    "phonetic": "",
+    "phonetic": "/ðə/",
     "meaning": "art. 这；那；adv. 更加（用于比较级，最高级前）",
     "tag": "中考"
   },
   {
     "word": "theater",
-    "phonetic": "",
+    "phonetic": "/'θɪətə(r)/",
     "meaning": "n.  戏院， 剧场； 影剧院",
     "tag": "中考"
   },
   {
     "word": "theatre",
-    "phonetic": "",
+    "phonetic": "/'θɪətə(r)/",
     "meaning": "n.  戏院， 剧场； 影剧院",
     "tag": "中考"
   },
   {
     "word": "their",
-    "phonetic": "",
+    "phonetic": "/ðeə/",
     "meaning": "pron. 他们的，她们的；它们的；n. (Their)人名；(英)蒂尔；(芬、瑞典)泰尔",
     "tag": "中考"
   },
   {
     "word": "theirs",
-    "phonetic": "",
+    "phonetic": "/ðeəz/",
     "meaning": "pron. 他们的；她们的；它们的",
     "tag": "中考"
   },
   {
     "word": "them",
-    "phonetic": "",
+    "phonetic": "/ðem; ðəm/",
     "meaning": "pron. 他们；它们；她们；n. (Them)人名；(老)探",
     "tag": "中考"
   },
   {
     "word": "theme",
-    "phonetic": "",
+    "phonetic": "/θiːm/",
     "meaning": "n.  主题， 题目； 【音】主旋律",
     "tag": "中考"
   },
   {
     "word": "themselves",
-    "phonetic": "",
+    "phonetic": "/ð(ə)m'selvz/",
     "meaning": "pron. 他们自己；他们亲自",
     "tag": "中考"
   },
@@ -10399,19 +10399,19 @@
   },
   {
     "word": "therefore",
-    "phonetic": "",
+    "phonetic": "/'ðeəfɔː(r)/",
     "meaning": "adv.  因此， 所以",
     "tag": "中考"
   },
   {
     "word": "these",
-    "phonetic": "",
+    "phonetic": "/ðiːz/",
     "meaning": "pron. 这些；adj. 这些的",
     "tag": "中考"
   },
   {
     "word": "they",
-    "phonetic": "",
+    "phonetic": "/ðeɪ/",
     "meaning": "pron. 他们；它们；她们",
     "tag": "中考"
   },
@@ -10423,7 +10423,7 @@
   },
   {
     "word": "thief",
-    "phonetic": "",
+    "phonetic": "/θiːf/",
     "meaning": "n.  贼， 小偷",
     "tag": "中考"
   },
@@ -10441,7 +10441,7 @@
   },
   {
     "word": "think",
-    "phonetic": "",
+    "phonetic": "/θɪŋk/",
     "meaning": "v. 想，认为，以为",
     "tag": "中考"
   },
@@ -10465,13 +10465,13 @@
   },
   {
     "word": "thirteenth",
-    "phonetic": "",
+    "phonetic": "/ˌθɜː'tiːnθ/",
     "meaning": "num. 第十三；n.  十三分之一",
     "tag": "中考"
   },
   {
     "word": "thirtieth",
-    "phonetic": "",
+    "phonetic": "/'θɜːtɪɪθ/",
     "meaning": "num. 第三十；n.  三十分之一",
     "tag": "中考"
   },
@@ -10483,13 +10483,13 @@
   },
   {
     "word": "this",
-    "phonetic": "",
+    "phonetic": "/ðɪs/",
     "meaning": "pron. 这；这个；这里；adj. 这；本；这个；今；adv. 这样地；这么；n. (This)人名；(法)蒂斯",
     "tag": "中考"
   },
   {
     "word": "those",
-    "phonetic": "",
+    "phonetic": "/ðəʊz/",
     "meaning": "adj. 那些的；pron. 那些（that的复数）",
     "tag": "中考"
   },
@@ -10525,13 +10525,13 @@
   },
   {
     "word": "thrill",
-    "phonetic": "",
+    "phonetic": "/θrɪl/",
     "meaning": "n.  兴奋， 激动； 引起激动的事物； 震动， 颤抖",
     "tag": "中考"
   },
   {
     "word": "throat",
-    "phonetic": "",
+    "phonetic": "/θrəut/",
     "meaning": "n.  咽喉， 嗓子",
     "tag": "中考"
   },
@@ -10543,7 +10543,7 @@
   },
   {
     "word": "throw",
-    "phonetic": "",
+    "phonetic": "/θrəu/",
     "meaning": "v.  [threw-thrown] 投， 扔， 抛； 使突然陷入； 使困惑， 使吃惊",
     "tag": "中考"
   },
@@ -10603,13 +10603,13 @@
   },
   {
     "word": "to",
-    "phonetic": "",
+    "phonetic": "/tə;tu;tuː/",
     "meaning": "adv. 向前；（门等）关上；prep. 到；向；（表示时间、方向）朝…方向；n. (To)人名；(柬)多；(中)脱(普通话·威妥玛)",
     "tag": "中考"
   },
   {
     "word": "toast",
-    "phonetic": "",
+    "phonetic": "/təust/",
     "meaning": "v.  烘， 烤； 敬酒， 为…干杯；n. 烤面包，吐司；祝酒，祝酒词",
     "tag": "中考"
   },
@@ -10675,7 +10675,7 @@
   },
   {
     "word": "tooth",
-    "phonetic": "",
+    "phonetic": "/tuːθ/",
     "meaning": "n. 牙，牙齿",
     "tag": "中考"
   },
@@ -10705,7 +10705,7 @@
   },
   {
     "word": "topic",
-    "phonetic": "",
+    "phonetic": "/'tɒpɪk/",
     "meaning": "n.  题目， 话题； 主题",
     "tag": "中考"
   },
@@ -10723,7 +10723,7 @@
   },
   {
     "word": "tour",
-    "phonetic": "",
+    "phonetic": "/tuə(r)/",
     "meaning": "n&v.  旅行， 旅游",
     "tag": "中考"
   },
@@ -10735,13 +10735,13 @@
   },
   {
     "word": "toward",
-    "phonetic": "",
+    "phonetic": "/tə'wɔːd(z)/",
     "meaning": "prep.  向， 朝， 面对； 接近",
     "tag": "中考"
   },
   {
     "word": "towards",
-    "phonetic": "",
+    "phonetic": "/tə'wɔːd(z)/",
     "meaning": "prep.  向， 朝， 面对； 接近",
     "tag": "中考"
   },
@@ -10789,7 +10789,7 @@
   },
   {
     "word": "tragedy",
-    "phonetic": "",
+    "phonetic": "/'trædʒədi/",
     "meaning": "n.  惨事， 灾难； 悲剧",
     "tag": "中考"
   },
@@ -10807,25 +10807,25 @@
   },
   {
     "word": "translate",
-    "phonetic": "",
+    "phonetic": "/træns'leɪt; trɑːns-; -nz-/",
     "meaning": "v. 翻译；转化；解释；转变为；调动",
     "tag": "中考"
   },
   {
     "word": "transportation",
-    "phonetic": "",
+    "phonetic": "/ˌtrænspɔː'teɪʃn/",
     "meaning": "n.  运输， 运输系统； 运输工具",
     "tag": "中考"
   },
   {
     "word": "trash",
-    "phonetic": "",
+    "phonetic": "/træʃ/",
     "meaning": "n.  垃圾， 废物； 拙劣的文学作品； 没用",
     "tag": "中考"
   },
   {
     "word": "travel",
-    "phonetic": "",
+    "phonetic": "/'trævl/",
     "meaning": "v.  旅行； 行进； 被传送， 被传播； 走过， 驶过；n. 旅行，游历",
     "tag": "中考"
   },
@@ -10837,7 +10837,7 @@
   },
   {
     "word": "treat",
-    "phonetic": "",
+    "phonetic": "/triːt/",
     "meaning": "v. 对待，处理；治疗，医治；款待，招待；n.  款待， 招待",
     "tag": "中考"
   },
@@ -10909,25 +10909,25 @@
   },
   {
     "word": "turkey",
-    "phonetic": "",
+    "phonetic": "/'tɜːki/",
     "meaning": "n.  火鸡； [T-] 土耳其",
     "tag": "中考"
   },
   {
     "word": "turn",
-    "phonetic": "",
+    "phonetic": "/tɜːn/",
     "meaning": "v. 转动，使旋转；转弯；翻过来；兑换；n. 转弯；变化；(损害或有益于别人的)行为，举动，举止",
     "tag": "中考"
   },
   {
     "word": "turtle",
-    "phonetic": "",
+    "phonetic": "/'tɜːtl/",
     "meaning": "n.  海龟",
     "tag": "中考"
   },
   {
     "word": "tutor",
-    "phonetic": "",
+    "phonetic": "/'tjuːtə(r)/",
     "meaning": "v.  辅导；n. 导师；家庭教师",
     "tag": "中考"
   },
@@ -10963,7 +10963,7 @@
   },
   {
     "word": "twin",
-    "phonetic": "",
+    "phonetic": "/twɪn/",
     "meaning": "adj.  孪生的， 成双的；n. 孪生儿之一，双胞胎之一",
     "tag": "中考"
   },
@@ -10975,7 +10975,7 @@
   },
   {
     "word": "type",
-    "phonetic": "",
+    "phonetic": "/taɪp/",
     "meaning": "v.  打；n. 类型，种类；铅字",
     "tag": "中考"
   },
@@ -10993,7 +10993,7 @@
   },
   {
     "word": "unable",
-    "phonetic": "",
+    "phonetic": "/ʌn'eɪbl/",
     "meaning": "adj.  不能的， 不会的",
     "tag": "中考"
   },
@@ -11005,7 +11005,7 @@
   },
   {
     "word": "uncomfortable",
-    "phonetic": "",
+    "phonetic": "/ʌn'kʌmftəbl/",
     "meaning": "adj.  不舒服的； 不舒适的； 感到不安的， 不自在的",
     "tag": "中考"
   },
@@ -11023,49 +11023,49 @@
   },
   {
     "word": "understand",
-    "phonetic": "",
+    "phonetic": "/ˌʌndə'stænd/",
     "meaning": "v.  [understood-understood] 理解， 懂； 了解， 意识到； 认为， 以为",
     "tag": "中考"
   },
   {
     "word": "underwater",
-    "phonetic": "",
+    "phonetic": "/ˌʌndə'wɔːtə(r)/",
     "meaning": "adv.  在水下， 在水中；adj. 水下的；水下使用的；水下行动的",
     "tag": "中考"
   },
   {
     "word": "unfamiliar",
-    "phonetic": "",
+    "phonetic": "/ˌʌnfə'mɪliə(r)/",
     "meaning": "adj.  不熟悉的",
     "tag": "中考"
   },
   {
     "word": "unfriendly",
-    "phonetic": "",
+    "phonetic": "/ʌn'frendli/",
     "meaning": "adj.  不友好的， 冷漠的",
     "tag": "中考"
   },
   {
     "word": "unhappy",
-    "phonetic": "",
+    "phonetic": "/ʌn'hæpi/",
     "meaning": "adj.  不快乐的； 不幸的， 悲惨的",
     "tag": "中考"
   },
   {
     "word": "unhealthy",
-    "phonetic": "",
+    "phonetic": "/ʌn'helθi/",
     "meaning": "adj.  不健康的",
     "tag": "中考"
   },
   {
     "word": "uniform",
-    "phonetic": "",
+    "phonetic": "/'juːnɪfɔːm/",
     "meaning": "adj.  相同的， 一致的；n. 制服",
     "tag": "中考"
   },
   {
     "word": "unimportant",
-    "phonetic": "",
+    "phonetic": "/ˌʌnɪm'pɔːtnt/",
     "meaning": "adj.  不重要的， 琐碎的",
     "tag": "中考"
   },
@@ -11083,25 +11083,25 @@
   },
   {
     "word": "unless",
-    "phonetic": "",
+    "phonetic": "/ʌn'les/",
     "meaning": "conj. 除非，如果不；prep. 除…之外",
     "tag": "中考"
   },
   {
     "word": "unpleasant",
-    "phonetic": "",
+    "phonetic": "/ʌn'pleznt/",
     "meaning": "adj.  使人不愉快的， 厌恶的； 煞风景的； 不和的， 不客气的",
     "tag": "中考"
   },
   {
     "word": "until",
-    "phonetic": "",
+    "phonetic": "/ən'tɪl/",
     "meaning": "conj. 在…以前；直到…时；prep. 在…以前；到…为止",
     "tag": "中考"
   },
   {
     "word": "unusual",
-    "phonetic": "",
+    "phonetic": "/ʌn'juːʒuəl/",
     "meaning": "adj.  不平常的， 少有的； 独特的， 与众不同的",
     "tag": "中考"
   },
@@ -11113,13 +11113,13 @@
   },
   {
     "word": "upon",
-    "phonetic": "",
+    "phonetic": "/ə'pɒn/",
     "meaning": "prep.  在…之上",
     "tag": "中考"
   },
   {
     "word": "upset",
-    "phonetic": "",
+    "phonetic": "/ʌp'set/",
     "meaning": "adj.  心烦的， 苦恼的； 不适的； 心烦的， 苦恼的； 不适的；n. 困扰，麻烦；出乎意料的结局；困扰，麻烦；出乎意料的结局",
     "tag": "中考"
   },
@@ -11143,7 +11143,7 @@
   },
   {
     "word": "used",
-    "phonetic": "",
+    "phonetic": "/juːzd/",
     "meaning": "adj. 习惯的；二手的，使用过的；v. 用（use的过去式）；（used to）过去常做",
     "tag": "中考"
   },
@@ -11197,7 +11197,7 @@
   },
   {
     "word": "verb",
-    "phonetic": "",
+    "phonetic": "/vɜːb/",
     "meaning": "n.  动词",
     "tag": "中考"
   },
@@ -11221,7 +11221,7 @@
   },
   {
     "word": "view",
-    "phonetic": "",
+    "phonetic": "/vjuː/",
     "meaning": "v.  考虑， 认为； 观察， 看；n. 看法，观点；视野，眼界；景色，风景",
     "tag": "中考"
   },
@@ -11251,7 +11251,7 @@
   },
   {
     "word": "vocabulary",
-    "phonetic": "",
+    "phonetic": "/və'kæbjələri/",
     "meaning": "n.  词汇； 词汇量； 词汇表",
     "tag": "中考"
   },
@@ -11269,7 +11269,7 @@
   },
   {
     "word": "volunteer",
-    "phonetic": "",
+    "phonetic": "/ˌvɒlən'tɪə(r)/",
     "meaning": "v.  自愿；n. 志愿者，志愿兵",
     "tag": "中考"
   },
@@ -11281,13 +11281,13 @@
   },
   {
     "word": "waiter",
-    "phonetic": "",
+    "phonetic": "/'weɪtə(r)/",
     "meaning": "n.  侍者， 服务员",
     "tag": "中考"
   },
   {
     "word": "wake",
-    "phonetic": "",
+    "phonetic": "/weɪk/",
     "meaning": "v.  [woke-waken]　醒来， 唤醒； 激起， 唤起； 警觉， 振奋",
     "tag": "中考"
   },
@@ -11305,7 +11305,7 @@
   },
   {
     "word": "wallet",
-    "phonetic": "",
+    "phonetic": "/'wɒlɪt/",
     "meaning": "n.  皮夹子",
     "tag": "中考"
   },
@@ -11353,7 +11353,7 @@
   },
   {
     "word": "water",
-    "phonetic": "",
+    "phonetic": "/'wɔːtə/",
     "meaning": "n. 水；海水；雨水；海域，大片的水；v. 使湿；供以水；给…浇水",
     "tag": "中考"
   },
@@ -11365,7 +11365,7 @@
   },
   {
     "word": "wave",
-    "phonetic": "",
+    "phonetic": "/weɪv/",
     "meaning": "v.  挥手示意； 波动， 飘动； 高潮， 高涨；n. 波，波浪；挥动",
     "tag": "中考"
   },
@@ -11377,7 +11377,7 @@
   },
   {
     "word": "we",
-    "phonetic": "",
+    "phonetic": "/wiː/",
     "meaning": "pron. 我们（主格）；笔者，本人（作者或演讲人使用）；朕，寡人；n. (We)人名；(缅)韦",
     "tag": "中考"
   },
@@ -11395,7 +11395,7 @@
   },
   {
     "word": "wear",
-    "phonetic": "",
+    "phonetic": "/weə(r)/",
     "meaning": "v.  穿着， 戴着， 留； 面露， 面带， 呈现； 磨损， 用旧",
     "tag": "中考"
   },
@@ -11425,7 +11425,7 @@
   },
   {
     "word": "weekday",
-    "phonetic": "",
+    "phonetic": "/'wiːkdeɪ/",
     "meaning": "n. 平日，普通日；工作日",
     "tag": "中考"
   },
@@ -11455,7 +11455,7 @@
   },
   {
     "word": "well",
-    "phonetic": "",
+    "phonetic": "/wel/",
     "meaning": "adv.  好； 妥善地， 有利地； 令人满意地； 完全地； 充分地， 足够地； 很， 相当",
     "tag": "中考"
   },
@@ -11485,7 +11485,7 @@
   },
   {
     "word": "what",
-    "phonetic": "",
+    "phonetic": "/wɒt/",
     "meaning": "pron. 什么；多么；多少；adj. 什么；多么；何等；adv. 到什么程度，在哪一方面；int. 什么；多么",
     "tag": "中考"
   },
@@ -11509,31 +11509,31 @@
   },
   {
     "word": "when",
-    "phonetic": "",
+    "phonetic": "/wɛn/",
     "meaning": "conj. 考虑到；既然；当…时；在…时；如果；adv. 什么时候，何时；（用于时间的表达方式之后）在那时；其时；当时；pron. 那时；什么时侯；n. 时间，时候；日期；场合",
     "tag": "中考"
   },
   {
     "word": "whenever",
-    "phonetic": "",
+    "phonetic": "/wen'evə/",
     "meaning": "conj. 每当；无论何时；adv. 不论何时；随便什么时候",
     "tag": "中考"
   },
   {
     "word": "where",
-    "phonetic": "",
+    "phonetic": "/weə/",
     "meaning": "adv. 在哪里；pron. 哪里；conj. 在…的地方；n. 地点",
     "tag": "中考"
   },
   {
     "word": "whether",
-    "phonetic": "",
+    "phonetic": "/'weðə/",
     "meaning": "conj. 是否；不论；pron. 两个中的哪一个",
     "tag": "中考"
   },
   {
     "word": "which",
-    "phonetic": "",
+    "phonetic": "/wɪtʃ/",
     "meaning": "pron. 哪/那一个；哪/那一些；adj. 哪一个；哪一些",
     "tag": "中考"
   },
@@ -11551,7 +11551,7 @@
   },
   {
     "word": "who",
-    "phonetic": "",
+    "phonetic": "/huː; hʊ/",
     "meaning": "pron. 谁；什么人",
     "tag": "中考"
   },
@@ -11563,13 +11563,13 @@
   },
   {
     "word": "whom",
-    "phonetic": "",
+    "phonetic": "/huːm/",
     "meaning": "pron. 谁（who的宾格）",
     "tag": "中考"
   },
   {
     "word": "whose",
-    "phonetic": "",
+    "phonetic": "/huːz/",
     "meaning": "pron. 谁的（疑问代词）",
     "tag": "中考"
   },
@@ -11593,19 +11593,19 @@
   },
   {
     "word": "wild",
-    "phonetic": "",
+    "phonetic": "/waɪld/",
     "meaning": "adj.  野生的， 未驯化的； 荒凉的， 荒芜的； 狂热的， 疯狂的； 野蛮的，",
     "tag": "中考"
   },
   {
     "word": "will",
-    "phonetic": "",
+    "phonetic": "/wɪl/",
     "meaning": "modal verb. 将，会，要〔用于构成将来时〕；n. 意志，毅力，决心；v. 设法用意志力驱使〔某事发生〕",
     "tag": "中考"
   },
   {
     "word": "win",
-    "phonetic": "",
+    "phonetic": "/wɪn/",
     "meaning": "v. 〔在竞赛、游戏、选举等中〕获胜，赢；n. 〔尤指在体育比赛中的〕胜利，赢",
     "tag": "中考"
   },
@@ -11635,7 +11635,7 @@
   },
   {
     "word": "wing",
-    "phonetic": "",
+    "phonetic": "/wɪŋ/",
     "meaning": "n. 翼；翅膀；飞翔；派别；侧厅，耳房，厢房；v. 使飞；飞过；空运；增加…速度；装以翼",
     "tag": "中考"
   },
@@ -11665,25 +11665,25 @@
   },
   {
     "word": "with",
-    "phonetic": "",
+    "phonetic": "/wɪð/",
     "meaning": "prep. 用；随着；支持；和…在一起；n. (With)人名；(德、芬、丹、瑞典)维特",
     "tag": "中考"
   },
   {
     "word": "without",
-    "phonetic": "",
+    "phonetic": "/wɪˈðaʊt/",
     "meaning": "prep. 没有；超过；在…外面；adv. 户外；在外面；没有或不显示某事物；n. 外部；外面",
     "tag": "中考"
   },
   {
     "word": "wolf",
-    "phonetic": "",
+    "phonetic": "/wulf/",
     "meaning": "n.  狼； 残忍贪婪之人",
     "tag": "中考"
   },
   {
     "word": "woman",
-    "phonetic": "",
+    "phonetic": "/'wumən/",
     "meaning": "n. 成年女子，妇女",
     "tag": "中考"
   },
@@ -11695,7 +11695,7 @@
   },
   {
     "word": "wonderful",
-    "phonetic": "",
+    "phonetic": "/'wʌndəfʊl; -f(ə)l/",
     "meaning": "adj. 极好的，精彩的，绝妙的；奇妙的；美妙；胜；神妙",
     "tag": "中考"
   },
@@ -11713,7 +11713,7 @@
   },
   {
     "word": "work",
-    "phonetic": "",
+    "phonetic": "/wɜːk/",
     "meaning": "n. 工作；[物] 功；产品；操作；职业；行为；事业；工厂；著作；文学、音乐或艺术作品；v. 使工作；操作；经营；使缓慢前进",
     "tag": "中考"
   },
@@ -11725,13 +11725,13 @@
   },
   {
     "word": "world",
-    "phonetic": "",
+    "phonetic": "/wɜːld/",
     "meaning": "n. 世界；领域；世俗；全人类；物质生活",
     "tag": "中考"
   },
   {
     "word": "worldwide",
-    "phonetic": "",
+    "phonetic": "/'wɜːldwaɪd/",
     "meaning": "adv.  在世界各地， 在全世界；adj. 世界范围的，全世界的",
     "tag": "中考"
   },
@@ -11743,13 +11743,13 @@
   },
   {
     "word": "worse",
-    "phonetic": "",
+    "phonetic": "/wɜːs/",
     "meaning": "adj. 更坏的；更糟的；更差的；n. 更差[坏]的事物；adv. 更严重地；更厉害地",
     "tag": "中考"
   },
   {
     "word": "worst",
-    "phonetic": "",
+    "phonetic": "/wɜːst/",
     "meaning": "adv&adj.  最坏， 最差， 最糟",
     "tag": "中考"
   },
@@ -11779,25 +11779,25 @@
   },
   {
     "word": "writer",
-    "phonetic": "",
+    "phonetic": "/'raɪtə/",
     "meaning": "n.  作者， 作家",
     "tag": "中考"
   },
   {
     "word": "wrong",
-    "phonetic": "",
+    "phonetic": "/rɒŋ/",
     "meaning": "adv. 错误地；邪恶地，不正当地；n. 坏事；不公正；adj. 错误的；失常的；不适当的；v. 委屈；无理地对待；诽谤",
     "tag": "中考"
   },
   {
     "word": "x-ray",
-    "phonetic": "",
+    "phonetic": "/'eks reɪ/",
     "meaning": "adj.  X射线的， X光的",
     "tag": "中考"
   },
   {
     "word": "yang",
-    "phonetic": "",
+    "phonetic": "/jæŋ/",
     "meaning": "n.  阳",
     "tag": "中考"
   },
@@ -11809,19 +11809,19 @@
   },
   {
     "word": "yeah",
-    "phonetic": "",
+    "phonetic": "/jeə/",
     "meaning": "adv.  是",
     "tag": "中考"
   },
   {
     "word": "year",
-    "phonetic": "",
+    "phonetic": "/jɪə; jɜː/",
     "meaning": "n. 年；年度；历年；年纪；一年的期间；某年级的学生",
     "tag": "中考"
   },
   {
     "word": "yellow",
-    "phonetic": "",
+    "phonetic": "/'jeləʊ/",
     "meaning": "adj. 黄色的；黄皮肤的；n. 黄色；黄种人；黄色颜料；v. 使变黄或发黄",
     "tag": "中考"
   },
@@ -11851,19 +11851,19 @@
   },
   {
     "word": "yoghurt",
-    "phonetic": "",
+    "phonetic": "/'jɒgət/",
     "meaning": "n.  酸奶， 酵母乳",
     "tag": "中考"
   },
   {
     "word": "yogurt",
-    "phonetic": "",
+    "phonetic": "/'jɒgət/",
     "meaning": "n.  酸奶， 酵母乳",
     "tag": "中考"
   },
   {
     "word": "you",
-    "phonetic": "",
+    "phonetic": "/juː/",
     "meaning": "pron. 你；你们；n. (You)人名；(柬)尤；(东南亚国家华语)猷",
     "tag": "中考"
   },
@@ -11875,25 +11875,25 @@
   },
   {
     "word": "your",
-    "phonetic": "",
+    "phonetic": "/jɔː; jʊə/",
     "meaning": "pron. 你的，你们的",
     "tag": "中考"
   },
   {
     "word": "yours",
-    "phonetic": "",
+    "phonetic": "/jɔːz; jʊəz/",
     "meaning": "pron. 你（们）的东西；你的责任[义务]；你的家属；来信，尊函；adj. 你（们）的（东西）；信末署名前用语",
     "tag": "中考"
   },
   {
     "word": "yourself",
-    "phonetic": "",
+    "phonetic": "/jɔː'self; jʊə-; jə-/",
     "meaning": "pron. 你自己",
     "tag": "中考"
   },
   {
     "word": "yourselves",
-    "phonetic": "",
+    "phonetic": "/jɔː'selvz/",
     "meaning": "pron. 你们自己；你们本人（yourself的复数）",
     "tag": "中考"
   },
@@ -11911,7 +11911,7 @@
   },
   {
     "word": "zigzag",
-    "phonetic": "",
+    "phonetic": "/'zɪgzæg/",
     "meaning": "adj. “之”字形的；v.  弯弯曲曲行进；n. “之”字形；蜿蜒曲折",
     "tag": "中考"
   },
