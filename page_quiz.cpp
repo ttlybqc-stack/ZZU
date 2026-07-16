@@ -260,6 +260,8 @@ void PageQuiz::setupUI()
                         tagCountLabel->setText(QString("已选 %1 个").arg(checked));
                         selectAllBtn->setText("全选");
                     }
+                    // 同步更新内存中的选择状态
+                    syncSelectedTags();
                 });
             }
             cardLayout->addWidget(flowWidget);
@@ -274,6 +276,7 @@ void PageQuiz::setupUI()
                 for (auto *b : m_tagBtns) {
                     b->setChecked(!allChecked);
                 }
+                syncSelectedTags();
             });
 
             if (insertPos >= 0) {
@@ -333,10 +336,8 @@ void PageQuiz::refresh()
 
     // 返回开始页时恢复词库选择状态
     if (!m_tagBtns.isEmpty()) {
-        QSettings settings("zzU", "PageQuiz");
-        QStringList savedTags = settings.value("selectedTags").toStringList();
         for (auto *btn : m_tagBtns) {
-            btn->setChecked(savedTags.contains(btn->text()));
+            btn->setChecked(m_selectedTags.contains(btn->text()));
         }
     }
 
@@ -387,6 +388,20 @@ void PageQuiz::keyPressEvent(QKeyEvent *event)
     }
 
     QWidget::keyPressEvent(event);
+}
+
+// ================================================================================
+// 同步词库选中状态到内存变量 m_selectedTags
+// ================================================================================
+
+void PageQuiz::syncSelectedTags()
+{
+    m_selectedTags.clear();
+    for (const auto *btn : m_tagBtns) {
+        if (btn->isChecked()) {
+            m_selectedTags.append(btn->text());
+        }
+    }
 }
 
 // ================================================================================

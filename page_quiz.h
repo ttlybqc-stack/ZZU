@@ -169,6 +169,7 @@ private:
     QWidget *m_tagCard = nullptr;
     QVector<QPushButton*> m_tagBtns;
     QStringList m_selectedTags;        // 当前选中的词库标签
+    void syncSelectedTags();
 
     // 获取 API Key（用于 WordDetailDialog）
     QString m_apiKey;
