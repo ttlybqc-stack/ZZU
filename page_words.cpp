@@ -32,7 +32,7 @@ PageWords::PageWords(int userId, const QString &apiKey, QWidget *parent)
     m_wordsTable->setColumnWidth(0, 60);
     m_wordsTable->setColumnWidth(1, 140);
     m_wordsTable->setColumnWidth(2, 120);
-    m_wordsTable->setColumnWidth(3, 380);
+    m_wordsTable->horizontalHeader()->setSectionResizeMode(3, QHeaderView::Stretch);
     m_wordsTable->setColumnWidth(4, 100);
     m_wordsTable->horizontalHeader()->setStretchLastSection(false);
     m_wordsTable->setSelectionBehavior(QAbstractItemView::SelectRows);
