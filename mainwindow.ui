@@ -48,7 +48,7 @@
        </item>
        <item><widget class="QPushButton" name="navHomeBtn"><property name="text"><string>📊 首页概览</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item><widget class="QPushButton" name="navReviewBtn"><property name="text"><string>🔄 复习巩固</string></property><property name="checkable"><bool>true</bool></property></widget></item>
-       <item><widget class="QPushButton" name="navWordsBtn"><property name="text"><string>📒 生词本</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+       <item><widget class="QPushButton" name="navWordsBtn"><property name="text"><string>📒 收藏词书</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item><widget class="QPushButton" name="navImportBtn"><property name="text"><string>📥 导入导出</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item><widget class="QPushButton" name="navStatsBtn"><property name="text"><string>📈 学习统计</string></property><property name="checkable"><bool>true</bool></property></widget></item>
        <item><widget class="QPushButton" name="navDev1Btn"><property name="text"><string>📝 单词测试</string></property><property name="checkable"><bool>true</bool></property></widget></item>

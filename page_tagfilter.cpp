@@ -179,8 +179,16 @@ void PageTagFilter::onTableCellClicked(int row, int column)
     Q_UNUSED(column);
     QTableWidgetItem *idItem = m_table->item(row, 0);
     if (!idItem) return;
-    int id = idItem->text().toInt();
-    WordDetailDialog dlg(id, m_userId, m_apiKey, this);
+
+    // 构建当前页所有单词 ID 的列表，传入选中的位置
+    QVector<int> wordIds;
+    int rowCount = m_table->rowCount();
+    for (int i = 0; i < rowCount; ++i) {
+        QTableWidgetItem *item = m_table->item(i, 0);
+        if (item) wordIds.append(item->text().toInt());
+    }
+
+    WordDetailDialog dlg(wordIds, row, m_userId, m_apiKey, this);
     dlg.exec();
 }
 

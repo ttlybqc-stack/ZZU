@@ -7,106 +7,150 @@
 #include <QLabel>
 #include <QPushButton>
 #include <QProcess>
+#include <QShortcut>
 
 // ================================================================================
 // 构造函数
 // ================================================================================
 
-// 构造函数
-// 参数：
-//   wordId — 要显示的单词 ID（从数据库查询单词信息）
-//   userId — 当前登录用户 ID（用于学习记录和收藏）
-//   apiKey — 用户设置的 DeepSeek API Key（用于 AI 例句生成）
-//   parent — 父窗口指针
-WordDetailDialog::WordDetailDialog(int wordId, int userId, const QString &apiKey,
+// 构造函数（带导航列表）
+WordDetailDialog::WordDetailDialog(const QVector<int> &wordIds, int currentIndex,
+                                   int userId, const QString &apiKey,
                                    QWidget *parent)
-    : QDialog(parent), m_userId(userId), m_apiKey(apiKey), m_isFavorite(false)
+    : QDialog(parent)
+    , m_wordIds(wordIds)
+    , m_currentIndex(currentIndex)
+    , m_userId(userId)
+    , m_apiKey(apiKey)
+    , m_isFavorite(false)
+    , m_isKnown(false)
+    , m_aiService(nullptr)
 {
-    // 从数据库查询单词信息
+    // 确保当前索引有效
+    if (m_wordIds.isEmpty()) {
+        reject();
+        return;
+    }
+    if (m_currentIndex < 0) m_currentIndex = 0;
+    if (m_currentIndex >= m_wordIds.size()) m_currentIndex = m_wordIds.size() - 1;
+
+    // 加载当前单词
     WordManager wm;
-    if (!wm.getWordById(wordId, m_word)) {
-        // 单词不存在，直接关闭对话框
+    if (!wm.getWordById(m_wordIds[m_currentIndex], m_word)) {
         reject();
         return;
     }
 
-    // 查询当前单词是否已被用户收藏
+    // 查询状态
     UserManager um;
-    m_isFavorite = um.isFavorite(userId, wordId);
+    m_isFavorite = um.isFavorite(userId, m_wordIds[m_currentIndex]);
+    m_isKnown = um.isWordKnown(userId, m_wordIds[m_currentIndex]);
 
-    // 查询用户对该单词的学习状态（是否已标记认识/不认识）
-    m_isKnown = um.isWordKnown(userId, wordId);
-
-    // 设置 UI 和样式
+    // 设置 UI
     setupUI();
     applyStyle();
 
-    // 根据已有学习状态初始化按钮
+    // 初始化状态
     if (m_isKnown) {
         m_knownBtn->setText("已标记「认识」");
         m_knownBtn->setEnabled(false);
-    } else if (um.isWordUnknown(userId, wordId)) {
+    } else if (um.isWordUnknown(userId, m_wordIds[m_currentIndex])) {
         m_unknownBtn->setText("已标记「不认识」");
         m_unknownBtn->setEnabled(false);
     }
+    updateNavState();
+}
+
+// 构造函数（单个单词，无导航）
+WordDetailDialog::WordDetailDialog(int wordId, int userId, const QString &apiKey,
+                                   QWidget *parent)
+    : WordDetailDialog({wordId}, 0, userId, apiKey, parent)
+{
 }
 
 // ================================================================================
 // UI 设置
 // ================================================================================
 
-// 设置 UI 布局
-// 行为：创建所有控件并排列布局，绑定信号槽
 void WordDetailDialog::setupUI()
 {
-    // 设置弹窗标题和固定尺寸
     setWindowTitle("单词详情");
-    setFixedSize(640, 420);
+    setFixedSize(700, 420);
 
-    // 创建主布局
     QVBoxLayout *mainLayout = new QVBoxLayout(this);
     mainLayout->setContentsMargins(0, 0, 0, 0);
 
-    // 创建主卡片容器
     QWidget *detailCard = new QWidget(this);
-    detailCard->setObjectName("detailCard");  // 设置对象名用于样式表
+    detailCard->setObjectName("detailCard");
 
     QVBoxLayout *cardLayout = new QVBoxLayout(detailCard);
-    cardLayout->setContentsMargins(42, 34, 42, 28);  // 设置卡片内边距
-    cardLayout->setSpacing(14);                      // 设置控件间距
+    cardLayout->setContentsMargins(42, 16, 42, 28);
+    cardLayout->setSpacing(10);
+
+    // ---- 导航栏（顶部） ----
+    bool hasNav = m_wordIds.size() > 1;
+    QHBoxLayout *navLayout = new QHBoxLayout();
+    navLayout->setSpacing(8);
+
+    m_positionLabel = new QLabel(detailCard);
+    m_positionLabel->setObjectName("positionLabel");
+    m_positionLabel->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+
+    m_prevBtn = new QPushButton("← 上一个", detailCard);
+    m_prevBtn->setObjectName("navBtn");
+    m_prevBtn->setCursor(Qt::PointingHandCursor);
+    connect(m_prevBtn, &QPushButton::clicked, this, &WordDetailDialog::onPrevClicked);
+
+    m_nextBtn = new QPushButton("下一个 →", detailCard);
+    m_nextBtn->setObjectName("navBtn");
+    m_nextBtn->setCursor(Qt::PointingHandCursor);
+    connect(m_nextBtn, &QPushButton::clicked, this, &WordDetailDialog::onNextClicked);
+
+    navLayout->addWidget(m_positionLabel);
+    navLayout->addStretch();
+    navLayout->addWidget(m_prevBtn);
+    navLayout->addWidget(m_nextBtn);
+
+    if (!hasNav) {
+        m_prevBtn->setVisible(false);
+        m_nextBtn->setVisible(false);
+        m_positionLabel->setVisible(false);
+    }
+
+    // ---- 快捷键提示 ----
+    m_shortcutHint = new QLabel("← → 切换  |  Space 翻转  |  K 认识  |  U 不认识  |  Esc 关闭", detailCard);
+    m_shortcutHint->setObjectName("shortcutHint");
+    m_shortcutHint->setAlignment(Qt::AlignCenter);
+    if (!hasNav) m_shortcutHint->setVisible(false);
 
     // ---- 正面：单词大标题 ----
     m_wordTitleLabel = new QLabel(m_word.word, detailCard);
     m_wordTitleLabel->setObjectName("wordTitleLabel");
-    m_wordTitleLabel->setAlignment(Qt::AlignCenter);  // 居中显示
+    m_wordTitleLabel->setAlignment(Qt::AlignCenter);
 
     // ---- 音标按钮（点击朗读） ----
-    // 使用按钮显示音标，点击可朗读发音
     m_phoneticLabel = new QPushButton(
         QString("%1  %2")
-            .arg(QString::fromUtf8("\xF0\x9F\x94\x8A"))  // 喇叭图标
+            .arg(QString::fromUtf8("\xF0\x9F\x94\x8A"))
             .arg(m_word.phonetic.isEmpty() ? "暂无音标" : m_word.phonetic),
         detailCard);
     m_phoneticLabel->setObjectName("phoneticLabel");
-    m_phoneticLabel->setCursor(Qt::PointingHandCursor);  // 鼠标悬停显示手型
-    m_phoneticLabel->setToolTip("点击朗读单词发音");       // 提示文字
+    m_phoneticLabel->setCursor(Qt::PointingHandCursor);
+    m_phoneticLabel->setToolTip("点击朗读单词发音");
 
-    // 绑定朗读事件：使用 PowerShell 调用 Windows 语音合成 API
     connect(m_phoneticLabel, &QPushButton::clicked, this, [this]() {
         QString psCmd = QString(
-            "Add-Type -AssemblyName System.Speech; "           // 加载语音合成程序集
-            "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "  // 创建语音合成对象
-            "$word = '%1'; "                                    // 设置要朗读的单词
-            "if ($word -match '[\\u3040-\\u309F\\u30A0-\\u30FF]') { "  // 判断是否为日语
+            "Add-Type -AssemblyName System.Speech; "
+            "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+            "$word = '%1'; "
+            "if ($word -match '[\\u3040-\\u309F\\u30A0-\\u30FF]') { "
             "  $ja = $s.GetInstalledVoices() | Where-Object { "
-            "    $_.VoiceInfo.Culture.Name -like 'ja*' "       // 查找日语语音包
+            "    $_.VoiceInfo.Culture.Name -like 'ja*' "
             "  } | Select-Object -First 1; "
-            "  if ($ja) { $s.SelectVoice($ja.VoiceInfo.Name) } "  // 使用日语语音
+            "  if ($ja) { $s.SelectVoice($ja.VoiceInfo.Name) } "
             "}; "
-            "$s.Speak($word)")                                 // 开始朗读
+            "$s.Speak($word)")
             .arg(m_word.word);
-
-        // 启动 PowerShell 执行朗读命令（后台执行，不阻塞 UI）
         QProcess::startDetached("powershell", {"-Command", psCmd});
     });
 
@@ -119,71 +163,70 @@ void WordDetailDialog::setupUI()
     m_meaningTitleLabel = new QLabel("中文释义", detailCard);
     m_meaningTitleLabel->setObjectName("meaningTitleLabel");
     m_meaningTitleLabel->setAlignment(Qt::AlignCenter);
-    m_meaningTitleLabel->setVisible(false);  // 默认隐藏，翻转后显示
+    m_meaningTitleLabel->setVisible(false);
 
     // ---- 反面：释义正文（默认隐藏） ----
     m_meaningLabel = new QLabel(m_word.meaning, detailCard);
     m_meaningLabel->setObjectName("meaningCardLabel");
     m_meaningLabel->setAlignment(Qt::AlignCenter);
-    m_meaningLabel->setWordWrap(true);       // 自动换行
-    m_meaningLabel->setVisible(false);       // 默认隐藏，翻转后显示
+    m_meaningLabel->setWordWrap(true);
+    m_meaningLabel->setVisible(false);
 
     // ---- 反面：等级 + 编号信息（默认隐藏） ----
     m_meaningMetaLabel = new QLabel(
         QString("等级：%1    编号：%2")
-            .arg(m_word.tag.isEmpty() ? "暂无" : m_word.tag)  // 显示等级标签
-            .arg(m_word.id),                                  // 显示单词编号
+            .arg(m_word.tag.isEmpty() ? "暂无" : m_word.tag)
+            .arg(m_word.id),
         detailCard);
     m_meaningMetaLabel->setObjectName("meaningMetaLabel");
     m_meaningMetaLabel->setAlignment(Qt::AlignCenter);
-    m_meaningMetaLabel->setVisible(false);  // 默认隐藏，翻转后显示
+    m_meaningMetaLabel->setVisible(false);
 
     // ---- 翻转按钮 ----
-    m_flipBtn = new QPushButton("显示释义", detailCard);
+    m_flipBtn = new QPushButton("显示释义 (Space)", detailCard);
     m_flipBtn->setObjectName("flipBtn");
+    m_flipBtn->setToolTip("翻转卡片 (Space)");
     connect(m_flipBtn, &QPushButton::clicked, this, &WordDetailDialog::onFlipClicked);
 
     // ---- AI 例句区域 ----
     m_exampleLabel = new QLabel(detailCard);
     m_exampleLabel->setObjectName("exampleLabel");
     m_exampleLabel->setWordWrap(true);
-    m_exampleLabel->setVisible(false);  // 默认隐藏，生成例句后显示
+    m_exampleLabel->setVisible(false);
 
-    // 创建 AI 服务实例
     m_aiService = new AIService(this);
     m_exampleBtn = new QPushButton("AI 生成例句", detailCard);
     m_exampleBtn->setObjectName("exampleBtn");
 
-    // 绑定 AI 例句生成成功信号
     connect(m_aiService, &AIService::exampleReady, this, [this](const QString &example) {
-        m_exampleLabel->setText(example);      // 显示生成的例句
-        m_exampleLabel->setVisible(true);      // 显示例句标签
-        m_exampleLabel->setStyleSheet("");     // 清除错误样式
-        m_exampleBtn->setText("重新生成例句");   // 更新按钮文字（允许重新生成）
-        m_exampleBtn->setEnabled(true);        // 启用按钮（允许重新生成）
-        setFixedSize(640, 520);               // 增大弹窗尺寸以显示例句
+        m_exampleLabel->setText(example);
+        m_exampleLabel->setVisible(true);
+        m_exampleLabel->setStyleSheet("");
+        m_exampleBtn->setText("重新生成例句");
+        m_exampleBtn->setEnabled(true);
+        setFixedSize(700, 520);
     });
 
-    // 绑定 AI 例句生成失败信号
     connect(m_aiService, &AIService::errorOccurred, this, [this](const QString &message) {
-        m_exampleLabel->setText(QString("生成失败：%1").arg(message));  // 显示错误信息
-        m_exampleLabel->setStyleSheet("color: #dc2626;");               // 设置红色错误样式
-        m_exampleLabel->setVisible(true);                               // 显示错误信息
-        m_exampleBtn->setText("重新生成例句");                           // 更新按钮文字
-        m_exampleBtn->setEnabled(true);                                 // 启用按钮（允许重试）
-        setFixedSize(640, 520);                                         // 增大弹窗尺寸
+        m_exampleLabel->setText(QString("生成失败：%1").arg(message));
+        m_exampleLabel->setStyleSheet("color: #dc2626;");
+        m_exampleLabel->setVisible(true);
+        m_exampleBtn->setText("重新生成例句");
+        m_exampleBtn->setEnabled(true);
+        setFixedSize(700, 520);
     });
 
-    // 绑定例句按钮点击事件
     connect(m_exampleBtn, &QPushButton::clicked, this, &WordDetailDialog::onAiExampleClicked);
 
     // ---- 认识 / 不认识按钮 ----
-    m_knownBtn = new QPushButton("认识", detailCard);
+    m_knownBtn = new QPushButton("认识 (K)", detailCard);
     m_knownBtn->setObjectName("knownBtn");
+    m_knownBtn->setToolTip("标记为认识 (K)");
     connect(m_knownBtn, &QPushButton::clicked, this, &WordDetailDialog::onKnownClicked);
 
-    m_unknownBtn = new QPushButton("不认识", detailCard);
+    m_unknownBtn = new QPushButton("不认识 (U)", detailCard);
     m_unknownBtn->setObjectName("unknownBtn");
+    m_unknownBtn->setToolTip("标记为不认识 (U)");
     connect(m_unknownBtn, &QPushButton::clicked, this, &WordDetailDialog::onUnknownClicked);
 
     // ---- 收藏按钮 ----
@@ -192,305 +235,421 @@ void WordDetailDialog::setupUI()
     connect(m_favoriteBtn, &QPushButton::clicked, this, &WordDetailDialog::onFavoriteClicked);
 
     // ---- 关闭按钮 ----
-    QPushButton *closeBtn = new QPushButton("关闭", detailCard);
+    QPushButton *closeBtn = new QPushButton("关闭 (Esc)", detailCard);
     closeBtn->setObjectName("closeBtn");
-    connect(closeBtn, &QPushButton::clicked, this, &QDialog::accept);  // 点击关闭弹窗
+    closeBtn->setToolTip("关闭弹窗 (Esc)");
+    connect(closeBtn, &QPushButton::clicked, this, &QDialog::accept);
 
     // ---- 底部按钮布局 ----
     QHBoxLayout *buttonLayout = new QHBoxLayout();
-    buttonLayout->setSpacing(12);  // 按钮间距
-    buttonLayout->addStretch();    // 左侧空白
-
-    // 添加按钮到布局
-    buttonLayout->addWidget(m_knownBtn);      // 认识
-    buttonLayout->addWidget(m_unknownBtn);    // 不认识
-    buttonLayout->addWidget(m_favoriteBtn);   // 收藏
-    buttonLayout->addWidget(m_flipBtn);       // 翻转
-    buttonLayout->addWidget(m_exampleBtn);    // AI例句
-    buttonLayout->addWidget(closeBtn);        // 关闭
-
-    buttonLayout->addStretch();  // 右侧空白
+    buttonLayout->setSpacing(8);
+    buttonLayout->addStretch();
+    buttonLayout->addWidget(m_knownBtn);
+    buttonLayout->addWidget(m_unknownBtn);
+    buttonLayout->addWidget(m_favoriteBtn);
+    buttonLayout->addWidget(m_flipBtn);
+    buttonLayout->addWidget(m_exampleBtn);
+    buttonLayout->addWidget(closeBtn);
+    buttonLayout->addStretch();
 
     // ---- 组装布局 ----
-    cardLayout->addStretch();                // 顶部空白
-    cardLayout->addWidget(m_wordTitleLabel); // 单词标题
-    cardLayout->addWidget(m_phoneticLabel);  // 音标
-    cardLayout->addWidget(m_hintLabel);      // 提示文字
-    cardLayout->addWidget(m_meaningTitleLabel);  // 释义标题（默认隐藏）
-    cardLayout->addWidget(m_meaningLabel);       // 释义内容（默认隐藏）
-    cardLayout->addWidget(m_meaningMetaLabel);   // 等级/编号（默认隐藏）
-    cardLayout->addStretch();                // 中间空白
-    cardLayout->addWidget(m_exampleLabel);   // 例句区域（默认隐藏）
-    cardLayout->addLayout(buttonLayout);     // 底部按钮
+    cardLayout->addLayout(navLayout);
+    cardLayout->addWidget(m_shortcutHint);
+    cardLayout->addStretch();
+    cardLayout->addWidget(m_wordTitleLabel);
+    cardLayout->addWidget(m_phoneticLabel);
+    cardLayout->addWidget(m_hintLabel);
+    cardLayout->addWidget(m_meaningTitleLabel);
+    cardLayout->addWidget(m_meaningLabel);
+    cardLayout->addWidget(m_meaningMetaLabel);
+    cardLayout->addStretch();
+    cardLayout->addWidget(m_exampleLabel);
+    cardLayout->addLayout(buttonLayout);
 
-    // 将卡片添加到主布局
     mainLayout->addWidget(detailCard);
+
+    // ---- 键盘快捷键（QShortcut 不依赖焦点，不会被按钮拦截） ----
+    QShortcut *scLeft  = new QShortcut(QKeySequence(Qt::Key_Left),  this);
+    QShortcut *scRight = new QShortcut(QKeySequence(Qt::Key_Right), this);
+    QShortcut *scSpace = new QShortcut(QKeySequence(Qt::Key_Space), this);
+    QShortcut *scK     = new QShortcut(QKeySequence(Qt::Key_K),     this);
+    QShortcut *scU     = new QShortcut(QKeySequence(Qt::Key_U),     this);
+    QShortcut *scEsc   = new QShortcut(QKeySequence(Qt::Key_Escape),this);
+
+    connect(scLeft,  &QShortcut::activated, this, &WordDetailDialog::onPrevClicked);
+    connect(scRight, &QShortcut::activated, this, &WordDetailDialog::onNextClicked);
+    connect(scSpace, &QShortcut::activated, this, &WordDetailDialog::onFlipClicked);
+    connect(scEsc,   &QShortcut::activated, this, &QDialog::accept);
+
+    connect(scK, &QShortcut::activated, this, [this]() {
+        if (m_knownBtn->isEnabled()) onKnownClicked();
+    });
+    connect(scU, &QShortcut::activated, this, [this]() {
+        if (m_unknownBtn->isEnabled()) onUnknownClicked();
+    });
 }
 
 // ================================================================================
 // 样式设置
 // ================================================================================
 
-// 应用样式表
-// 行为：设置弹窗整体样式和各控件样式
 void WordDetailDialog::applyStyle()
 {
     setStyleSheet(R"(
-        /* 弹窗整体样式 */
         QDialog {
-            background-color: #dff0ff;  /* 浅蓝色背景 */
-            border: 2px solid #60a5fa;  /* 蓝色边框 */
-            border-radius: 12px;         /* 圆角 */
+            background-color: #dff0ff;
+            border: 2px solid #60a5fa;
+            border-radius: 12px;
         }
 
-        /* 单词标题（正面大标题） */
         QLabel#wordTitleLabel {
-            color: #2563eb;    /* 深蓝色文字 */
-            font-size: 56px;   /* 大号字体 */
-            font-weight: 700;  /* 粗体 */
+            color: #2563eb;
+            font-size: 56px;
+            font-weight: 700;
         }
 
-        /* 音标标签（按钮样式） */
         #phoneticLabel {
-            color: #2563eb;       /* 深蓝色文字 */
-            font-size: 15px;      /* 中等字体 */
-            font-weight: 600;     /* 粗体 */
-            background: transparent; /* 透明背景 */
-            border: none;         /* 无边框 */
-            padding: 4px 8px;     /* 内边距 */
+            color: #2563eb;
+            font-size: 15px;
+            font-weight: 600;
+            background: transparent;
+            border: none;
+            padding: 4px 8px;
         }
         #phoneticLabel:hover {
-            color: #1d4ed8;      /* 悬停变深 */
-            text-decoration: underline; /* 下划线 */
+            color: #1d4ed8;
+            text-decoration: underline;
         }
 
-        /* 提示信息标签 */
         QLabel#infoLabel {
-            color: #7c9cf4;    /* 淡蓝色文字 */
-            font-size: 14px;   /* 小号字体 */
-            font-weight: 600;  /* 粗体 */
-            line-height: 22px; /* 行高 */
+            color: #7c9cf4;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 22px;
         }
 
-        /* 释义内容标签 */
+        QLabel#shortcutHint {
+            color: #9ca3af;
+            font-size: 12px;
+        }
+
         QLabel#meaningCardLabel {
-            background-color: #f8fbff;  /* 极浅蓝色背景 */
-            color: #1f2937;             /* 深灰色文字 */
-            border: 1px solid #d7e8ff;  /* 浅蓝色边框 */
-            border-radius: 18px;        /* 大圆角 */
-            padding: 24px;              /* 内边距 */
-            font-size: 22px;            /* 大号字体 */
-            font-weight: 600;           /* 粗体 */
-            line-height: 32px;          /* 行高 */
+            background-color: #f8fbff;
+            color: #1f2937;
+            border: 1px solid #d7e8ff;
+            border-radius: 18px;
+            padding: 24px;
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 32px;
         }
 
-        /* 释义标题标签 */
         QLabel#meaningTitleLabel {
-            color: #2563eb;    /* 深蓝色文字 */
-            font-size: 18px;   /* 中号字体 */
-            font-weight: 700;  /* 粗体 */
+            color: #2563eb;
+            font-size: 18px;
+            font-weight: 700;
         }
 
-        /* 释义元信息标签（等级、编号） */
         QLabel#meaningMetaLabel {
-            color: #64748b;           /* 灰色文字 */
-            font-size: 13px;          /* 小号字体 */
-            font-weight: 600;         /* 粗体 */
-            background-color: #eef4ff; /* 浅蓝色背景 */
-            border: 1px solid #dbeafe; /* 浅蓝色边框 */
-            border-radius: 10px;      /* 圆角 */
-            padding: 8px 12px;        /* 内边距 */
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            background-color: #eef4ff;
+            border: 1px solid #dbeafe;
+            border-radius: 10px;
+            padding: 8px 12px;
         }
 
-        /* 例句标签 */
         QLabel#exampleLabel {
-            background-color: #ffffff;  /* 白色背景 */
-            color: #374151;             /* 深灰色文字 */
-            border: 1px solid #bfdbfe;  /* 浅蓝色边框 */
-            border-radius: 10px;        /* 圆角 */
-            padding: 12px;              /* 内边距 */
-            font-size: 13px;            /* 小号字体 */
-            line-height: 22px;          /* 行高 */
+            background-color: #ffffff;
+            color: #374151;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 13px;
+            line-height: 22px;
         }
 
-        /* 主卡片容器 */
         QWidget#detailCard {
-            background-color: #eaf6ff;  /* 浅蓝色背景 */
-            border: 1px solid #93c5fd;  /* 蓝色边框 */
-            border-radius: 14px;        /* 圆角 */
+            background-color: #eaf6ff;
+            border: 1px solid #93c5fd;
+            border-radius: 14px;
         }
 
-        /* 通用按钮样式 */
+        /* 位置指示器 */
+        QLabel#positionLabel {
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* 导航按钮 */
+        QPushButton#navBtn {
+            background-color: #e0e7ff;
+            color: #4338ca;
+            border: 1px solid #c7d2fe;
+            border-radius: 6px;
+            padding: 4px 14px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        QPushButton#navBtn:hover {
+            background-color: #c7d2fe;
+        }
+        QPushButton#navBtn:disabled {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+            border-color: #e2e8f0;
+        }
+
+        /* 通用按钮 */
         QPushButton {
-            background-color: #2563eb;  /* 深蓝色背景 */
-            color: #ffffff;             /* 白色文字 */
-            border: none;               /* 无边框 */
-            border-radius: 8px;         /* 圆角 */
-            padding: 8px 18px;          /* 内边距 */
-            font-size: 13px;            /* 小号字体 */
-            font-weight: 600;           /* 粗体 */
-        }
-        QPushButton:hover {
-            background-color: #1d4ed8;  /* 悬停变深 */
-        }
-
-        /* 翻转按钮 */
-        QPushButton#flipBtn {
-            background-color: #3b82f6;  /* 亮蓝色背景 */
+            background-color: #2563eb;
             color: #ffffff;
             border: none;
-            font-size: 14px;            /* 中等字体 */
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        QPushButton:hover {
+            background-color: #1d4ed8;
+        }
+
+        QPushButton#flipBtn {
+            background-color: #3b82f6;
+            color: #ffffff;
+            border: none;
+            font-size: 14px;
         }
         QPushButton#flipBtn:hover {
-            background-color: #2563eb;  /* 悬停变深 */
+            background-color: #2563eb;
         }
 
-        /* AI例句按钮 */
         QPushButton#exampleBtn {
-            background-color: #8b5cf6;  /* 紫色背景 */
+            background-color: #8b5cf6;
         }
         QPushButton#exampleBtn:hover {
-            background-color: #7c3aed;  /* 悬停变深 */
+            background-color: #7c3aed;
         }
 
-        /* 认识按钮 */
         QPushButton#knownBtn {
-            background-color: #22c55e;  /* 绿色背景 */
+            background-color: #22c55e;
             color: #ffffff;
         }
         QPushButton#knownBtn:hover {
-            background-color: #16a34a;  /* 悬停变深 */
+            background-color: #16a34a;
         }
         QPushButton#knownBtn:disabled {
-            background-color: #a7f3d0;  /* 禁用时浅绿色 */
-            color: #166534;             /* 禁用时深绿色文字 */
+            background-color: #a7f3d0;
+            color: #166534;
         }
 
-        /* 不认识按钮 */
         QPushButton#unknownBtn {
-            background-color: #f59e0b;  /* 橙色背景 */
+            background-color: #f59e0b;
             color: #ffffff;
         }
         QPushButton#unknownBtn:hover {
-            background-color: #d97706;  /* 悬停变深 */
+            background-color: #d97706;
         }
         QPushButton#unknownBtn:disabled {
-            background-color: #fde68a;  /* 禁用时浅橙色 */
-            color: #92400e;             /* 禁用时深橙色文字 */
+            background-color: #fde68a;
+            color: #92400e;
         }
 
-        /* 收藏按钮 */
         QPushButton#favoriteBtn {
-            background-color: #fbbf24;  /* 黄色背景 */
-            color: #78350f;             /* 棕色文字 */
+            background-color: #fbbf24;
+            color: #78350f;
         }
         QPushButton#favoriteBtn:hover {
-            background-color: #f59e0b;  /* 悬停变深 */
+            background-color: #f59e0b;
         }
 
-        /* 关闭按钮 */
         QPushButton#closeBtn {
-            background-color: #fff1f2;  /* 浅红色背景 */
-            color: #dc2626;             /* 红色文字 */
-            border: 1px solid #fecdd3;  /* 红色边框 */
+            background-color: #fff1f2;
+            color: #dc2626;
+            border: 1px solid #fecdd3;
         }
         QPushButton#closeBtn:hover {
-            background-color: #ffe4e6;  /* 悬停变深 */
+            background-color: #ffe4e6;
         }
     )");
+}
+
+// ================================================================================
+// 导航与状态管理
+// ================================================================================
+
+void WordDetailDialog::loadWord(int wordId)
+{
+    WordManager wm;
+    if (!wm.getWordById(wordId, m_word)) return;
+
+    UserManager um;
+
+    // 刷新文本内容
+    m_wordTitleLabel->setText(m_word.word);
+    m_phoneticLabel->setText(
+        QString("%1  %2")
+            .arg(QString::fromUtf8("\xF0\x9F\x94\x8A"))
+            .arg(m_word.phonetic.isEmpty() ? "暂无音标" : m_word.phonetic));
+    m_meaningLabel->setText(m_word.meaning);
+    m_meaningMetaLabel->setText(
+        QString("等级：%1    编号：%2")
+            .arg(m_word.tag.isEmpty() ? "暂无" : m_word.tag)
+            .arg(m_word.id));
+
+    // 刷新收藏状态
+    m_isFavorite = um.isFavorite(m_userId, wordId);
+    m_favoriteBtn->setText(m_isFavorite ? "已收藏" : "收藏");
+
+    // 刷新学习状态
+    m_isKnown = um.isWordKnown(m_userId, wordId);
+    if (m_isKnown) {
+        m_knownBtn->setText("已标记「认识」");
+        m_knownBtn->setEnabled(false);
+        m_unknownBtn->setText("不认识 (U)");
+        m_unknownBtn->setEnabled(true);
+    } else if (um.isWordUnknown(m_userId, wordId)) {
+        m_unknownBtn->setText("已标记「不认识」");
+        m_unknownBtn->setEnabled(false);
+        m_knownBtn->setText("认识 (K)");
+        m_knownBtn->setEnabled(true);
+    } else {
+        m_knownBtn->setText("认识 (K)");
+        m_knownBtn->setEnabled(true);
+        m_unknownBtn->setText("不认识 (U)");
+        m_unknownBtn->setEnabled(true);
+    }
+
+    // 隐藏例句（切换单词时重置）
+    m_exampleLabel->setVisible(false);
+    m_exampleLabel->setStyleSheet("");
+    m_exampleBtn->setText("AI 生成例句");
+    m_exampleBtn->setEnabled(true);
+
+    // 重置为正面
+    resetToFront();
+
+    // 更新导航状态
+    updateNavState();
+}
+
+void WordDetailDialog::navigateTo(int index)
+{
+    if (index < 0 || index >= m_wordIds.size()) return;
+    m_currentIndex = index;
+    loadWord(m_wordIds[index]);
+}
+
+void WordDetailDialog::updateNavState()
+{
+    if (m_wordIds.size() <= 1) return;
+
+    int pos = m_currentIndex + 1;
+    int total = m_wordIds.size();
+    m_positionLabel->setText(QString("第 %1 / %2 个").arg(pos).arg(total));
+    m_prevBtn->setEnabled(m_currentIndex > 0);
+    m_nextBtn->setEnabled(m_currentIndex < m_wordIds.size() - 1);
+}
+
+void WordDetailDialog::resetToFront()
+{
+    m_wordTitleLabel->setVisible(true);
+    m_phoneticLabel->setVisible(true);
+    m_hintLabel->setVisible(true);
+    m_meaningTitleLabel->setVisible(false);
+    m_meaningLabel->setVisible(false);
+    m_meaningMetaLabel->setVisible(false);
+    m_flipBtn->setText("显示释义 (Space)");
 }
 
 // ================================================================================
 // 事件处理
 // ================================================================================
 
-// 翻转卡片事件
-// 行为：切换卡片正反面，显示/隐藏释义区域
 void WordDetailDialog::onFlipClicked()
 {
-    // 获取当前释义显示状态（取反）
     bool showMeaning = !m_meaningLabel->isVisible();
 
-    // 切换正反面控件可见性
-    m_wordTitleLabel->setVisible(!showMeaning);    // 单词标题：正面显示，反面隐藏
-    m_phoneticLabel->setVisible(!showMeaning);     // 音标：正面显示，反面隐藏
-    m_hintLabel->setVisible(!showMeaning);         // 提示文字：正面显示，反面隐藏
-    m_meaningTitleLabel->setVisible(showMeaning);  // 释义标题：反面显示，正面隐藏
-    m_meaningLabel->setVisible(showMeaning);       // 释义内容：反面显示，正面隐藏
-    m_meaningMetaLabel->setVisible(showMeaning);   // 等级/编号：反面显示，正面隐藏
+    m_wordTitleLabel->setVisible(!showMeaning);
+    m_phoneticLabel->setVisible(!showMeaning);
+    m_hintLabel->setVisible(!showMeaning);
+    m_meaningTitleLabel->setVisible(showMeaning);
+    m_meaningLabel->setVisible(showMeaning);
+    m_meaningMetaLabel->setVisible(showMeaning);
 
-    // 更新翻转按钮文字
-    m_flipBtn->setText(showMeaning ? "显示单词" : "显示释义");
+    m_flipBtn->setText(showMeaning ? "显示单词 (Space)" : "显示释义 (Space)");
 }
 
-// AI 生成例句事件
-// 行为：调用 AIService 生成例句，显示加载状态
 void WordDetailDialog::onAiExampleClicked()
 {
-    // 显示加载状态
     m_exampleLabel->setText("AI 正在生成例句，请稍等...");
-    m_exampleLabel->setStyleSheet("");           // 清除之前的样式
-    m_exampleLabel->setVisible(true);            // 显示例句区域
-    m_exampleBtn->setText("生成中...");           // 更新按钮文字
-    m_exampleBtn->setEnabled(false);             // 禁用按钮防止重复点击
-    setFixedSize(640, 520);                     // 增大弹窗尺寸
+    m_exampleLabel->setStyleSheet("");
+    m_exampleLabel->setVisible(true);
+    m_exampleBtn->setText("生成中...");
+    m_exampleBtn->setEnabled(false);
+    setFixedSize(700, 520);
 
-    // 调用 AI 服务生成例句
     m_aiService->generateExample(m_word.word, m_word.meaning, m_apiKey);
 }
 
-// 标记"认识"事件
-// 行为：调用 UserManager 添加学习记录，标记为已掌握，清理不认识记录
 void WordDetailDialog::onKnownClicked()
 {
     UserManager um;
-    um.addStudyLog(m_userId, m_word.id, true);  // 添加学习记录（known=true）
-    um.removeUnknownRecord(m_userId, m_word.id); // 清理不认识记录
+    um.addStudyLog(m_userId, m_word.id, true);
+    um.removeUnknownRecord(m_userId, m_word.id);
 
-    // 更新按钮状态
-    m_knownBtn->setText("已标记「认识」");  // 更新按钮文字
-    m_knownBtn->setEnabled(false);          // 禁用按钮（防止重复标记）
-    m_unknownBtn->setText("不认识");         // 重置不认识按钮文字
-    m_unknownBtn->setEnabled(true);          // 启用不认识按钮（允许切换）
+    m_knownBtn->setText("已标记「认识」");
+    m_knownBtn->setEnabled(false);
+    m_unknownBtn->setText("不认识 (U)");
+    m_unknownBtn->setEnabled(true);
     m_isKnown = true;
 }
 
-// 标记"不认识"事件
-// 行为：调用 UserManager 添加学习记录，标记为未掌握，同时添加不认识记录
 void WordDetailDialog::onUnknownClicked()
 {
     UserManager um;
-    um.addStudyLog(m_userId, m_word.id, false);  // 添加学习记录（known=false）
-    um.addUnknownRecord(m_userId, m_word.id);    // 添加不认识记录
+    um.addStudyLog(m_userId, m_word.id, false);
+    um.addUnknownRecord(m_userId, m_word.id);
 
-    // 更新按钮状态
-    m_unknownBtn->setText("已标记「不认识」");  // 更新按钮文字
-    m_unknownBtn->setEnabled(false);            // 禁用按钮（防止重复标记）
-    m_knownBtn->setText("认识");                // 重置认识按钮文字
-    m_knownBtn->setEnabled(true);               // 启用认识按钮（允许切换）
+    m_unknownBtn->setText("已标记「不认识」");
+    m_unknownBtn->setEnabled(false);
+    m_knownBtn->setText("认识 (K)");
+    m_knownBtn->setEnabled(true);
     m_isKnown = false;
 }
 
-// 收藏/取消收藏事件
-// 行为：切换单词收藏状态，更新按钮文字
 void WordDetailDialog::onFavoriteClicked()
 {
     UserManager um;
     bool success;
 
     if (m_isFavorite) {
-        // 当前已收藏：取消收藏
         success = um.removeFavorite(m_userId, m_word.id);
         if (success) {
             m_isFavorite = false;
-            m_favoriteBtn->setText("收藏");  // 更新按钮文字为"收藏"
+            m_favoriteBtn->setText("收藏");
         }
     } else {
-        // 当前未收藏：添加收藏
         success = um.addFavorite(m_userId, m_word.id);
         if (success) {
             m_isFavorite = true;
-            m_favoriteBtn->setText("已收藏");  // 更新按钮文字为"已收藏"
+            m_favoriteBtn->setText("已收藏");
         }
+    }
+}
+
+void WordDetailDialog::onPrevClicked()
+{
+    if (m_currentIndex > 0) {
+        navigateTo(m_currentIndex - 1);
+    }
+}
+
+void WordDetailDialog::onNextClicked()
+{
+    if (m_currentIndex < m_wordIds.size() - 1) {
+        navigateTo(m_currentIndex + 1);
     }
 }

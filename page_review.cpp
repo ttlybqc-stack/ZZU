@@ -108,15 +108,19 @@ void PageReview::onReviewTableCellClicked(int row, int column)
     Q_UNUSED(column);
 
     QTableWidgetItem *idItem = ui->reviewTable->item(row, 0);
-    QTableWidgetItem *wordItem = ui->reviewTable->item(row, 1);
-    QTableWidgetItem *meaningItem = ui->reviewTable->item(row, 2);
 
-    if (!idItem || !wordItem || !meaningItem) {
+    if (!idItem) {
         return;
     }
 
-    int wordId = idItem->text().toInt();
+    // 构建当前列表中所有单词 ID 的列表，传入选中的位置
+    QVector<int> wordIds;
+    int rowCount = ui->reviewTable->rowCount();
+    for (int i = 0; i < rowCount; ++i) {
+        QTableWidgetItem *item = ui->reviewTable->item(i, 0);
+        if (item) wordIds.append(item->text().toInt());
+    }
 
-    WordDetailDialog *dialog = new WordDetailDialog(wordId, m_userId, QString(), this);
+    WordDetailDialog *dialog = new WordDetailDialog(wordIds, row, m_userId, QString(), this);
     dialog->exec();
 }
