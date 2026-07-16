@@ -49,6 +49,7 @@ private slots:
     void onToggleView();
     void onCardDoubleClicked(int wordId);
     void onResetPasswordClicked();
+    void onCategoryChanged(int index);
 
 private:
     void populateTable(const QVector<Word> &words);
@@ -58,8 +59,10 @@ private:
     void refreshStudyStats();
     void updateDateCard();
     void showWordDetail(int wordId);
+    void initCategoryCombo();
 
     Ui::PageHome *ui;
+    WordManager m_wm;        // 持久的 WordManager，保持标签状态
     int m_currentPage;
     int m_pageSize;
     QString m_searchKeyword;

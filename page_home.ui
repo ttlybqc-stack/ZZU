@@ -643,6 +643,43 @@ QPushButton:hover {
       <number>10</number>
      </property>
      <item>
+      <widget class="QLabel" name="categoryLabel">
+       <property name="text">
+        <string>词库：</string>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>40</width>
+         <height>0</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QComboBox" name="categoryCombo">
+       <property name="minimumSize">
+        <size>
+         <width>120</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">QComboBox {
+    padding: 4px 8px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 13px;
+}
+QComboBox:focus {
+    border-color: #3b82f6;
+}
+QComboBox:hover {
+    border-color: #3b82f6;
+}</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QLineEdit" name="searchEdit">
        <property name="placeholderText">
         <string>搜索英文单词或中文释义...</string>

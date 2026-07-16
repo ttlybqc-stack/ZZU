@@ -12,6 +12,30 @@
 #include <QDebug>
 
 // ============================================================================
+// ======================== 词库分类筛选 ======================================
+// ============================================================================
+
+void WordManager::setTag(const QString &tag)
+{
+    m_currentTag = tag;
+}
+
+QString WordManager::currentTag() const
+{
+    return m_currentTag;
+}
+
+QStringList WordManager::getDistinctTags()
+{
+    QStringList tags;
+    QSqlQuery query("SELECT DISTINCT tag FROM words WHERE tag IS NOT NULL AND tag != '' ORDER BY tag");
+    while (query.next()) {
+        tags << query.value(0).toString();
+    }
+    return tags;
+}
+
+// ============================================================================
 // ======================== 单词 CRUD 操作 ====================================
 // ============================================================================
 
@@ -245,8 +269,12 @@ QVector<Word> WordManager::searchWords(const QString &keyword)
 {
     QVector<Word> list;
     QSqlQuery query;
-    // 使用 LIKE 模糊匹配，同时搜索单词和释义
-    query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE word LIKE :keyword OR meaning LIKE :keyword");
+    if (m_currentTag.isEmpty()) {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE word LIKE :keyword OR meaning LIKE :keyword");
+    } else {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE (word LIKE :keyword OR meaning LIKE :keyword) AND tag = :tag");
+        query.bindValue(":tag", m_currentTag);
+    }
     query.bindValue(":keyword", "%" + keyword + "%");
     query.exec();
 
@@ -268,8 +296,16 @@ QVector<Word> WordManager::searchWords(const QString &keyword)
 // 返回值：数据库中单词的总数量
 int WordManager::getWordCount()
 {
+    if (m_currentTag.isEmpty()) {
+        QSqlQuery query;
+        query.exec("SELECT COUNT(*) FROM words");
+        if (query.next()) return query.value(0).toInt();
+        return 0;
+    }
     QSqlQuery query;
-    query.exec("SELECT COUNT(*) FROM words");
+    query.prepare("SELECT COUNT(*) FROM words WHERE tag = :tag");
+    query.bindValue(":tag", m_currentTag);
+    query.exec();
     if (query.next()) return query.value(0).toInt();
     return 0;
 }
@@ -311,7 +347,12 @@ QVector<Word> WordManager::getRandomWords(int count)
 {
     QVector<Word> list;
     QSqlQuery query;
-    query.prepare("SELECT id,word,phonetic,meaning,tag FROM words ORDER BY RANDOM() LIMIT :limit");
+    if (m_currentTag.isEmpty()) {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words ORDER BY RANDOM() LIMIT :limit");
+    } else {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE tag = :tag ORDER BY RANDOM() LIMIT :limit");
+        query.bindValue(":tag", m_currentTag);
+    }
     query.bindValue(":limit", count);
     query.exec();
 
@@ -333,9 +374,7 @@ QVector<Word> WordManager::getUnknownWords(int userId, int count)
 {
     QVector<Word> list;
     QSqlQuery query;
-    // 使用子查询：找 study_log 中每个 word_id 最新一条记录是 is_known=0 的单词
-    // 如果单词从未出现在 study_log 中，也视为不认识
-    query.prepare(
+    QString baseSql =
         "SELECT w.id, w.word, w.phonetic, w.meaning, w.tag FROM words w "
         "WHERE w.id NOT IN ("
         "  SELECT sl2.word_id FROM study_log sl2 "
@@ -343,10 +382,18 @@ QVector<Word> WordManager::getUnknownWords(int userId, int count)
         "  AND sl2.is_known = 1 "
         "  AND sl2.id = (SELECT MAX(sl3.id) FROM study_log sl3 "
         "                WHERE sl3.word_id = sl2.word_id AND sl3.user_id = :uid2)"
-        ") "
-        "ORDER BY RANDOM() LIMIT :limit");
+        ") ";
+    if (!m_currentTag.isEmpty()) {
+        baseSql += " AND w.tag = :tag ";
+    }
+    baseSql += " ORDER BY RANDOM() LIMIT :limit";
+
+    query.prepare(baseSql);
     query.bindValue(":uid1", userId);
     query.bindValue(":uid2", userId);
+    if (!m_currentTag.isEmpty()) {
+        query.bindValue(":tag", m_currentTag);
+    }
     query.bindValue(":limit", count);
     query.exec();
 
@@ -372,18 +419,28 @@ QVector<Word> WordManager::getRandomWordsExclude(int count, const QVector<int> &
     QSqlQuery query;
     // 构建排除条件
     QString sql = "SELECT id,word,phonetic,meaning,tag FROM words";
+    QStringList conditions;
     if (!excludeIds.isEmpty()) {
         QStringList placeholders;
         for (int i = 0; i < excludeIds.size(); ++i) {
             placeholders << QString(":ex%1").arg(i);
         }
-        sql += " WHERE id NOT IN (" + placeholders.join(",") + ")";
+        conditions << ("id NOT IN (" + placeholders.join(",") + ")");
+    }
+    if (!m_currentTag.isEmpty()) {
+        conditions << "tag = :tag";
+    }
+    if (!conditions.isEmpty()) {
+        sql += " WHERE " + conditions.join(" AND ");
     }
     sql += " ORDER BY RANDOM() LIMIT :limit";
 
     query.prepare(sql);
     for (int i = 0; i < excludeIds.size(); ++i) {
         query.bindValue(QString(":ex%1").arg(i), excludeIds[i]);
+    }
+    if (!m_currentTag.isEmpty()) {
+        query.bindValue(":tag", m_currentTag);
     }
     query.bindValue(":limit", count);
     query.exec();
@@ -406,7 +463,12 @@ QVector<Word> WordManager::getRandomWordsExclude(int count, const QVector<int> &
 int WordManager::getSearchCount(const QString &keyword)
 {
     QSqlQuery query;
-    query.prepare("SELECT COUNT(*) FROM words WHERE word LIKE :keyword OR meaning LIKE :keyword");
+    if (m_currentTag.isEmpty()) {
+        query.prepare("SELECT COUNT(*) FROM words WHERE word LIKE :keyword OR meaning LIKE :keyword");
+    } else {
+        query.prepare("SELECT COUNT(*) FROM words WHERE (word LIKE :keyword OR meaning LIKE :keyword) AND tag = :tag");
+        query.bindValue(":tag", m_currentTag);
+    }
     query.bindValue(":keyword", "%" + keyword + "%");
     query.exec();
     if (query.next()) return query.value(0).toInt();
@@ -422,8 +484,12 @@ QVector<Word> WordManager::getWordsPaged(int offset, int limit)
 {
     QVector<Word> list;
     QSqlQuery query;
-    // 使用 LIMIT 和 OFFSET 实现分页
-    query.prepare("SELECT id,word,phonetic,meaning,tag FROM words LIMIT :limit OFFSET :offset");
+    if (m_currentTag.isEmpty()) {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words LIMIT :limit OFFSET :offset");
+    } else {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE tag = :tag LIMIT :limit OFFSET :offset");
+        query.bindValue(":tag", m_currentTag);
+    }
     query.bindValue(":limit", limit);
     query.bindValue(":offset", offset);
     query.exec();
@@ -451,7 +517,12 @@ QVector<Word> WordManager::searchWordsPaged(const QString &keyword, int offset, 
 {
     QVector<Word> list;
     QSqlQuery query;
-    query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE word LIKE :keyword OR meaning LIKE :keyword LIMIT :limit OFFSET :offset");
+    if (m_currentTag.isEmpty()) {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE word LIKE :keyword OR meaning LIKE :keyword LIMIT :limit OFFSET :offset");
+    } else {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE (word LIKE :keyword OR meaning LIKE :keyword) AND tag = :tag LIMIT :limit OFFSET :offset");
+        query.bindValue(":tag", m_currentTag);
+    }
     query.bindValue(":keyword", "%" + keyword + "%");
     query.bindValue(":limit", limit);
     query.bindValue(":offset", offset);
@@ -501,7 +572,14 @@ bool WordManager::getWordById(int id, Word &word)
 QVector<Word> WordManager::getAllWords()
 {
     QVector<Word> words;
-    QSqlQuery query("SELECT id,word,phonetic,meaning,tag FROM words ORDER BY id");
+    QSqlQuery query;
+    if (m_currentTag.isEmpty()) {
+        query.exec("SELECT id,word,phonetic,meaning,tag FROM words ORDER BY id");
+    } else {
+        query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE tag = :tag ORDER BY id");
+        query.bindValue(":tag", m_currentTag);
+        query.exec();
+    }
 
     while (query.next()) {
         Word w;

@@ -94,6 +94,11 @@ PageHome::PageHome(int userId, const QString &userRole, const QString &apiKey, Q
 
     // ===== 刷新数据 =====
     refreshAll();
+
+    // ===== 词库分类下拉框 =====
+    initCategoryCombo();
+    connect(ui->categoryCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, &PageHome::onCategoryChanged);
 }
 
 PageHome::~PageHome()
@@ -153,17 +158,16 @@ void PageHome::populateTable(const QVector<Word> &words)
 
 void PageHome::refreshTable()
 {
-    WordManager wm;
     int total = 0;
     QVector<Word> page;
     int offset = (m_currentPage - 1) * m_pageSize;
 
     if (m_searchKeyword.isEmpty()) {
-        total = wm.getWordCount();
-        page  = wm.getWordsPaged(offset, m_pageSize);
+        total = m_wm.getWordCount();
+        page  = m_wm.getWordsPaged(offset, m_pageSize);
     } else {
-        total = wm.getSearchCount(m_searchKeyword);
-        page  = wm.searchWordsPaged(m_searchKeyword, offset, m_pageSize);
+        total = m_wm.getSearchCount(m_searchKeyword);
+        page  = m_wm.searchWordsPaged(m_searchKeyword, offset, m_pageSize);
     }
 
     int totalPages = qMax(1, (total + m_pageSize - 1) / m_pageSize);
@@ -194,16 +198,14 @@ void PageHome::refreshTable()
 
 void PageHome::refreshCheckinCount()
 {
-    WordManager wm;
-    int count = wm.getCheckinCount(m_userId);
+    int count = m_wm.getCheckinCount(m_userId);
     ui->checkinCountLabel->setText(QString("累计打卡：%1 天").arg(count));
 }
 
 void PageHome::refreshStudyStats()
 {
-    WordManager wm;
     UserManager um;
-    int todayCount = wm.getTodayStudyCount(m_userId);
+    int todayCount = m_wm.getTodayStudyCount(m_userId);
     int knownCount = um.getKnownCount(m_userId);
     ui->statStudyTodayValue->setText(QString("%1 个单词").arg(todayCount));
     ui->statKnownValue->setText(QString("%1 个单词").arg(knownCount));
@@ -259,8 +261,7 @@ void PageHome::onJumpToPage()
 
 void PageHome::onCheckInClicked()
 {
-    WordManager wm;
-    bool ok = wm.checkInToday(m_userId);
+    bool ok = m_wm.checkInToday(m_userId);
     if (ok) {
         QMessageBox::information(this, "提示", "打卡成功！");
     } else {
@@ -299,11 +300,10 @@ void PageHome::onImportWordsClicked()
     if (ret != QMessageBox::Yes) return;
 
     int count = -1;
-    WordManager wm;
     if (filePath.endsWith(".txt", Qt::CaseInsensitive)) {
-        count = wm.replaceWordsFromTxt(filePath);
+        count = m_wm.replaceWordsFromTxt(filePath);
     } else {
-        count = wm.replaceWordsFromJson(filePath);
+        count = m_wm.replaceWordsFromJson(filePath);
     }
 
     if (count < 0) {
@@ -314,6 +314,7 @@ void PageHome::onImportWordsClicked()
     m_searchKeyword.clear();
     m_currentPage = 1;
     ui->searchEdit->clear();
+    initCategoryCombo();  // 刷新词库下拉框
     refreshTable();
     QMessageBox::information(this, "导入成功", QString("已成功导入 %1 个单词。").arg(count));
 }
@@ -438,4 +439,30 @@ void PageHome::onResetPasswordClicked()
         }
     });
     dlg.exec();
+}
+
+void PageHome::initCategoryCombo()
+{
+    // 获取所有词库标签
+    QStringList tags = m_wm.getDistinctTags();
+
+    ui->categoryCombo->blockSignals(true);
+    ui->categoryCombo->clear();
+    ui->categoryCombo->addItem("全部词库", "");  // 空字符串表示不筛选
+    for (const QString &tag : tags) {
+        ui->categoryCombo->addItem(tag, tag);
+    }
+    ui->categoryCombo->blockSignals(false);
+}
+
+void PageHome::onCategoryChanged(int index)
+{
+    if (index < 0) return;
+    QString tag = ui->categoryCombo->itemData(index).toString();
+    m_wm.setTag(tag);
+    m_currentPage = 1;
+    refreshTable();
+
+    // 更新「当前词库」卡片显示
+    ui->statTotalWordsTitle->setText(tag.isEmpty() ? "全部词库" : "当前词库");
 }

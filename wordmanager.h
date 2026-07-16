@@ -17,7 +17,7 @@ class WordManager
 {
 public:
     // 默认构造函数
-    WordManager() = default;
+    WordManager() : m_currentTag(QString()) {}
 
     // ========== 单词 CRUD 操作 ==========
 
@@ -128,6 +128,15 @@ public:
     // 返回值：用户收藏的单词数量
     int getFavoriteCount(int userId);
 
+    // ========== 词库分类筛选 ==========
+
+    // 设置当前词库标签（为空表示全部单词）
+    void setTag(const QString &tag);
+    // 获取当前选中的标签
+    QString currentTag() const;
+    // 获取所有不同的标签（用于下拉框）
+    QStringList getDistinctTags();
+
     // ========== 测试功能 ==========
 
     // 从 words 表随机获取 count 个单词
@@ -148,6 +157,9 @@ public:
     //   excludeIds — 要排除的单词 ID 列表（如正确答案的 ID）
     // 返回值：随机单词列表
     QVector<Word> getRandomWordsExclude(int count, const QVector<int> &excludeIds);
+
+private:
+    QString m_currentTag;  // 当前词库分类标签（空=全部）
 };
 
 #endif // WORDMANAGER_H

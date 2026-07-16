@@ -8,6 +8,8 @@
 #include <QJsonDocument>
 #include <QJsonArray>
 #include <QJsonObject>
+#include <QDir>
+#include <QDirIterator>
 
 // 获取 DataBaseManager 单例实例
 // 使用 C++11 static 局部变量特性保证线程安全的单例实现
@@ -263,56 +265,84 @@ bool DataBaseManager::createTables()
 
     qDebug() << "数据表创建完成";
 
-    // ========== 自动导入默认词库 ==========
-    // 如果 words 表为空或单词数量少于100，自动导入 100.json 中的初始数据
+    // ========== 自动导入分类词库 ==========
+    // 如果 words 表为空或单词数量少于100，自动导入 word_banks 目录下所有 JSON 词库
     query.exec("SELECT COUNT(*) FROM words");
     if (query.next() && query.value(0).toInt() < 100) {
-        QString jsonPath = QCoreApplication::applicationDirPath() + "/100.json";
-        QFile file(jsonPath);
-        
-        if (!file.exists()) {
-            jsonPath = QCoreApplication::applicationDirPath() + "/../100.json";
-            file.setFileName(jsonPath);
+        // 先尝试程序同级目录下的 word_banks，再逐级向上查找
+        QString bankDir = QCoreApplication::applicationDirPath() + "/word_banks";
+        if (!QDir(bankDir).exists()) {
+            bankDir = QCoreApplication::applicationDirPath() + "/../word_banks";
         }
-        if (!file.exists()) {
-            jsonPath = QCoreApplication::applicationDirPath() + "/../../100.json";
-            file.setFileName(jsonPath);
+        if (!QDir(bankDir).exists()) {
+            bankDir = QCoreApplication::applicationDirPath() + "/../../word_banks";
         }
 
-        if (file.open(QIODevice::ReadOnly)) {
-            QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
-            file.close();
-
-            if (doc.isArray()) {
-                QSqlDatabase db = QSqlDatabase::database();
-                db.transaction();
-
-                // 先清空旧数据（避免 UNIQUE 约束冲突）
-                query.exec("DELETE FROM words");
-
-                int count = 0;
-                for (const QJsonValue &val : doc.array()) {
-                    QJsonObject obj = val.toObject();
-                    QString word = obj["word"].toString();
-                    QString phonetic = obj["phonetic"].toString();
-                    QString meaning = obj["meaning"].toString();
-                    QString tag = obj["tag"].toString();
-
-                    query.prepare("INSERT INTO words (word, phonetic, meaning, tag) VALUES (:word, :phonetic, :meaning, :tag)");
-                    query.bindValue(":word", word);
-                    query.bindValue(":phonetic", phonetic);
-                    query.bindValue(":meaning", meaning);
-                    query.bindValue(":tag", tag);
-                    if (query.exec()) {
-                        count++;
+        QDirIterator it(bankDir, {"*.json"}, QDir::Files);
+        if (!it.hasNext()) {
+            // 兜底：word_banks 不存在，尝试用 100.json
+            QString jsonPath = QCoreApplication::applicationDirPath() + "/100.json";
+            QFile fallbackFile(jsonPath);
+            if (!fallbackFile.exists()) {
+                jsonPath = QCoreApplication::applicationDirPath() + "/../100.json";
+                fallbackFile.setFileName(jsonPath);
+            }
+            if (!fallbackFile.exists()) {
+                jsonPath = QCoreApplication::applicationDirPath() + "/../../100.json";
+                fallbackFile.setFileName(jsonPath);
+            }
+            if (fallbackFile.open(QIODevice::ReadOnly)) {
+                QJsonDocument doc = QJsonDocument::fromJson(fallbackFile.readAll());
+                fallbackFile.close();
+                if (doc.isArray()) {
+                    QSqlDatabase db = QSqlDatabase::database();
+                    db.transaction();
+                    query.exec("DELETE FROM words");
+                    int count = 0;
+                    for (const QJsonValue &val : doc.array()) {
+                        QJsonObject obj = val.toObject();
+                        query.prepare("INSERT INTO words (word, phonetic, meaning, tag) VALUES (:w, :p, :m, :t)");
+                        query.bindValue(":w", obj["word"].toString());
+                        query.bindValue(":p", obj["phonetic"].toString());
+                        query.bindValue(":m", obj["meaning"].toString());
+                        query.bindValue(":t", obj["tag"].toString());
+                        if (query.exec()) count++;
                     }
+                    db.commit();
+                    qDebug() << "自动导入默认词库(100.json)成功，共" << count << "个单词";
                 }
-
-                db.commit();
-                qDebug() << "自动导入默认词库成功，共导入" << count << "个单词";
             }
         } else {
-            qDebug() << "无法打开默认词库文件：" << jsonPath;
+            QSqlDatabase db = QSqlDatabase::database();
+            db.transaction();
+            query.exec("DELETE FROM words");
+            int total = 0;
+            query.prepare("INSERT INTO words (word, phonetic, meaning, tag) VALUES (:w, :p, :m, :t)");
+            while (it.hasNext()) {
+                QString filePath = it.next();
+                QFile f(filePath);
+                if (!f.open(QIODevice::ReadOnly)) continue;
+                QJsonDocument doc = QJsonDocument::fromJson(f.readAll());
+                f.close();
+                if (!doc.isArray()) continue;
+                int fileCount = 0;
+                for (const QJsonValue &val : doc.array()) {
+                    QJsonObject obj = val.toObject();
+                    QString w = obj["word"].toString().trimmed();
+                    QString m = obj["meaning"].toString().trimmed();
+                    if (w.isEmpty() || m.isEmpty()) continue;
+                    query.bindValue(":w", w);
+                    query.bindValue(":p", obj["phonetic"].toString().trimmed());
+                    query.bindValue(":m", m);
+                    query.bindValue(":t", obj["tag"].toString().trimmed());
+                    if (query.exec()) {
+                        fileCount++;
+                    }
+                }
+                total += fileCount;
+            }
+            db.commit();
+            qDebug() << "自动导入分类词库成功，共" << total << "个单词";
         }
     }
 
