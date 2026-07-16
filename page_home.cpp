@@ -175,8 +175,10 @@ void PageHome::refreshTable()
     if (m_currentPage < 1)          m_currentPage = 1;
 
     if (m_viewMode == ViewMode::Table) {
+        m_currentPageWords = page;
         populateTable(page);
     } else {
+        m_currentPageWords = page;
         populateCards(page);
     }
 
@@ -273,10 +275,14 @@ void PageHome::onCheckInClicked()
 void PageHome::onTableCellClicked(int row, int column)
 {
     Q_UNUSED(column);
-    QTableWidgetItem *idItem = ui->tableWidget->item(row, 0);
-    if (!idItem) return;
-    int id = idItem->text().toInt();
-    WordDetailDialog dlg(id, m_userId, ui->apiKeyEdit->text(), this);
+
+    // 构建当前页所有单词 ID 列表
+    QVector<int> wordIds;
+    for (const Word &w : m_currentPageWords) {
+        wordIds.append(w.id);
+    }
+
+    WordDetailDialog dlg(wordIds, row, m_userId, ui->apiKeyEdit->text(), this);
     dlg.exec();
     refreshStudyStats();
 }
@@ -347,7 +353,17 @@ void PageHome::onToggleView()
 
 void PageHome::onCardDoubleClicked(int wordId)
 {
-    WordDetailDialog dlg(wordId, m_userId, ui->apiKeyEdit->text(), this);
+    // 构建当前页所有单词 ID 列表，找到当前单词的索引
+    QVector<int> wordIds;
+    int index = 0;
+    for (int i = 0; i < m_currentPageWords.size(); ++i) {
+        wordIds.append(m_currentPageWords[i].id);
+        if (m_currentPageWords[i].id == wordId) {
+            index = i;
+        }
+    }
+
+    WordDetailDialog dlg(wordIds, index, m_userId, ui->apiKeyEdit->text(), this);
     dlg.exec();
     refreshStudyStats();
 }

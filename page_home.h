@@ -62,7 +62,8 @@ private:
     void initCategoryCombo();
 
     Ui::PageHome *ui;
-    WordManager m_wm;        // 持久的 WordManager，保持标签状态
+    WordManager m_wm;            // 持久的 WordManager，保持标签状态
+    QVector<Word> m_currentPageWords;  // 当前页单词列表（用于弹窗导航）
     int m_currentPage;
     int m_pageSize;
     QString m_searchKeyword;
