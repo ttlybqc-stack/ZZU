@@ -3,6 +3,8 @@
 #include "wordmanager.h"
 #include "usermanager.h"
 #include <QVBoxLayout>
+#include <QSizePolicy>
+#include <QPainter>
 
 PageStats::PageStats(int userId, QWidget *parent)
     : QWidget(parent)
@@ -40,7 +42,9 @@ void PageStats::setupCharts()
     m_wordCountChart = new QChart();
     m_wordCountChart->setTitle("");
     m_wordCountChart->legend()->setVisible(true);
-    m_wordCountChart->legend()->setAlignment(Qt::AlignBottom);
+    m_wordCountChart->legend()->setAlignment(Qt::AlignRight);
+    m_wordCountChart->legend()->setBackgroundVisible(false);
+    m_wordCountChart->legend()->setShowToolTips(false);
 
     m_studySeries = new QLineSeries();
     m_studySeries->setName("学习");
@@ -59,14 +63,20 @@ void PageStats::setupCharts()
 
     m_wordCountXAxis = new QBarCategoryAxis();
     m_wordCountChart->addAxis(m_wordCountXAxis, Qt::AlignBottom);
-    m_wordCountXAxis->setLabelsAngle(-45);
+    m_wordCountXAxis->setLabelsAngle(0);
     QFont xAxisFont = m_wordCountXAxis->labelsFont();
-    xAxisFont.setPointSize(10);
+    xAxisFont.setPointSize(11);
     m_wordCountXAxis->setLabelsFont(xAxisFont);
 
     m_wordCountYAxis = new QValueAxis();
     m_wordCountYAxis->setLabelFormat("%d");
-    m_wordCountYAxis->setTitleText("单词数");
+    m_wordCountYAxis->setTitleText("单词");
+    QFont yAxisFont = m_wordCountYAxis->labelsFont();
+    yAxisFont.setPointSize(10);
+    m_wordCountYAxis->setLabelsFont(yAxisFont);
+    QFont yTitleFont = m_wordCountYAxis->titleFont();
+    yTitleFont.setPointSize(11);
+    m_wordCountYAxis->setTitleFont(yTitleFont);
     m_wordCountChart->addAxis(m_wordCountYAxis, Qt::AlignLeft);
 
     m_studySeries->attachAxis(m_wordCountXAxis);
@@ -77,6 +87,8 @@ void PageStats::setupCharts()
     m_wordCountChartView = new QChartView(m_wordCountChart);
     m_wordCountChartView->setRenderHint(QPainter::Antialiasing);
     m_wordCountChartView->setBackgroundBrush(QColor("#ffffff"));
+    m_wordCountChartView->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    m_wordCountChartView->setMinimumSize(QSize(0, 0));
 
     QVBoxLayout *wordCountLayout = new QVBoxLayout(ui->wordCountChartContainer);
     wordCountLayout->setContentsMargins(0, 0, 0, 0);
@@ -85,7 +97,9 @@ void PageStats::setupCharts()
     m_durationChart = new QChart();
     m_durationChart->setTitle("");
     m_durationChart->legend()->setVisible(true);
-    m_durationChart->legend()->setAlignment(Qt::AlignBottom);
+    m_durationChart->legend()->setAlignment(Qt::AlignRight);
+    m_durationChart->legend()->setBackgroundVisible(false);
+    m_durationChart->legend()->setShowToolTips(false);
 
     m_durationSeries = new QLineSeries();
     m_durationSeries->setName("学习时长");
@@ -97,14 +111,20 @@ void PageStats::setupCharts()
 
     m_durationXAxis = new QBarCategoryAxis();
     m_durationChart->addAxis(m_durationXAxis, Qt::AlignBottom);
-    m_durationXAxis->setLabelsAngle(-45);
+    m_durationXAxis->setLabelsAngle(0);
     QFont durationXAxisFont = m_durationXAxis->labelsFont();
-    durationXAxisFont.setPointSize(10);
+    durationXAxisFont.setPointSize(11);
     m_durationXAxis->setLabelsFont(durationXAxisFont);
 
     m_durationYAxis = new QValueAxis();
     m_durationYAxis->setLabelFormat("%d");
     m_durationYAxis->setTitleText("分钟");
+    QFont durationYAxisFont = m_durationYAxis->labelsFont();
+    durationYAxisFont.setPointSize(10);
+    m_durationYAxis->setLabelsFont(durationYAxisFont);
+    QFont durationYTitleFont = m_durationYAxis->titleFont();
+    durationYTitleFont.setPointSize(11);
+    m_durationYAxis->setTitleFont(durationYTitleFont);
     m_durationChart->addAxis(m_durationYAxis, Qt::AlignLeft);
 
     m_durationSeries->attachAxis(m_durationXAxis);
@@ -113,6 +133,8 @@ void PageStats::setupCharts()
     m_durationChartView = new QChartView(m_durationChart);
     m_durationChartView->setRenderHint(QPainter::Antialiasing);
     m_durationChartView->setBackgroundBrush(QColor("#ffffff"));
+    m_durationChartView->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    m_durationChartView->setMinimumSize(QSize(0, 0));
 
     QVBoxLayout *durationLayout = new QVBoxLayout(ui->durationChartContainer);
     durationLayout->setContentsMargins(0, 0, 0, 0);
@@ -183,15 +205,11 @@ void PageStats::updateWordCountChart(int days)
     m_wordCountXAxis->clear();
     m_wordCountXAxis->append(categories);
 
-    int maxCount = 0;
-    for (int i = 0; i < m_studySeries->count(); ++i) {
-        if (m_studySeries->at(i).y() > maxCount) maxCount = (int)m_studySeries->at(i).y();
+    if (days <= 7) {
+        m_wordCountYAxis->setRange(0, 50);
+    } else {
+        m_wordCountYAxis->setRange(0, 500);
     }
-    for (int i = 0; i < m_reviewSeries->count(); ++i) {
-        if (m_reviewSeries->at(i).y() > maxCount) maxCount = (int)m_reviewSeries->at(i).y();
-    }
-
-    m_wordCountYAxis->setRange(0, qMax(maxCount + 2, 5));
     m_wordCountChart->update();
 }
 
@@ -228,7 +246,7 @@ void PageStats::updateDurationChart(int days)
             }
 
             categories.append(label);
-            m_durationSeries->append(chunkIndex, durationSum / 60);
+            m_durationSeries->append(chunkIndex, durationSum / 3600);
             chunkIndex++;
         }
     }
@@ -236,13 +254,13 @@ void PageStats::updateDurationChart(int days)
     m_durationXAxis->clear();
     m_durationXAxis->append(categories);
 
-    int maxMinutes = 0;
-    for (int i = 0; i < m_durationSeries->count(); ++i) {
-        int minutes = (int)m_durationSeries->at(i).y();
-        if (minutes > maxMinutes) maxMinutes = minutes;
+    if (days <= 7) {
+        m_durationYAxis->setTitleText("分钟");
+        m_durationYAxis->setRange(0, 30);
+    } else {
+        m_durationYAxis->setTitleText("小时");
+        m_durationYAxis->setRange(0, 20);
     }
-
-    m_durationYAxis->setRange(0, qMax(maxMinutes + 5, 10));
     m_durationChart->update();
 }
 
