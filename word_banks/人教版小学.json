@@ -1,0 +1,4916 @@
+[
+  {
+    "word": "a few",
+    "phonetic": "",
+    "meaning": "一些",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "a.m.",
+    "phonetic": "eˈɛm",
+    "meaning": "上午",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "above",
+    "phonetic": "",
+    "meaning": "在⋯⋯上面",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "active",
+    "phonetic": "",
+    "meaning": "活跃的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "afraid",
+    "phonetic": "",
+    "meaning": "害怕",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "after",
+    "phonetic": "",
+    "meaning": "在⋯⋯之后",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ago",
+    "phonetic": "",
+    "meaning": "以前",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "alaska",
+    "phonetic": "",
+    "meaning": "阿拉斯加州",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "all",
+    "phonetic": "",
+    "meaning": "完全",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "also",
+    "phonetic": "",
+    "meaning": "还",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "always",
+    "phonetic": "",
+    "meaning": "总是",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "amazing",
+    "phonetic": "",
+    "meaning": "令人惊奇的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "american",
+    "phonetic": "",
+    "meaning": "美国的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "and",
+    "phonetic": "",
+    "meaning": "和",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "angry",
+    "phonetic": "",
+    "meaning": "生气的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "animal",
+    "phonetic": "",
+    "meaning": "动物",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ant",
+    "phonetic": "",
+    "meaning": "蚂蚁",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "any",
+    "phonetic": "",
+    "meaning": "任何的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "anything",
+    "phonetic": "",
+    "meaning": "任何事物",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "apple",
+    "phonetic": "",
+    "meaning": "苹果　",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "april",
+    "phonetic": "",
+    "meaning": "四月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "aren't",
+    "phonetic": "",
+    "meaning": "不是（= are not）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "arm",
+    "phonetic": "",
+    "meaning": "胳膊",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "art room",
+    "phonetic": "ɑrt rum",
+    "meaning": "美术教室",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ask",
+    "phonetic": "",
+    "meaning": "问",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "at",
+    "phonetic": "",
+    "meaning": "（接邮件地址）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ate",
+    "phonetic": "",
+    "meaning": "吃",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "attention",
+    "phonetic": "",
+    "meaning": "注意",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "august",
+    "phonetic": "",
+    "meaning": "八月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "aunt",
+    "phonetic": "",
+    "meaning": "阿姨",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "autumn",
+    "phonetic": "",
+    "meaning": "秋天",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "baby brother",
+    "phonetic": "",
+    "meaning": "小弟弟",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bad",
+    "phonetic": "",
+    "meaning": "邪恶的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "badminton",
+    "phonetic": "",
+    "meaning": "羽毛球运动",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bag",
+    "phonetic": "",
+    "meaning": "包",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ball",
+    "phonetic": "",
+    "meaning": "球",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bamboo",
+    "phonetic": "",
+    "meaning": "竹子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "banana",
+    "phonetic": "",
+    "meaning": "香蕉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "basket",
+    "phonetic": "",
+    "meaning": "篮子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "basketball",
+    "phonetic": "",
+    "meaning": "篮球",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bathroom",
+    "phonetic": "",
+    "meaning": "浴室",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "be careful",
+    "phonetic": "",
+    "meaning": "小心",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "beach",
+    "phonetic": "",
+    "meaning": "沙滩",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bear",
+    "phonetic": "",
+    "meaning": "熊",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "beautiful",
+    "phonetic": "",
+    "meaning": "美丽的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "because",
+    "phonetic": "",
+    "meaning": "因为",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "become",
+    "phonetic": "",
+    "meaning": "变成",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bed",
+    "phonetic": "",
+    "meaning": "床",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bedroom",
+    "phonetic": "",
+    "meaning": "卧室",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "beef",
+    "phonetic": "",
+    "meaning": "牛肉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "before",
+    "phonetic": "",
+    "meaning": "在⋯⋯之前",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "behind",
+    "phonetic": "",
+    "meaning": "在⋯⋯后面",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "beside",
+    "phonetic": "",
+    "meaning": "在旁边",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "best",
+    "phonetic": "",
+    "meaning": "最",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "better",
+    "phonetic": "",
+    "meaning": "更好的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "between",
+    "phonetic": "",
+    "meaning": "在⋯⋯中间",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "big",
+    "phonetic": "",
+    "meaning": "大的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bigger",
+    "phonetic": "",
+    "meaning": "更大的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bike",
+    "phonetic": "",
+    "meaning": "自行车",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bird",
+    "phonetic": "",
+    "meaning": "鸟",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "black",
+    "phonetic": "",
+    "meaning": "黑色；黑色的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "blackboard",
+    "phonetic": "",
+    "meaning": "黑板",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "blue",
+    "phonetic": "",
+    "meaning": "蓝色；蓝色的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "boat",
+    "phonetic": "",
+    "meaning": "小船",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "boating",
+    "phonetic": "",
+    "meaning": "划船",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "body",
+    "phonetic": "",
+    "meaning": "身体",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "book",
+    "phonetic": "",
+    "meaning": "书",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bookstore",
+    "phonetic": "",
+    "meaning": "书店",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "both",
+    "phonetic": "",
+    "meaning": "两个都",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bottle",
+    "phonetic": "",
+    "meaning": "瓶子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bought",
+    "phonetic": "",
+    "meaning": "买",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bowl",
+    "phonetic": "",
+    "meaning": "碗",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "box",
+    "phonetic": "",
+    "meaning": "盒；箱",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "boy",
+    "phonetic": "",
+    "meaning": "男孩, 儿子, 孩子气的人, 男仆",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bread",
+    "phonetic": "",
+    "meaning": "面包",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "breakfast",
+    "phonetic": "",
+    "meaning": "早餐",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "breath",
+    "phonetic": "",
+    "meaning": "呼吸",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bridge",
+    "phonetic": "",
+    "meaning": "桥",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "broken",
+    "phonetic": "",
+    "meaning": "破损的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "brother",
+    "phonetic": "",
+    "meaning": "兄；弟",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "brown",
+    "phonetic": "",
+    "meaning": "棕色；棕色的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "building",
+    "phonetic": "",
+    "meaning": "建筑",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bunny",
+    "phonetic": "",
+    "meaning": "兔子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "bus",
+    "phonetic": "",
+    "meaning": "公共汽车",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "businessman",
+    "phonetic": "",
+    "meaning": "商人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "busy",
+    "phonetic": "",
+    "meaning": "忙的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "but",
+    "phonetic": "",
+    "meaning": "但是",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "buy",
+    "phonetic": "",
+    "meaning": "买",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "by",
+    "phonetic": "",
+    "meaning": "在⋯⋯之前",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cake",
+    "phonetic": "",
+    "meaning": "蛋糕",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "camp",
+    "phonetic": "",
+    "meaning": "野营",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "canada",
+    "phonetic": "",
+    "meaning": "加拿大",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "canadian",
+    "phonetic": "",
+    "meaning": "加拿大的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "canberra",
+    "phonetic": "",
+    "meaning": "堪培拉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "candy",
+    "phonetic": "",
+    "meaning": "糖果",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cap",
+    "phonetic": "",
+    "meaning": "帽子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "car",
+    "phonetic": "",
+    "meaning": "小汽车",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "carrot",
+    "phonetic": "",
+    "meaning": "胡萝卜",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cartoon",
+    "phonetic": "",
+    "meaning": "漫画",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cat",
+    "phonetic": "",
+    "meaning": "猫",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cave",
+    "phonetic": "",
+    "meaning": "山洞",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "chair",
+    "phonetic": "",
+    "meaning": "椅子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "chase",
+    "phonetic": "",
+    "meaning": "追赶",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cheap",
+    "phonetic": "",
+    "meaning": "便宜的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cheetah",
+    "phonetic": "",
+    "meaning": "猎豹",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "chicken",
+    "phonetic": "",
+    "meaning": "鸡肉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "child",
+    "phonetic": "",
+    "meaning": "儿童",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "children",
+    "phonetic": "",
+    "meaning": "儿童",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "china",
+    "phonetic": "",
+    "meaning": "中国",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "chinese book",
+    "phonetic": "tʃaɪˈniz bʊk",
+    "meaning": "语文书",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "chocolate",
+    "phonetic": "",
+    "meaning": "巧克力",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "chopsticks",
+    "phonetic": "",
+    "meaning": "筷子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "christmas",
+    "phonetic": "",
+    "meaning": "圣诞节",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cinema",
+    "phonetic": "",
+    "meaning": "电影院",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "class",
+    "phonetic": "",
+    "meaning": "班级",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "classroom",
+    "phonetic": "",
+    "meaning": "教室",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "clean",
+    "phonetic": "",
+    "meaning": "打扫",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "clean my room",
+    "phonetic": "",
+    "meaning": "打扫我的房间",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cleaned",
+    "phonetic": "",
+    "meaning": "打扫",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "clever",
+    "phonetic": "",
+    "meaning": "聪明的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "climbing",
+    "phonetic": "",
+    "meaning": "攀登",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "clock",
+    "phonetic": "",
+    "meaning": "时钟",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "clothes",
+    "phonetic": "",
+    "meaning": "服装",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cloudy",
+    "phonetic": "",
+    "meaning": "多云的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "club",
+    "phonetic": "",
+    "meaning": "俱乐部",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "coach",
+    "phonetic": "",
+    "meaning": "教练",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "coat",
+    "phonetic": "",
+    "meaning": "大衣",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cold",
+    "phonetic": "",
+    "meaning": "冷的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "come on",
+    "phonetic": "",
+    "meaning": "加油",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "comic",
+    "phonetic": "",
+    "meaning": "滑稽的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "comic book",
+    "phonetic": "",
+    "meaning": "连环画",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "computer",
+    "phonetic": "",
+    "meaning": "计算机",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "computer room",
+    "phonetic": "",
+    "meaning": "计算机房",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "contest",
+    "phonetic": "",
+    "meaning": "比赛",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cook",
+    "phonetic": "",
+    "meaning": "厨师",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cooking",
+    "phonetic": "",
+    "meaning": "烹饪",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cool",
+    "phonetic": "",
+    "meaning": "凉的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "could",
+    "phonetic": "",
+    "meaning": "能",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "count",
+    "phonetic": "",
+    "meaning": "数数",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "count to ten",
+    "phonetic": "",
+    "meaning": "数到十",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "country",
+    "phonetic": "",
+    "meaning": "国家",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "countryside",
+    "phonetic": "",
+    "meaning": "乡村",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cousin",
+    "phonetic": "",
+    "meaning": "同辈表亲",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cow",
+    "phonetic": "",
+    "meaning": "牛",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "crayon",
+    "phonetic": "",
+    "meaning": "蜡笔",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "crossing",
+    "phonetic": "",
+    "meaning": "十字路口",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cute",
+    "phonetic": "",
+    "meaning": "可爱的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "cycling",
+    "phonetic": "",
+    "meaning": "骑自行车运动",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dad",
+    "phonetic": "",
+    "meaning": "（口语）爸爸；爹爹",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dance",
+    "phonetic": "",
+    "meaning": "跳舞",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dancing",
+    "phonetic": "",
+    "meaning": "跳舞",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "day",
+    "phonetic": "",
+    "meaning": "一天",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dear",
+    "phonetic": "",
+    "meaning": "亲爱的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "december",
+    "phonetic": "",
+    "meaning": "十二月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "deep",
+    "phonetic": "",
+    "meaning": "深的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "degree",
+    "phonetic": "",
+    "meaning": "度",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "delicious",
+    "phonetic": "",
+    "meaning": "美味的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "desk",
+    "phonetic": "",
+    "meaning": "书桌",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "diary",
+    "phonetic": "",
+    "meaning": "日记",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dictionary",
+    "phonetic": "",
+    "meaning": "词典",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "different",
+    "phonetic": "",
+    "meaning": "不同的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dining hall",
+    "phonetic": "",
+    "meaning": "饭厅",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dinner",
+    "phonetic": "",
+    "meaning": "正餐",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dinosaur",
+    "phonetic": "",
+    "meaning": "恐龙",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dirty",
+    "phonetic": "",
+    "meaning": "肮脏的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "do",
+    "phonetic": "",
+    "meaning": "做",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "do homework",
+    "phonetic": "",
+    "meaning": "做作业",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "do kung fu",
+    "phonetic": "",
+    "meaning": "练武术",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "do morning exercise",
+    "phonetic": "",
+    "meaning": "做早操",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "doctor",
+    "phonetic": "",
+    "meaning": "医生",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dog",
+    "phonetic": "",
+    "meaning": "狗",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "doing morning exercises",
+    "phonetic": "",
+    "meaning": "做早操",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dollar",
+    "phonetic": "",
+    "meaning": "元",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "door",
+    "phonetic": "",
+    "meaning": "门",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "down",
+    "phonetic": "",
+    "meaning": "减少",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "drank",
+    "phonetic": "",
+    "meaning": "喝",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "draw",
+    "phonetic": "",
+    "meaning": "画",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "draw cartoons",
+    "phonetic": "",
+    "meaning": "画漫画",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dream",
+    "phonetic": "",
+    "meaning": "梦",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "dress",
+    "phonetic": "",
+    "meaning": "连衣裙",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "drink",
+    "phonetic": "",
+    "meaning": "喝",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "drinking",
+    "phonetic": "",
+    "meaning": "喝",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "driver",
+    "phonetic": "",
+    "meaning": "司机",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "duck",
+    "phonetic": "",
+    "meaning": "鸭子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "each",
+    "phonetic": "",
+    "meaning": "每个",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "each other",
+    "phonetic": "",
+    "meaning": "相互",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ear",
+    "phonetic": "",
+    "meaning": "耳朵",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "early",
+    "phonetic": "",
+    "meaning": "早到的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "easter",
+    "phonetic": "",
+    "meaning": "复活节",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "easy",
+    "phonetic": "",
+    "meaning": "容易的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eat",
+    "phonetic": "",
+    "meaning": "吃",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eat breakfast",
+    "phonetic": "",
+    "meaning": "吃早饭",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eat dinner",
+    "phonetic": "",
+    "meaning": "吃晚饭",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eating",
+    "phonetic": "",
+    "meaning": "吃",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eating lunch",
+    "phonetic": "",
+    "meaning": "吃午饭",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "egg",
+    "phonetic": "",
+    "meaning": "蛋",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eight",
+    "phonetic": "",
+    "meaning": "八",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eighteen",
+    "phonetic": "",
+    "meaning": "十八",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eighty",
+    "phonetic": "",
+    "meaning": "八十",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "elephant",
+    "phonetic": "",
+    "meaning": "大象",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eleven",
+    "phonetic": "",
+    "meaning": "十一",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "else",
+    "phonetic": "",
+    "meaning": "另外",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "email",
+    "phonetic": "",
+    "meaning": "电子邮件",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "english book",
+    "phonetic": "",
+    "meaning": "英语书",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "english class",
+    "phonetic": "",
+    "meaning": "英语课",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "enjoy",
+    "phonetic": "",
+    "meaning": "享受⋯⋯的乐趣",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eraser",
+    "phonetic": "",
+    "meaning": "橡皮",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "evening",
+    "phonetic": "",
+    "meaning": "晚上",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "every",
+    "phonetic": "",
+    "meaning": "每一个",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "everyone",
+    "phonetic": "",
+    "meaning": "每人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "everywhere",
+    "phonetic": "",
+    "meaning": "处处",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "excited",
+    "phonetic": "",
+    "meaning": "兴奋地",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "exercise",
+    "phonetic": "",
+    "meaning": "活动",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "exhibition",
+    "phonetic": "",
+    "meaning": "展览",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "expensive",
+    "phonetic": "",
+    "meaning": "贵的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "eye",
+    "phonetic": "",
+    "meaning": "眼睛",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "face",
+    "phonetic": "",
+    "meaning": "脸",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "factory",
+    "phonetic": "",
+    "meaning": "工厂",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fall",
+    "phonetic": "",
+    "meaning": "落下",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "family",
+    "phonetic": "",
+    "meaning": "家；家庭",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fan",
+    "phonetic": "",
+    "meaning": "风扇",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "far",
+    "phonetic": "",
+    "meaning": "较远的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "farm",
+    "phonetic": "",
+    "meaning": "农场",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "farmer",
+    "phonetic": "",
+    "meaning": "农民",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fast",
+    "phonetic": "",
+    "meaning": "快的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "faster",
+    "phonetic": "",
+    "meaning": "更快的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fat",
+    "phonetic": "",
+    "meaning": "胖的；肥的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "father",
+    "phonetic": "",
+    "meaning": "父亲；爸爸",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "favourite",
+    "phonetic": "",
+    "meaning": "特别喜欢的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "feature",
+    "phonetic": "",
+    "meaning": "特点",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "february",
+    "phonetic": "",
+    "meaning": "二月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "feel",
+    "phonetic": "",
+    "meaning": "觉得",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fell",
+    "phonetic": "",
+    "meaning": "摔倒",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "felt",
+    "phonetic": "",
+    "meaning": "感觉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ferry",
+    "phonetic": "",
+    "meaning": "轮渡",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "few",
+    "phonetic": "",
+    "meaning": "不多",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fifteen",
+    "phonetic": "",
+    "meaning": "十五",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fifth",
+    "phonetic": "",
+    "meaning": "第五",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "film",
+    "phonetic": "",
+    "meaning": "电影",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "find",
+    "phonetic": "",
+    "meaning": "找到",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "finish",
+    "phonetic": "",
+    "meaning": "完成",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "first",
+    "phonetic": "",
+    "meaning": "第一",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "first floor",
+    "phonetic": "fɝ​st flɔr",
+    "meaning": "一楼（美）；二楼（英）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fish",
+    "phonetic": "",
+    "meaning": "钓鱼",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fisherman",
+    "phonetic": "",
+    "meaning": "渔民",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "five",
+    "phonetic": "",
+    "meaning": "五",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fixed",
+    "phonetic": "",
+    "meaning": "修理",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "floor",
+    "phonetic": "",
+    "meaning": "地板",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "flower",
+    "phonetic": "",
+    "meaning": "花",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fly",
+    "phonetic": "",
+    "meaning": "放（风筝）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "follow",
+    "phonetic": "",
+    "meaning": "跟着",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "food",
+    "phonetic": "",
+    "meaning": "食物",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fool",
+    "phonetic": "",
+    "meaning": "蠢人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "foot",
+    "phonetic": "",
+    "meaning": "脚",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "football player",
+    "phonetic": "",
+    "meaning": "足球运动员",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "forest",
+    "phonetic": "",
+    "meaning": "森林",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fork",
+    "phonetic": "",
+    "meaning": "餐叉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "forty",
+    "phonetic": "",
+    "meaning": "四十",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "four",
+    "phonetic": "",
+    "meaning": "四",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fourteen",
+    "phonetic": "",
+    "meaning": "十四",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fourth",
+    "phonetic": "",
+    "meaning": "第四",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fresh",
+    "phonetic": "",
+    "meaning": "新鲜的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "friday",
+    "phonetic": "",
+    "meaning": "星期五",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fridge",
+    "phonetic": "",
+    "meaning": "冰箱",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "friend",
+    "phonetic": "",
+    "meaning": "朋友，友人；支持者，同情者",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "friendly",
+    "phonetic": "",
+    "meaning": "友好的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "front",
+    "phonetic": "",
+    "meaning": "正面",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fruit",
+    "phonetic": "",
+    "meaning": "水果",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "funny",
+    "phonetic": "",
+    "meaning": "滑稽的；好笑的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "fur",
+    "phonetic": "",
+    "meaning": "动物皮毛",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "game",
+    "phonetic": "",
+    "meaning": "游戏",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "garden",
+    "phonetic": "",
+    "meaning": "花园",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "gave",
+    "phonetic": "",
+    "meaning": "提供",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "germany",
+    "phonetic": "",
+    "meaning": "德国",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "get",
+    "phonetic": "",
+    "meaning": "到达",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "get together",
+    "phonetic": "",
+    "meaning": "聚会",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "get up",
+    "phonetic": "",
+    "meaning": "起床",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "gift",
+    "phonetic": "",
+    "meaning": "礼物",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "giraffe",
+    "phonetic": "",
+    "meaning": "长颈鹿",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "girl",
+    "phonetic": "",
+    "meaning": "女孩, 少女, 女仆, (商店等的)女工作人员",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "glasses",
+    "phonetic": "",
+    "meaning": "眼镜",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "glove",
+    "phonetic": "",
+    "meaning": "手套",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go boating",
+    "phonetic": "",
+    "meaning": "去划船",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go cycling",
+    "phonetic": "",
+    "meaning": "去骑自行车",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go for a walk",
+    "phonetic": "",
+    "meaning": "散步",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go home",
+    "phonetic": "",
+    "meaning": "回家",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go on a picnic",
+    "phonetic": "",
+    "meaning": "去野餐",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go shopping",
+    "phonetic": "",
+    "meaning": "购物",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go swimming",
+    "phonetic": "",
+    "meaning": "去游泳",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go swimming.",
+    "phonetic": "",
+    "meaning": "去游泳",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go to bed",
+    "phonetic": "",
+    "meaning": "去睡觉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "go to school",
+    "phonetic": "",
+    "meaning": "上学",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "goal",
+    "phonetic": "",
+    "meaning": "射门",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "goat",
+    "phonetic": "",
+    "meaning": "山羊",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "good job",
+    "phonetic": "",
+    "meaning": "做得好",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "gps",
+    "phonetic": "",
+    "meaning": "全球（卫星）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "grandfather",
+    "phonetic": "",
+    "meaning": "（外）祖父",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "grandma",
+    "phonetic": "",
+    "meaning": "（口语）（外）祖母",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "grandmother",
+    "phonetic": "",
+    "meaning": "（外）祖母",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "grandpa",
+    "phonetic": "",
+    "meaning": "（口语）（外）祖父",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "grandparent",
+    "phonetic": "",
+    "meaning": "（外）祖父母",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "grape",
+    "phonetic": "",
+    "meaning": "葡萄",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "grass",
+    "phonetic": "",
+    "meaning": "草坪",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "green",
+    "phonetic": "",
+    "meaning": "绿色；绿色的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "green beans",
+    "phonetic": "",
+    "meaning": "豆角",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "gym",
+    "phonetic": "",
+    "meaning": "体育馆",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "had",
+    "phonetic": "",
+    "meaning": "得病（例如 had a cold 得了感冒）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "had a cold",
+    "phonetic": "",
+    "meaning": "感冒",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hair",
+    "phonetic": "",
+    "meaning": "头发",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "half",
+    "phonetic": "",
+    "meaning": "一半",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hall",
+    "phonetic": "",
+    "meaning": "大厅",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hamburger",
+    "phonetic": "",
+    "meaning": "汉堡包",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hand",
+    "phonetic": "",
+    "meaning": "手",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "happy",
+    "phonetic": "",
+    "meaning": "高兴的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hard-working",
+    "phonetic": "",
+    "meaning": "努力的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hat",
+    "phonetic": "",
+    "meaning": "帽子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "have a look",
+    "phonetic": "",
+    "meaning": "看一看",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "have...class",
+    "phonetic": "",
+    "meaning": "上⋯⋯课",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "having...class",
+    "phonetic": "",
+    "meaning": "上⋯⋯课",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "he",
+    "phonetic": "",
+    "meaning": "他；它（指雄性动物）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "head",
+    "phonetic": "",
+    "meaning": "头",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "head teacher",
+    "phonetic": "",
+    "meaning": "校长",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "healthy",
+    "phonetic": "",
+    "meaning": "健康的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "heavier",
+    "phonetic": "",
+    "meaning": "更重的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "helmet",
+    "phonetic": "",
+    "meaning": "头盔",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "help",
+    "phonetic": "",
+    "meaning": "帮助",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "help yourself",
+    "phonetic": "",
+    "meaning": "为（自己）取用",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "helpful",
+    "phonetic": "",
+    "meaning": "有用的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hen",
+    "phonetic": "",
+    "meaning": "母鸡",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "her",
+    "phonetic": "",
+    "meaning": "她的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hers",
+    "phonetic": "",
+    "meaning": "她的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "high",
+    "phonetic": "",
+    "meaning": "高的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hiking",
+    "phonetic": "",
+    "meaning": "远足",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hill",
+    "phonetic": "",
+    "meaning": "小山",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "him",
+    "phonetic": "",
+    "meaning": "他",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "his",
+    "phonetic": "",
+    "meaning": "他的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hobby",
+    "phonetic": "",
+    "meaning": "业余爱好",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "holiday",
+    "phonetic": "",
+    "meaning": "节日",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "homework",
+    "phonetic": "",
+    "meaning": "作业",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "horse",
+    "phonetic": "",
+    "meaning": "马",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hospital",
+    "phonetic": "",
+    "meaning": "医院",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hot",
+    "phonetic": "",
+    "meaning": "热的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hotel",
+    "phonetic": "",
+    "meaning": "旅馆",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "house",
+    "phonetic": "",
+    "meaning": "房子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "house.",
+    "phonetic": "",
+    "meaning": "房屋",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "how about...",
+    "phonetic": "",
+    "meaning": "怎么样？",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "how much",
+    "phonetic": "",
+    "meaning": "多少钱",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hurry up",
+    "phonetic": "",
+    "meaning": "快点",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "hurt",
+    "phonetic": "",
+    "meaning": "受伤",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ice cream",
+    "phonetic": "",
+    "meaning": "冰淇淋",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ice-skate",
+    "phonetic": "'aisskeit",
+    "meaning": "滑冰",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "idea",
+    "phonetic": "",
+    "meaning": "主意",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "if",
+    "phonetic": "",
+    "meaning": "如果",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ill",
+    "phonetic": "",
+    "meaning": "有病",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "in",
+    "phonetic": "",
+    "meaning": "在⋯⋯里",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "in front of",
+    "phonetic": "",
+    "meaning": "在⋯⋯前面",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "interesting",
+    "phonetic": "",
+    "meaning": "有趣的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "internet",
+    "phonetic": "",
+    "meaning": "互联网",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "island",
+    "phonetic": "",
+    "meaning": "岛",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "italian",
+    "phonetic": "",
+    "meaning": "意大利的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "its",
+    "phonetic": "",
+    "meaning": "它的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "jacket",
+    "phonetic": "",
+    "meaning": "夹克衫",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "january",
+    "phonetic": "",
+    "meaning": "一月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "jasmine",
+    "phonetic": "",
+    "meaning": "茉莉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "job",
+    "phonetic": "",
+    "meaning": "工作",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "join",
+    "phonetic": "",
+    "meaning": "加入",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "juice",
+    "phonetic": "",
+    "meaning": "果汁",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "july",
+    "phonetic": "",
+    "meaning": "七月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "jumping",
+    "phonetic": "",
+    "meaning": "跳",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "june",
+    "phonetic": "",
+    "meaning": "六月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "just",
+    "phonetic": "",
+    "meaning": "正好",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "just a minute",
+    "phonetic": "",
+    "meaning": "稍等一会儿",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "keep",
+    "phonetic": "",
+    "meaning": "保持",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "keep to the right",
+    "phonetic": "",
+    "meaning": "靠右",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "keep your desk clean",
+    "phonetic": "",
+    "meaning": "保持课桌干净",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "key",
+    "phonetic": "",
+    "meaning": "钥匙",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "kid",
+    "phonetic": "",
+    "meaning": "小孩",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "kilogram",
+    "phonetic": "",
+    "meaning": "千克",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "kind",
+    "phonetic": "",
+    "meaning": "体贴的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "kitchen",
+    "phonetic": "",
+    "meaning": "厨房",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "kite",
+    "phonetic": "",
+    "meaning": "风筝",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "kitten",
+    "phonetic": "",
+    "meaning": "小猫",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "knife",
+    "phonetic": "",
+    "meaning": "刀",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "know",
+    "phonetic": "",
+    "meaning": "知道",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "kung fu",
+    "phonetic": "",
+    "meaning": "功夫",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "labour day",
+    "phonetic": "",
+    "meaning": "劳动节",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "lake",
+    "phonetic": "",
+    "meaning": "湖",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "lamp",
+    "phonetic": "",
+    "meaning": "台灯",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "last",
+    "phonetic": "",
+    "meaning": "最近",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "late",
+    "phonetic": "",
+    "meaning": "晚",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "laughed",
+    "phonetic": "'lɑ:ft",
+    "meaning": "笑",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "leaf",
+    "phonetic": "",
+    "meaning": "叶子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "learn",
+    "phonetic": "",
+    "meaning": "学习",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "left",
+    "phonetic": "",
+    "meaning": "左",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "leg",
+    "phonetic": "",
+    "meaning": "腿",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "lesson",
+    "phonetic": "",
+    "meaning": "课",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "letter",
+    "phonetic": "",
+    "meaning": "信",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "library",
+    "phonetic": "",
+    "meaning": "图书馆",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "licked",
+    "phonetic": "",
+    "meaning": "舔",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "light",
+    "phonetic": "",
+    "meaning": "电灯",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "like",
+    "phonetic": "",
+    "meaning": "像⋯⋯那样",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "listening to music",
+    "phonetic": "",
+    "meaning": "听音乐",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "little",
+    "phonetic": "",
+    "meaning": "小的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "live",
+    "phonetic": "",
+    "meaning": "居住",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "living room",
+    "phonetic": "",
+    "meaning": "客厅",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "london",
+    "phonetic": "",
+    "meaning": "伦敦",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "long",
+    "phonetic": "",
+    "meaning": "长的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "longer",
+    "phonetic": "",
+    "meaning": "更长的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "look for",
+    "phonetic": "",
+    "meaning": "寻找",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "look up",
+    "phonetic": "",
+    "meaning": "查阅",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "lost",
+    "phonetic": "",
+    "meaning": "丢失",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "lot",
+    "phonetic": "",
+    "meaning": "大量",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "lots of",
+    "phonetic": "",
+    "meaning": "大量",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "loud",
+    "phonetic": "",
+    "meaning": "大声的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "love",
+    "phonetic": "",
+    "meaning": "爱你的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "lovely",
+    "phonetic": "",
+    "meaning": "可爱的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "lower",
+    "phonetic": "",
+    "meaning": "更低地",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "lunch",
+    "phonetic": "",
+    "meaning": "午饭",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "magazine",
+    "phonetic": "",
+    "meaning": "杂志",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "make a snowman",
+    "phonetic": "",
+    "meaning": "堆雪人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "man",
+    "phonetic": "",
+    "meaning": "男人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "map",
+    "phonetic": "",
+    "meaning": "地图",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "march",
+    "phonetic": "",
+    "meaning": "三月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "maths book",
+    "phonetic": "",
+    "meaning": "数学书",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "may",
+    "phonetic": "",
+    "meaning": "五月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "meet",
+    "phonetic": "",
+    "meaning": "集会",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "meter",
+    "phonetic": "",
+    "meaning": "米",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "metre",
+    "phonetic": "",
+    "meaning": "米",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mice",
+    "phonetic": "",
+    "meaning": "老鼠",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mid-autumn festival",
+    "phonetic": "'mɪd'ɔtəm ˈfɛstəvəl",
+    "meaning": "中秋节",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "milk",
+    "phonetic": "",
+    "meaning": "牛奶",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mine",
+    "phonetic": "",
+    "meaning": "我的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "monday",
+    "phonetic": "",
+    "meaning": "星期一",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "monkey",
+    "phonetic": "",
+    "meaning": "猴子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "moon",
+    "phonetic": "",
+    "meaning": "月亮",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mooncake",
+    "phonetic": "",
+    "meaning": "月饼",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "more",
+    "phonetic": "",
+    "meaning": "更多的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "moscow",
+    "phonetic": "",
+    "meaning": "莫斯科",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mother",
+    "phonetic": "",
+    "meaning": "母亲；妈妈",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mountain",
+    "phonetic": "",
+    "meaning": "山",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mouse",
+    "phonetic": "",
+    "meaning": "老鼠",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mouth",
+    "phonetic": "",
+    "meaning": "嘴",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "move",
+    "phonetic": "",
+    "meaning": "搬家",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mrs",
+    "phonetic": "",
+    "meaning": "夫人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ms",
+    "phonetic": "'ɛm 'ɛs; mɪz",
+    "meaning": "女士",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mud",
+    "phonetic": "",
+    "meaning": "泥",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mule",
+    "phonetic": "",
+    "meaning": "骡子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "mum",
+    "phonetic": "",
+    "meaning": "妈妈",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "munich",
+    "phonetic": "",
+    "meaning": "慕尼黑",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "museum",
+    "phonetic": "",
+    "meaning": "博物馆",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "music class",
+    "phonetic": "",
+    "meaning": "音乐课",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "music room",
+    "phonetic": "",
+    "meaning": "音乐教室",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "must",
+    "phonetic": "",
+    "meaning": "必须",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "national",
+    "phonetic": "",
+    "meaning": "国家的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "national day",
+    "phonetic": "",
+    "meaning": "国庆日",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "nature",
+    "phonetic": "",
+    "meaning": "自然界",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "near",
+    "phonetic": "",
+    "meaning": "距离近",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "need",
+    "phonetic": "",
+    "meaning": "需要",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "new",
+    "phonetic": "",
+    "meaning": "新的，新近的；新来的；不熟悉的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "new york",
+    "phonetic": "ˈnju: ˈjɔ:k",
+    "meaning": "纽约",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "next",
+    "phonetic": "",
+    "meaning": "下一个的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "next to",
+    "phonetic": "",
+    "meaning": "紧邻",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "next week",
+    "phonetic": "",
+    "meaning": "下周",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "nice",
+    "phonetic": "",
+    "meaning": "好的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "nine",
+    "phonetic": "",
+    "meaning": "九",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "nineteen",
+    "phonetic": "",
+    "meaning": "十九",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "no",
+    "phonetic": "",
+    "meaning": "不",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "no problem",
+    "phonetic": "",
+    "meaning": "没问题",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "noise",
+    "phonetic": "",
+    "meaning": "噪音",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "noodles",
+    "phonetic": "",
+    "meaning": "面条",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "nose",
+    "phonetic": "",
+    "meaning": "鼻子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "notebook",
+    "phonetic": "",
+    "meaning": "笔记本",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "nothing",
+    "phonetic": "",
+    "meaning": "没有什么",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "november",
+    "phonetic": "",
+    "meaning": "十一月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "now",
+    "phonetic": "",
+    "meaning": "现在",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "nurse",
+    "phonetic": "",
+    "meaning": "护士",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "o'clock",
+    "phonetic": "",
+    "meaning": "⋯⋯点钟",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "october",
+    "phonetic": "",
+    "meaning": "十月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "of course",
+    "phonetic": "",
+    "meaning": "当然",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "off",
+    "phonetic": "",
+    "meaning": "落下",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "often",
+    "phonetic": "",
+    "meaning": "时常",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ok",
+    "phonetic": "'əu'kei, ,əu'kei, 'əukei",
+    "meaning": "好；行",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "old",
+    "phonetic": "",
+    "meaning": "老的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "older",
+    "phonetic": "",
+    "meaning": "更年长的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "on",
+    "phonetic": "",
+    "meaning": "在⋯⋯上",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "on foot",
+    "phonetic": "",
+    "meaning": "步行",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "one",
+    "phonetic": "",
+    "meaning": "一",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "onion",
+    "phonetic": "",
+    "meaning": "洋葱",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "open",
+    "phonetic": "",
+    "meaning": "开着的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "or",
+    "phonetic": "",
+    "meaning": "或者",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "orange",
+    "phonetic": "",
+    "meaning": "橙子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "other",
+    "phonetic": "",
+    "meaning": "其他",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "our",
+    "phonetic": "",
+    "meaning": "我们的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ours",
+    "phonetic": "",
+    "meaning": "我们的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "outside",
+    "phonetic": "",
+    "meaning": "在户外",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "over",
+    "phonetic": "",
+    "meaning": "结束",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "p.m.",
+    "phonetic": "",
+    "meaning": "下午",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pack",
+    "phonetic": "",
+    "meaning": "收拾",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "paint",
+    "phonetic": "",
+    "meaning": "绘画",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "panda",
+    "phonetic": "",
+    "meaning": "大熊猫",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pants",
+    "phonetic": "",
+    "meaning": "裤子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "papa westray",
+    "phonetic": "",
+    "meaning": "帕帕韦斯特雷岛",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "parents",
+    "phonetic": "",
+    "meaning": "父母",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "park",
+    "phonetic": "",
+    "meaning": "公园",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "part",
+    "phonetic": "",
+    "meaning": "角色",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "party",
+    "phonetic": "",
+    "meaning": "聚会",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pass",
+    "phonetic": "",
+    "meaning": "给",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pay attention to",
+    "phonetic": "",
+    "meaning": "注意",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pe class",
+    "phonetic": "",
+    "meaning": "体育课",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pear",
+    "phonetic": "",
+    "meaning": "梨　",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pen",
+    "phonetic": "",
+    "meaning": "钢笔",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pen pal",
+    "phonetic": "",
+    "meaning": "笔友",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pencil",
+    "phonetic": "",
+    "meaning": "铅笔",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pencil box",
+    "phonetic": "",
+    "meaning": "铅笔盒",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "people",
+    "phonetic": "",
+    "meaning": "人们",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "phone",
+    "phonetic": "",
+    "meaning": "电话",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "photo",
+    "phonetic": "",
+    "meaning": "照片",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pick",
+    "phonetic": "",
+    "meaning": "摘",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pick apples",
+    "phonetic": "",
+    "meaning": "摘苹果",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "picnic",
+    "phonetic": "",
+    "meaning": "野餐",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "picture",
+    "phonetic": "",
+    "meaning": "图画",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pig",
+    "phonetic": "",
+    "meaning": "猪",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pilot",
+    "phonetic": "",
+    "meaning": "飞行员",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ping-pong",
+    "phonetic": "'piŋpɔŋ, -pɔ:ŋ",
+    "meaning": "乒乓球",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pink",
+    "phonetic": "",
+    "meaning": "粉色",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pizza",
+    "phonetic": "",
+    "meaning": "比萨饼",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "plane",
+    "phonetic": "",
+    "meaning": "飞机",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "plant",
+    "phonetic": "",
+    "meaning": "种植",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "plate",
+    "phonetic": "",
+    "meaning": "盘子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "play",
+    "phonetic": "",
+    "meaning": "戏剧",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "play basketball",
+    "phonetic": "",
+    "meaning": "打篮球",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "play football",
+    "phonetic": "ple 'fʊtbɔl",
+    "meaning": "踢足球",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "play ping-pong",
+    "phonetic": "",
+    "meaning": "打乒乓球",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "play sports",
+    "phonetic": "",
+    "meaning": "进行体育运动",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "play the pipa",
+    "phonetic": "",
+    "meaning": "弹琵琶",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "playground",
+    "phonetic": "",
+    "meaning": "操场",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "playing",
+    "phonetic": "",
+    "meaning": "玩",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "poem",
+    "phonetic": "",
+    "meaning": "诗",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "police officer",
+    "phonetic": "",
+    "meaning": "警察",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "polite",
+    "phonetic": "",
+    "meaning": "有礼貌的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "post card",
+    "phonetic": "",
+    "meaning": "明信片",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "post office",
+    "phonetic": "",
+    "meaning": "邮局",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "postman",
+    "phonetic": "",
+    "meaning": "邮递员",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "potato",
+    "phonetic": "",
+    "meaning": "马铃薯",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pretty",
+    "phonetic": "",
+    "meaning": "美丽的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "price",
+    "phonetic": "",
+    "meaning": "价格",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "problem",
+    "phonetic": "",
+    "meaning": "没问题",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pull",
+    "phonetic": "",
+    "meaning": "拉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "pupil",
+    "phonetic": "",
+    "meaning": "小学生",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "puppy",
+    "phonetic": "",
+    "meaning": "小狗",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "puzzle",
+    "phonetic": "",
+    "meaning": "谜",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "quickly",
+    "phonetic": "",
+    "meaning": "迅速地",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "quiet",
+    "phonetic": "",
+    "meaning": "安静的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "rabbit",
+    "phonetic": "",
+    "meaning": "兔",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "race",
+    "phonetic": "",
+    "meaning": "赛跑",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "rainy",
+    "phonetic": "",
+    "meaning": "阴雨的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "read",
+    "phonetic": "",
+    "meaning": "读",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "read books",
+    "phonetic": "",
+    "meaning": "看书",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "reading a book",
+    "phonetic": "",
+    "meaning": "看书",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ready",
+    "phonetic": "",
+    "meaning": "准备好",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "really",
+    "phonetic": "",
+    "meaning": "真的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "red",
+    "phonetic": "",
+    "meaning": "红色；红色的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "reporter",
+    "phonetic": "",
+    "meaning": "记者",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "restaurant",
+    "phonetic": "",
+    "meaning": "餐馆",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "rice",
+    "phonetic": "",
+    "meaning": "米饭",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "right",
+    "phonetic": "",
+    "meaning": "右",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "river",
+    "phonetic": "",
+    "meaning": "河",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "robot",
+    "phonetic": "",
+    "meaning": "机器人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "rode",
+    "phonetic": "",
+    "meaning": "骑",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "roll",
+    "phonetic": "",
+    "meaning": "滚动",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "rsvp",
+    "phonetic": "",
+    "meaning": "请赐复",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ruler",
+    "phonetic": "",
+    "meaning": "尺子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sad",
+    "phonetic": "",
+    "meaning": "难过的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "salad",
+    "phonetic": "",
+    "meaning": "沙拉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sale",
+    "phonetic": "",
+    "meaning": "特价销售",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sandwich",
+    "phonetic": "",
+    "meaning": "三明治",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "saturday",
+    "phonetic": "",
+    "meaning": "星期六",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "saw",
+    "phonetic": "",
+    "meaning": "看",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "say",
+    "phonetic": "",
+    "meaning": "说；讲",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "scarf",
+    "phonetic": "",
+    "meaning": "围巾",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "schedule",
+    "phonetic": "",
+    "meaning": "工作计划",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "school",
+    "phonetic": "",
+    "meaning": "学校",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "schoolbag",
+    "phonetic": "",
+    "meaning": "书包",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "science",
+    "phonetic": "",
+    "meaning": "科学",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "scientist",
+    "phonetic": "",
+    "meaning": "科学家",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "scotland",
+    "phonetic": "",
+    "meaning": "苏格兰",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sea",
+    "phonetic": "",
+    "meaning": "大海",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "season",
+    "phonetic": "",
+    "meaning": "季节",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "second",
+    "phonetic": "",
+    "meaning": "第二",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "second floor",
+    "phonetic": "",
+    "meaning": "二楼",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "secretary",
+    "phonetic": "",
+    "meaning": "秘书",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "see a doctor",
+    "phonetic": "",
+    "meaning": "看病",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "see a film",
+    "phonetic": "",
+    "meaning": "看电影",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "send",
+    "phonetic": "",
+    "meaning": "邮寄",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "september",
+    "phonetic": "",
+    "meaning": "九月",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "seven",
+    "phonetic": "",
+    "meaning": "七",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "seventeen",
+    "phonetic": "",
+    "meaning": "十七",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "shadow",
+    "phonetic": "",
+    "meaning": "影子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "shall",
+    "phonetic": "",
+    "meaning": "表示征求意见",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "share",
+    "phonetic": "",
+    "meaning": "分享",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "she",
+    "phonetic": "",
+    "meaning": "她；（指雌性动物）它",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sheep",
+    "phonetic": "",
+    "meaning": "绵羊",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ship",
+    "phonetic": "",
+    "meaning": "船",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "shirt",
+    "phonetic": "",
+    "meaning": "衬衫",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "shoe",
+    "phonetic": "",
+    "meaning": "鞋",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "shop",
+    "phonetic": "",
+    "meaning": "购物",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "short",
+    "phonetic": "",
+    "meaning": "矮的；短的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "shorter",
+    "phonetic": "'ʃɔ:tə",
+    "meaning": "更矮的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "shorts",
+    "phonetic": "",
+    "meaning": "短裤",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "should",
+    "phonetic": "",
+    "meaning": "应该",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "show",
+    "phonetic": "",
+    "meaning": "演出",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "shy",
+    "phonetic": "",
+    "meaning": "羞怯的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sing",
+    "phonetic": "",
+    "meaning": "唱",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sing english songs",
+    "phonetic": "",
+    "meaning": "唱英文歌曲",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "singapore",
+    "phonetic": "",
+    "meaning": "新加坡城",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sir",
+    "phonetic": "",
+    "meaning": "先生",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sister",
+    "phonetic": "",
+    "meaning": "姐；妹",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sit",
+    "phonetic": "",
+    "meaning": "坐",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "six",
+    "phonetic": "",
+    "meaning": "六",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sixteen",
+    "phonetic": "",
+    "meaning": "十六　",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "size",
+    "phonetic": "",
+    "meaning": "尺码",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "skirt",
+    "phonetic": "",
+    "meaning": "女裙",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sled",
+    "phonetic": "",
+    "meaning": "雪橇",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sleeping",
+    "phonetic": "",
+    "meaning": "睡觉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "slept",
+    "phonetic": "",
+    "meaning": "睡觉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "slow",
+    "phonetic": "",
+    "meaning": "慢的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "slow down",
+    "phonetic": "",
+    "meaning": "慢下来",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "small",
+    "phonetic": "",
+    "meaning": "小的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "smaller",
+    "phonetic": "",
+    "meaning": "更小的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "smarter",
+    "phonetic": "",
+    "meaning": "更聪明的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "snow",
+    "phonetic": "",
+    "meaning": "雪",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "snowman",
+    "phonetic": "",
+    "meaning": "雪人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "snowy",
+    "phonetic": "",
+    "meaning": "下雪的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "so",
+    "phonetic": "",
+    "meaning": "这么；那么",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "so much",
+    "phonetic": "",
+    "meaning": "非常地",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sock",
+    "phonetic": "",
+    "meaning": "短袜",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sofa",
+    "phonetic": "",
+    "meaning": "长沙发",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sometimes",
+    "phonetic": "",
+    "meaning": "有时",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "song",
+    "phonetic": "",
+    "meaning": "歌曲",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sound",
+    "phonetic": "",
+    "meaning": "听起来好像",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "soup",
+    "phonetic": "",
+    "meaning": "汤",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "space",
+    "phonetic": "",
+    "meaning": "太空",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "spain",
+    "phonetic": "",
+    "meaning": "西班牙",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "spanish",
+    "phonetic": "",
+    "meaning": "西班牙的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "speak",
+    "phonetic": "",
+    "meaning": "会说",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "speak english",
+    "phonetic": "",
+    "meaning": "说英语",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "special",
+    "phonetic": "",
+    "meaning": "特殊的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "spoon",
+    "phonetic": "",
+    "meaning": "匙,勺子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sport",
+    "phonetic": "",
+    "meaning": "体育运动",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sports meet",
+    "phonetic": "",
+    "meaning": "运动会",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "spring",
+    "phonetic": "",
+    "meaning": "春天",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "star",
+    "phonetic": "",
+    "meaning": "星",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "start",
+    "phonetic": "",
+    "meaning": "开始",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "stay",
+    "phonetic": "",
+    "meaning": "暂住",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "stayed",
+    "phonetic": "",
+    "meaning": "待",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "still",
+    "phonetic": "",
+    "meaning": "仍然",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "stop",
+    "phonetic": "",
+    "meaning": "停下",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "storybook",
+    "phonetic": "",
+    "meaning": "故事书",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "straight",
+    "phonetic": "",
+    "meaning": "笔直的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "strawberry",
+    "phonetic": "",
+    "meaning": "草莓　",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "street",
+    "phonetic": "",
+    "meaning": "大街",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "strict",
+    "phonetic": "",
+    "meaning": "严厉的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "strong",
+    "phonetic": "",
+    "meaning": "强壮的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "stronger",
+    "phonetic": "",
+    "meaning": "更强壮的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "stuck",
+    "phonetic": "",
+    "meaning": "陷住",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "student",
+    "phonetic": "",
+    "meaning": "学生, 学者",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "studies",
+    "phonetic": "",
+    "meaning": "学习",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "study",
+    "phonetic": "",
+    "meaning": "书房",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "subway",
+    "phonetic": "",
+    "meaning": "地铁",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "summer",
+    "phonetic": "",
+    "meaning": "夏天",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sunday",
+    "phonetic": "",
+    "meaning": "星期日",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sunglasses",
+    "phonetic": "",
+    "meaning": "太阳镜",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sunny",
+    "phonetic": "",
+    "meaning": "阳光充足的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "supermarket",
+    "phonetic": "",
+    "meaning": "超市",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sure",
+    "phonetic": "",
+    "meaning": "当然",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sushi",
+    "phonetic": "",
+    "meaning": "寿司",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sweater",
+    "phonetic": "",
+    "meaning": "毛衣",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sweet",
+    "phonetic": "",
+    "meaning": "甜的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "swim",
+    "phonetic": "",
+    "meaning": "游泳",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "sydney",
+    "phonetic": "",
+    "meaning": "悉尼",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "table",
+    "phonetic": "",
+    "meaning": "桌子",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tail",
+    "phonetic": "",
+    "meaning": "尾巴",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "take",
+    "phonetic": "",
+    "meaning": "上（课）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "take a dancing class",
+    "phonetic": "",
+    "meaning": "上舞蹈课",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "take a deep breath",
+    "phonetic": "",
+    "meaning": "深呼吸",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "take a trip",
+    "phonetic": "",
+    "meaning": "去旅行",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "take turns",
+    "phonetic": "",
+    "meaning": "按顺序来",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "talk quietly",
+    "phonetic": "",
+    "meaning": "小声讲话",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tall",
+    "phonetic": "",
+    "meaning": "高的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "taller",
+    "phonetic": "",
+    "meaning": "更高的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "taxi",
+    "phonetic": "",
+    "meaning": "出租汽车",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tea",
+    "phonetic": "",
+    "meaning": "茶",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "teach",
+    "phonetic": "",
+    "meaning": "教",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "teacher",
+    "phonetic": "",
+    "meaning": "教师, 老师, 导师",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "teacher's desk",
+    "phonetic": "",
+    "meaning": "讲台",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "teacher's office",
+    "phonetic": "",
+    "meaning": "教师办公室",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tell",
+    "phonetic": "",
+    "meaning": "告诉",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "ten",
+    "phonetic": "",
+    "meaning": "十",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "than",
+    "phonetic": "",
+    "meaning": "比",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thanksgiving",
+    "phonetic": "'θæŋks,ɡiviŋ; ,θæŋks'ɡ-",
+    "meaning": "感恩节",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "the great wall",
+    "phonetic": "",
+    "meaning": "长城",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "their",
+    "phonetic": "",
+    "meaning": "他们的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "theirs",
+    "phonetic": "",
+    "meaning": "他们的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "them",
+    "phonetic": "",
+    "meaning": "他们",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "there",
+    "phonetic": "",
+    "meaning": "（存在或发生）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "these",
+    "phonetic": "",
+    "meaning": "这些",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thin",
+    "phonetic": "",
+    "meaning": "瘦的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thing",
+    "phonetic": "",
+    "meaning": "事情",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thinner",
+    "phonetic": "",
+    "meaning": "更瘦的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "third",
+    "phonetic": "",
+    "meaning": "第三",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thirsty",
+    "phonetic": "",
+    "meaning": "渴的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thirteen",
+    "phonetic": "",
+    "meaning": "十三",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thirtieth",
+    "phonetic": "",
+    "meaning": "第三十",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thirty",
+    "phonetic": "",
+    "meaning": "三十",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "those",
+    "phonetic": "",
+    "meaning": "那些",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thought",
+    "phonetic": "",
+    "meaning": "想",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "three",
+    "phonetic": "",
+    "meaning": "三",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "thursday",
+    "phonetic": "",
+    "meaning": "星期四",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tiger",
+    "phonetic": "",
+    "meaning": "老虎",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "till",
+    "phonetic": "",
+    "meaning": "直到",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tired",
+    "phonetic": "",
+    "meaning": "疲倦的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "today",
+    "phonetic": "",
+    "meaning": "今天；现在，目前",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "together",
+    "phonetic": "",
+    "meaning": "一起",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tomato",
+    "phonetic": "",
+    "meaning": "西红柿",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tomorrow",
+    "phonetic": "",
+    "meaning": "明天",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tonight",
+    "phonetic": "",
+    "meaning": "今晚",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "too",
+    "phonetic": "",
+    "meaning": "太",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "took",
+    "phonetic": "",
+    "meaning": "拍照",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "took pictures",
+    "phonetic": "",
+    "meaning": "照相",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "toy",
+    "phonetic": "",
+    "meaning": "玩具",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "traffic",
+    "phonetic": "",
+    "meaning": "交通",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "traffic lights",
+    "phonetic": "",
+    "meaning": "交通信号灯",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "train",
+    "phonetic": "",
+    "meaning": "火车",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "travel",
+    "phonetic": "",
+    "meaning": "旅行",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tree",
+    "phonetic": "",
+    "meaning": "树",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "trip",
+    "phonetic": "",
+    "meaning": "绊倒",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "try",
+    "phonetic": "",
+    "meaning": "试",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "try on",
+    "phonetic": "",
+    "meaning": "试穿",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tuesday",
+    "phonetic": "",
+    "meaning": "星期二",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "turn",
+    "phonetic": "",
+    "meaning": "顺序",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "turpan",
+    "phonetic": "'tuə'pɑ:n",
+    "meaning": "吐鲁番",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "tv",
+    "phonetic": "",
+    "meaning": "电视",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "twelfth",
+    "phonetic": "",
+    "meaning": "第十二",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "twelve",
+    "phonetic": "",
+    "meaning": "十二",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "twentieth",
+    "phonetic": "",
+    "meaning": "第二十",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "twenty",
+    "phonetic": "",
+    "meaning": "二十",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "twenty-first",
+    "phonetic": "'twenti'fə:st",
+    "meaning": "第二十一",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "twenty-third",
+    "phonetic": ",twenti'θə:d",
+    "meaning": "第二十三",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "two",
+    "phonetic": "",
+    "meaning": "二",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "type",
+    "phonetic": "",
+    "meaning": "打字",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "uk",
+    "phonetic": "ju: 'kei",
+    "meaning": "英国",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "umbrella",
+    "phonetic": "",
+    "meaning": "伞",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "uncle",
+    "phonetic": "",
+    "meaning": "叔叔",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "under",
+    "phonetic": "",
+    "meaning": "在⋯⋯下面",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "university",
+    "phonetic": "",
+    "meaning": "大学",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "us",
+    "phonetic": "",
+    "meaning": "我们",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "usa",
+    "phonetic": "ju: es 'ei",
+    "meaning": "美国",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "use",
+    "phonetic": "",
+    "meaning": "使用",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "usually",
+    "phonetic": "",
+    "meaning": "通常地",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "vacation",
+    "phonetic": "",
+    "meaning": "假期",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "vegetable",
+    "phonetic": "",
+    "meaning": "蔬菜",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "village",
+    "phonetic": "",
+    "meaning": "村庄",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "visit",
+    "phonetic": "",
+    "meaning": "拜访",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wait",
+    "phonetic": "",
+    "meaning": "等待",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "walk",
+    "phonetic": "",
+    "meaning": "行走",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wall",
+    "phonetic": "",
+    "meaning": "墙壁",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "want",
+    "phonetic": "",
+    "meaning": "要",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "warm",
+    "phonetic": "",
+    "meaning": "温暖的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wash",
+    "phonetic": "",
+    "meaning": "洗",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wash my clothes",
+    "phonetic": "",
+    "meaning": "洗我的衣服",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "washed",
+    "phonetic": "",
+    "meaning": "洗",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "watch",
+    "phonetic": "",
+    "meaning": "看",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "watch tv",
+    "phonetic": "",
+    "meaning": "看电视",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "watched",
+    "phonetic": "",
+    "meaning": "看",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "water",
+    "phonetic": "",
+    "meaning": "水",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "water bottle",
+    "phonetic": "",
+    "meaning": "水瓶",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "watermelon",
+    "phonetic": "",
+    "meaning": "西瓜",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "way",
+    "phonetic": "",
+    "meaning": "方向",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "we'll",
+    "phonetic": "",
+    "meaning": "我们将……（=we will）",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wear",
+    "phonetic": "",
+    "meaning": "戴",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wear.",
+    "phonetic": "",
+    "meaning": "穿",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "weather",
+    "phonetic": "",
+    "meaning": "天气",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wednesday",
+    "phonetic": "",
+    "meaning": "星期三",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "weekend",
+    "phonetic": "",
+    "meaning": "周末",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "well",
+    "phonetic": "",
+    "meaning": "健康",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "went",
+    "phonetic": "",
+    "meaning": "去",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "went camping",
+    "phonetic": "",
+    "meaning": "去野营",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "went fishing",
+    "phonetic": "",
+    "meaning": "去钓鱼",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "when",
+    "phonetic": "",
+    "meaning": "什么时候",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "which",
+    "phonetic": "",
+    "meaning": "哪一个",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "white",
+    "phonetic": "",
+    "meaning": "白色；白色的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "whose",
+    "phonetic": "",
+    "meaning": "谁的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "why",
+    "phonetic": "",
+    "meaning": "为什么",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "will",
+    "phonetic": "",
+    "meaning": "将要",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "win",
+    "phonetic": "",
+    "meaning": "获胜",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "window",
+    "phonetic": "",
+    "meaning": "窗户",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "windy",
+    "phonetic": "",
+    "meaning": "多风的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "winter",
+    "phonetic": "",
+    "meaning": "冬天",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "woke",
+    "phonetic": "",
+    "meaning": "醒",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "woman",
+    "phonetic": "",
+    "meaning": "女人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wonderful",
+    "phonetic": "",
+    "meaning": "极好的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "word",
+    "phonetic": "",
+    "meaning": "单词",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "word book",
+    "phonetic": "",
+    "meaning": "单词书",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "work",
+    "phonetic": "",
+    "meaning": "工作",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "worker",
+    "phonetic": "",
+    "meaning": "工人",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "world",
+    "phonetic": "",
+    "meaning": "世界",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "worried",
+    "phonetic": "",
+    "meaning": "担心的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "worry",
+    "phonetic": "",
+    "meaning": "担心",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wow",
+    "phonetic": "",
+    "meaning": "呀",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "wrong",
+    "phonetic": "",
+    "meaning": "有毛病",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "year",
+    "phonetic": "",
+    "meaning": "年",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "yellow",
+    "phonetic": "",
+    "meaning": "黄色；黄色的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "yesterday",
+    "phonetic": "",
+    "meaning": "昨天",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "young",
+    "phonetic": "",
+    "meaning": "年轻的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "younger",
+    "phonetic": "",
+    "meaning": "更年轻的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "your",
+    "phonetic": "",
+    "meaning": "你（们）的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "yours",
+    "phonetic": "",
+    "meaning": "你的",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "yum",
+    "phonetic": "",
+    "meaning": "味道好",
+    "tag": "人教版小学"
+  },
+  {
+    "word": "zoo",
+    "phonetic": "",
+    "meaning": "动物园",
+    "tag": "人教版小学"
+  }
+]
