@@ -53,6 +53,9 @@ private slots:
     void onSkipClicked();
     void onNextClicked();
 
+    // 结束测试
+    void onEndTestClicked();
+
     // 拼写题确认
     void onSubmitClicked();
 
@@ -127,6 +130,9 @@ private:
     QPushButton *m_skipBtn;
     QPushButton *m_actionBtn;
     QPushButton *m_nextBtn;
+
+    // 结束测试按钮
+    QPushButton *m_endTestBtn;
 
     // 结果页
     CircularProgress *m_circularProgress;

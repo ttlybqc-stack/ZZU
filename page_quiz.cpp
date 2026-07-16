@@ -18,6 +18,7 @@
 #include <QGraphicsDropShadowEffect>
 #include <QSettings>
 #include <algorithm>
+#include <QMessageBox>
 
 // ================================================================================
 // PageQuiz — 单词测试页面
@@ -276,6 +277,31 @@ void PageQuiz::setupUI()
     addShadow(ui->accuracyCard, 10);
     addShadow(ui->timeCard, 10);
     addShadow(ui->mistakeArea, 10);
+
+    // ===== 结束测试按钮（答题页底部） =====
+    m_endTestBtn = new QPushButton("结束测试");
+    m_endTestBtn->setMinimumSize(100, 44);
+    m_endTestBtn->setCursor(Qt::PointingHandCursor);
+    m_endTestBtn->setStyleSheet(
+        "QPushButton {"
+        "  background-color: #fef2f2;"
+        "  color: #dc2626;"
+        "  border: 1.5px solid #fca5a5;"
+        "  border-radius: 10px;"
+        "  font-size: 13px;"
+        "  font-weight: 600;"
+        "  padding: 0 16px;"
+        "}"
+        "QPushButton:hover {"
+        "  background-color: #fee2e2;"
+        "  border-color: #ef4444;"
+        "}"
+    );
+    auto *footerLayout = qobject_cast<QHBoxLayout*>(ui->quizFooter->layout());
+    if (footerLayout) {
+        footerLayout->insertWidget(0, m_endTestBtn);
+    }
+    connect(m_endTestBtn, &QPushButton::clicked, this, &PageQuiz::onEndTestClicked);
 
     // 为所有按钮设置手型光标
     ui->skipBtn->setCursor(Qt::PointingHandCursor);
@@ -819,6 +845,44 @@ void PageQuiz::onNextClicked()
         finishQuiz();
     } else {
         showQuestion(m_currentIndex);
+    }
+}
+
+void PageQuiz::onEndTestClicked()
+{
+    QMessageBox::StandardButton reply = QMessageBox::question(
+        this,
+        "结束测试",
+        "确定要结束测试吗？\n当前进度将不会保存。",
+        QMessageBox::Yes | QMessageBox::No,
+        QMessageBox::No
+    );
+    if (reply != QMessageBox::Yes) return;
+
+    stopTimer();
+
+    // 清除所有答题状态
+    m_questions.clear();
+    m_wrongWords.clear();
+    m_currentIndex = 0;
+    m_correctCount = 0;
+    m_streakCount = 0;
+    m_maxStreak = 0;
+    m_totalElapsedSeconds = 0;
+    m_isAnswered = false;
+    m_selectedOption = -1;
+
+    m_timerBar->setVisible(false);
+    m_streakLabel->setVisible(false);
+    m_feedbackArea->setVisible(false);
+
+    ui->stackedWidget->setCurrentIndex(0);
+
+    // 恢复词库选择状态
+    if (!m_tagBtns.isEmpty()) {
+        for (auto *btn : m_tagBtns) {
+            btn->setChecked(m_selectedTags.contains(btn->text()));
+        }
     }
 }
 
