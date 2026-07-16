@@ -191,14 +191,6 @@ void PageQuiz::setupUI()
             auto *headerLayout = new QHBoxLayout();
             auto *tagTitleLabel = new QLabel("📚 选择词库");
             tagTitleLabel->setStyleSheet("font-size: 14px; font-weight: 700; color: #1e293b;");
-            auto *tagCountLabel = new QLabel("未选择词库");
-            tagCountLabel->setStyleSheet("font-size: 12px; color: #6366f1; font-weight: 600;");
-            headerLayout->addWidget(tagTitleLabel);
-            headerLayout->addStretch();
-            headerLayout->addWidget(tagCountLabel);
-            cardLayout->addLayout(headerLayout);
-
-            // 全选/取消全选按钮
             auto *selectAllBtn = new QPushButton("全选");
             selectAllBtn->setFixedHeight(28);
             selectAllBtn->setCursor(Qt::PointingHandCursor);
@@ -214,7 +206,10 @@ void PageQuiz::setupUI()
                 "}"
                 "QPushButton:hover { background-color: #e0e7ff; }"
             );
-            cardLayout->addWidget(selectAllBtn, 0, Qt::AlignLeft);
+            headerLayout->addWidget(tagTitleLabel);
+            headerLayout->addStretch();
+            headerLayout->addWidget(selectAllBtn);
+            cardLayout->addLayout(headerLayout);
 
             // 标签流式布局
             auto *flowWidget = new QWidget();
@@ -245,21 +240,12 @@ void PageQuiz::setupUI()
                 m_tagBtns.append(btn);
                 flow->addWidget(btn);
 
-                connect(btn, &QPushButton::toggled, this, [this, tagCountLabel, selectAllBtn]() {
+                connect(btn, &QPushButton::toggled, this, [this, selectAllBtn]() {
                     int checked = 0;
                     for (auto *b : m_tagBtns) {
                         if (b->isChecked()) checked++;
                     }
-                    if (checked == m_tagBtns.size()) {
-                        tagCountLabel->setText("已选 全部");
-                        selectAllBtn->setText("取消全选");
-                    } else if (checked == 0) {
-                        tagCountLabel->setText("未选择词库");
-                        selectAllBtn->setText("全选");
-                    } else {
-                        tagCountLabel->setText(QString("已选 %1 个").arg(checked));
-                        selectAllBtn->setText("全选");
-                    }
+                    selectAllBtn->setText(checked == m_tagBtns.size() ? "取消全选" : "全选");
                     // 同步更新内存中的选择状态
                     syncSelectedTags();
                 });
@@ -268,7 +254,7 @@ void PageQuiz::setupUI()
             addShadow(m_tagCard, 10);
 
             // 全选/取消全选逻辑
-            connect(selectAllBtn, &QPushButton::clicked, this, [this, selectAllBtn, tagCountLabel]() {
+            connect(selectAllBtn, &QPushButton::clicked, this, [this]() {
                 bool allChecked = true;
                 for (auto *b : m_tagBtns) {
                     if (!b->isChecked()) { allChecked = false; break; }
@@ -281,15 +267,6 @@ void PageQuiz::setupUI()
 
             if (insertPos >= 0) {
                 startLayout->insertWidget(insertPos, m_tagCard);
-            }
-
-            // 从 QSettings 恢复上次选择
-            QSettings settings("zzU", "PageQuiz");
-            QStringList savedTags = settings.value("selectedTags").toStringList();
-            if (!savedTags.isEmpty()) {
-                for (auto *btn : m_tagBtns) {
-                    btn->setChecked(savedTags.contains(btn->text()));
-                }
             }
         }
     }
