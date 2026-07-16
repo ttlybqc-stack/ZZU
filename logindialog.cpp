@@ -258,6 +258,16 @@ void LoginDialog::setupUI()
     m_passwordEdit = createInputField(QString::fromUtf8("\xF0\x9F\x94\x92"), "请输入密码", true);
     cardLayout->addWidget(m_passwordEdit);
 
+    // 忘记密码链接（仅登录态显示）
+    QHBoxLayout *forgotLayout = new QHBoxLayout;
+    forgotLayout->setContentsMargins(4, 0, 4, 0);
+    forgotLayout->addStretch();
+    QPushButton *forgotLabel = new QPushButton("忘记密码?");
+    forgotLabel->setObjectName("forgotLabel");
+    forgotLabel->setCursor(Qt::PointingHandCursor);
+    forgotLayout->addWidget(forgotLabel);
+    cardLayout->addLayout(forgotLayout);
+
     // 创建提交按钮（登录/注册）
     QPushButton *submitBtn = new QPushButton("登录");
     submitBtn->setObjectName("submitBtn");
@@ -278,25 +288,37 @@ void LoginDialog::setupUI()
     // ========== 登录 / 注册切换逻辑 ==========
 
     // 切换到登录模式
-    connect(loginTab, &QPushButton::clicked, [this, loginTab, registerTab, submitBtn]() {
-        loginTab->setObjectName("loginTab");           // 设置登录标签为激活状态
-        registerTab->setObjectName("registerTab");     // 设置注册标签为未激活状态
-        submitBtn->setText("登录");                     // 按钮文字改为"登录"
-        submitBtn->disconnect();                       // 断开之前的连接
-        // 连接到登录槽函数
+    connect(loginTab, &QPushButton::clicked, [this, loginTab, registerTab, submitBtn, forgotLabel]() {
+        loginTab->setObjectName("loginTab");
+        registerTab->setObjectName("registerTab");
+        submitBtn->setText("登录");
+        submitBtn->disconnect();
         connect(submitBtn, &QPushButton::clicked, this, &LoginDialog::onLoginClicked);
-        applyStyle();                                  // 重新应用样式
+        forgotLabel->setVisible(true);
+        applyStyle();
     });
 
     // 切换到注册模式
-    connect(registerTab, &QPushButton::clicked, [this, loginTab, registerTab, submitBtn]() {
-        loginTab->setObjectName("registerTab");        // 设置登录标签为未激活状态
-        registerTab->setObjectName("loginTab");        // 设置注册标签为激活状态
-        submitBtn->setText("注册");                     // 按钮文字改为"注册"
-        submitBtn->disconnect();                       // 断开之前的连接
-        // 连接到注册槽函数
+    connect(registerTab, &QPushButton::clicked, [this, loginTab, registerTab, submitBtn, forgotLabel]() {
+        loginTab->setObjectName("registerTab");
+        registerTab->setObjectName("loginTab");
+        submitBtn->setText("注册");
+        submitBtn->disconnect();
         connect(submitBtn, &QPushButton::clicked, this, &LoginDialog::onRegisterClicked);
-        applyStyle();                                  // 重新应用样式
+        forgotLabel->setVisible(false);
+        applyStyle();
+    });
+
+    // 忘记密码链接
+    connect(forgotLabel, &QPushButton::clicked, this, [this]() {
+        QMessageBox msgBox(this);
+        msgBox.setWindowTitle("重置密码");
+        msgBox.setText("请切换到注册页面，使用相同用户名重新注册即可覆盖旧密码。");
+        msgBox.setIcon(QMessageBox::Information);
+        msgBox.setStyleSheet(
+            "QMessageBox { background-color: white; border-radius: 8px; }"
+            "QPushButton { padding: 6px 20px; border-radius: 6px; background-color: #6366f1; color: white; }");
+        msgBox.exec();
     });
 
     // 密码框回车触发登录
@@ -466,6 +488,15 @@ void LoginDialog::applyStyle()
         }
         #togglePwdBtn:hover {
             color: #6366f1;                                 /* 悬停时变为紫色 */
+        }
+
+        /* 忘记密码链接 */
+        #forgotLabel {
+            font-size: 13px;
+            color: #4338CA;
+            text-decoration: underline;
+            background: transparent;
+            border: none;
         }
 
         /* ========== 提交按钮（登录/注册） ========== */
