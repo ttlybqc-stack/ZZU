@@ -66,6 +66,20 @@ public:
     // 返回值：用户标记为"认识"的单词数量
     int getKnownCount(int userId);
 
+    // 判断单词是否被标记为"认识"
+    // 参数：
+    //   userId — 用户 ID
+    //   wordId — 单词 ID
+    // 返回值：true 表示已标记认识
+    bool isWordKnown(int userId, int wordId);
+
+    // 判断单词是否被标记为"不认识"
+    // 参数：
+    //   userId — 用户 ID
+    //   wordId — 单词 ID
+    // 返回值：true 表示已标记不认识
+    bool isWordUnknown(int userId, int wordId);
+
     // 获取最近N天每天的学习和复习数量
     // 参数：
     //   userId    — 用户 ID

@@ -25,8 +25,8 @@ WordDetailDialog::WordDetailDialog(int wordId, int userId, const QString &apiKey
     // 从数据库查询单词信息
     WordManager wm;
     if (!wm.getWordById(wordId, m_word)) {
-        // 单词不存在，隐藏弹窗并返回
-        setVisible(false);
+        // 单词不存在，直接关闭对话框
+        reject();
         return;
     }
 
@@ -34,9 +34,21 @@ WordDetailDialog::WordDetailDialog(int wordId, int userId, const QString &apiKey
     UserManager um;
     m_isFavorite = um.isFavorite(userId, wordId);
 
+    // 查询用户对该单词的学习状态（是否已标记认识/不认识）
+    m_isKnown = um.isWordKnown(userId, wordId);
+
     // 设置 UI 和样式
     setupUI();
     applyStyle();
+
+    // 根据已有学习状态初始化按钮
+    if (m_isKnown) {
+        m_knownBtn->setText("已标记「认识」");
+        m_knownBtn->setEnabled(false);
+    } else if (um.isWordUnknown(userId, wordId)) {
+        m_unknownBtn->setText("已标记「不认识」");
+        m_unknownBtn->setEnabled(false);
+    }
 }
 
 // ================================================================================
@@ -127,7 +139,7 @@ void WordDetailDialog::setupUI()
     m_meaningMetaLabel->setVisible(false);  // 默认隐藏，翻转后显示
 
     // ---- 翻转按钮 ----
-    m_flipBtn = new QPushButton("翻转以获得释义详解", detailCard);
+    m_flipBtn = new QPushButton("显示释义", detailCard);
     m_flipBtn->setObjectName("flipBtn");
     connect(m_flipBtn, &QPushButton::clicked, this, &WordDetailDialog::onFlipClicked);
 
@@ -147,8 +159,8 @@ void WordDetailDialog::setupUI()
         m_exampleLabel->setText(example);      // 显示生成的例句
         m_exampleLabel->setVisible(true);      // 显示例句标签
         m_exampleLabel->setStyleSheet("");     // 清除错误样式
-        m_exampleBtn->setText("例句已显示");    // 更新按钮文字
-        m_exampleBtn->setEnabled(false);       // 禁用按钮（防止重复生成）
+        m_exampleBtn->setText("重新生成例句");   // 更新按钮文字（允许重新生成）
+        m_exampleBtn->setEnabled(true);        // 启用按钮（允许重新生成）
         setFixedSize(640, 520);               // 增大弹窗尺寸以显示例句
     });
 
@@ -408,7 +420,7 @@ void WordDetailDialog::onFlipClicked()
     m_meaningMetaLabel->setVisible(showMeaning);   // 等级/编号：反面显示，正面隐藏
 
     // 更新翻转按钮文字
-    m_flipBtn->setText(showMeaning ? "翻转回单词" : "翻转以获得释义详解");
+    m_flipBtn->setText(showMeaning ? "显示单词" : "显示释义");
 }
 
 // AI 生成例句事件
@@ -428,15 +440,19 @@ void WordDetailDialog::onAiExampleClicked()
 }
 
 // 标记"认识"事件
-// 行为：调用 UserManager 添加学习记录，标记为已掌握
+// 行为：调用 UserManager 添加学习记录，标记为已掌握，清理不认识记录
 void WordDetailDialog::onKnownClicked()
 {
     UserManager um;
     um.addStudyLog(m_userId, m_word.id, true);  // 添加学习记录（known=true）
+    um.removeUnknownRecord(m_userId, m_word.id); // 清理不认识记录
 
     // 更新按钮状态
     m_knownBtn->setText("已标记「认识」");  // 更新按钮文字
     m_knownBtn->setEnabled(false);          // 禁用按钮（防止重复标记）
+    m_unknownBtn->setText("不认识");         // 重置不认识按钮文字
+    m_unknownBtn->setEnabled(true);          // 启用不认识按钮（允许切换）
+    m_isKnown = true;
 }
 
 // 标记"不认识"事件
@@ -450,6 +466,9 @@ void WordDetailDialog::onUnknownClicked()
     // 更新按钮状态
     m_unknownBtn->setText("已标记「不认识」");  // 更新按钮文字
     m_unknownBtn->setEnabled(false);            // 禁用按钮（防止重复标记）
+    m_knownBtn->setText("认识");                // 重置认识按钮文字
+    m_knownBtn->setEnabled(true);               // 启用认识按钮（允许切换）
+    m_isKnown = false;
 }
 
 // 收藏/取消收藏事件
@@ -457,16 +476,21 @@ void WordDetailDialog::onUnknownClicked()
 void WordDetailDialog::onFavoriteClicked()
 {
     UserManager um;
+    bool success;
 
     if (m_isFavorite) {
         // 当前已收藏：取消收藏
-        um.removeFavorite(m_userId, m_word.id);
-        m_isFavorite = false;
-        m_favoriteBtn->setText("收藏");  // 更新按钮文字为"收藏"
+        success = um.removeFavorite(m_userId, m_word.id);
+        if (success) {
+            m_isFavorite = false;
+            m_favoriteBtn->setText("收藏");  // 更新按钮文字为"收藏"
+        }
     } else {
         // 当前未收藏：添加收藏
-        um.addFavorite(m_userId, m_word.id);
-        m_isFavorite = true;
-        m_favoriteBtn->setText("已收藏");  // 更新按钮文字为"已收藏"
+        success = um.addFavorite(m_userId, m_word.id);
+        if (success) {
+            m_isFavorite = true;
+            m_favoriteBtn->setText("已收藏");  // 更新按钮文字为"已收藏"
+        }
     }
 }

@@ -82,6 +82,7 @@ private:
     QPushButton *m_unknownBtn;     // "不认识"按钮
     QPushButton *m_favoriteBtn;    // 收藏按钮
     bool m_isFavorite;             // 当前单词是否已收藏
+    bool m_isKnown;                // 当前单词是否已标记认识
 
     AIService *m_aiService;        // AI 服务指针（用于生成例句）
 };

@@ -302,7 +302,8 @@ bool DataBaseManager::createTables()
     qDebug() << "数据表创建完成";
 
     // ========== 自动导入分类词库 ==========
-    // 条件：word_banks 目录存在且当前单词数 ≤ 100（旧版只有100个词，新版数万个）
+    // 条件：word_banks 目录存在 → 直接导入全部18个分类词库（共84,130个单词）
+    // 兜底：word_banks 不存在时，尝试用 100.json
     {
         QSqlQuery q;
         q.exec("SELECT COUNT(*) FROM words");
@@ -315,11 +316,12 @@ bool DataBaseManager::createTables()
 
         bool hasWordBanks = QDir(bankDir).exists();
 
-        if (hasWordBanks && wordCount <= 100) {
-            // word_banks 存在且数据量过少 → 导入全部18个分类词库
+        if (hasWordBanks) {
+            // word_banks 存在 → 直接导入全部18个分类词库
             QSqlDatabase db = QSqlDatabase::database();
             db.transaction();
             q.exec("DELETE FROM words");
+            q.exec("DELETE FROM sqlite_sequence WHERE name='words'");
             int total = 0;
             q.prepare("INSERT OR IGNORE INTO words (word, phonetic, meaning, tag) VALUES (:w, :p, :m, :t)");
             QDirIterator it(bankDir, {"*.json"}, QDir::Files);
@@ -343,7 +345,7 @@ bool DataBaseManager::createTables()
             }
             db.commit();
             qDebug() << "自动导入分类词库成功，共" << total << "个单词";
-        } else if (!hasWordBanks && wordCount < 100) {
+        } else if (wordCount < 100) {
             // 兜底：word_banks 不存在，尝试用 100.json
             QString jsonPath = QCoreApplication::applicationDirPath() + "/100.json";
             QFile f2(jsonPath);

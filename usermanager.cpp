@@ -156,6 +156,30 @@ int UserManager::getKnownCount(int userId)
     return 0;
 }
 
+bool UserManager::isWordKnown(int userId, int wordId)
+{
+    QSqlQuery query;
+    query.prepare("SELECT COUNT(*) FROM study_log WHERE user_id = :user_id AND word_id = :word_id AND is_known = 1");
+    query.bindValue(":user_id", userId);
+    query.bindValue(":word_id", wordId);
+    query.exec();
+
+    if (query.next()) return query.value(0).toInt() > 0;
+    return false;
+}
+
+bool UserManager::isWordUnknown(int userId, int wordId)
+{
+    QSqlQuery query;
+    query.prepare("SELECT COUNT(*) FROM unknown_words WHERE user_id = :user_id AND word_id = :word_id");
+    query.bindValue(":user_id", userId);
+    query.bindValue(":word_id", wordId);
+    query.exec();
+
+    if (query.next()) return query.value(0).toInt() > 0;
+    return false;
+}
+
 QMap<QString, int> UserManager::getDailyStudyCount(int userId, int days, int studyType)
 {
     QMap<QString, int> result;
