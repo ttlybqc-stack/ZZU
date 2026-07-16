@@ -59,6 +59,10 @@ void PageStats::setupCharts()
 
     m_wordCountXAxis = new QBarCategoryAxis();
     m_wordCountChart->addAxis(m_wordCountXAxis, Qt::AlignBottom);
+    m_wordCountXAxis->setLabelsAngle(-45);
+    QFont xAxisFont = m_wordCountXAxis->labelsFont();
+    xAxisFont.setPointSize(10);
+    m_wordCountXAxis->setLabelsFont(xAxisFont);
 
     m_wordCountYAxis = new QValueAxis();
     m_wordCountYAxis->setLabelFormat("%d");
@@ -93,6 +97,10 @@ void PageStats::setupCharts()
 
     m_durationXAxis = new QBarCategoryAxis();
     m_durationChart->addAxis(m_durationXAxis, Qt::AlignBottom);
+    m_durationXAxis->setLabelsAngle(-45);
+    QFont durationXAxisFont = m_durationXAxis->labelsFont();
+    durationXAxisFont.setPointSize(10);
+    m_durationXAxis->setLabelsFont(durationXAxisFont);
 
     m_durationYAxis = new QValueAxis();
     m_durationYAxis->setLabelFormat("%d");
