@@ -273,9 +273,9 @@ void ReviewDialog::showCompletionPage()
 
     QVBoxLayout *contentLayout = qobject_cast<QVBoxLayout *>(m_wordLabel->parentWidget()->layout());
     if (contentLayout) {
-        contentLayout->insertStretch(0, 1);
+        contentLayout->insertStretch(contentLayout->indexOf(m_meaningLabel), 1);
+        contentLayout->insertStretch(contentLayout->indexOf(m_tagLabel) + 1, 1);
         contentLayout->addLayout(btnLayout);
-        contentLayout->addStretch(1);
     }
 }
 
