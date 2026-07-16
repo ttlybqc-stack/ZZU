@@ -307,6 +307,16 @@ void PageQuiz::setupUI()
 
 void PageQuiz::refresh()
 {
+    // 如果答题已进行中（答题页或结果页），保持进度不重置
+    int cur = ui->stackedWidget->currentIndex();
+    if (cur == 1 || cur == 2) {
+        if (cur == 1) {
+            m_timerBar->setVisible(m_timer->isActive());
+            m_streakLabel->setVisible(true);
+        }
+        return;
+    }
+
     stopTimer();
     m_timerBar->setVisible(false);
     m_streakLabel->setVisible(false);
