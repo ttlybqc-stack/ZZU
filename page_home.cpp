@@ -45,8 +45,8 @@ PageHome::PageHome(int userId, const QString &userRole, const QString &apiKey, Q
     ui->tableWidget->setAlternatingRowColors(true);
     ui->tableWidget->setShowGrid(false);
     ui->tableWidget->verticalHeader()->setVisible(false);
-    ui->tableWidget->verticalHeader()->setDefaultSectionSize(38);
-    ui->tableWidget->horizontalHeader()->setFixedHeight(40);
+    ui->tableWidget->verticalHeader()->setDefaultSectionSize(34);
+    ui->tableWidget->horizontalHeader()->setFixedHeight(34);
     ui->tableWidget->horizontalHeader()->setDefaultAlignment(Qt::AlignCenter);
 
     // ===== 布局自适应设置 =====
@@ -55,6 +55,8 @@ PageHome::PageHome(int userId, const QString &userRole, const QString &apiKey, Q
         mainLayout->setStretchFactor(ui->tableWidget, 1);
         mainLayout->setStretchFactor(ui->cardScrollArea, 0);
     }
+    ui->cardScrollArea->setVisible(false);
+    ui->cardScrollArea->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
 
     // ===== 信号槽绑定 =====
     connect(ui->searchEdit, &QLineEdit::textChanged, this, &PageHome::onSearchTextChanged);
@@ -331,7 +333,9 @@ void PageHome::onToggleView()
     if (m_viewMode == ViewMode::Table) {
         m_viewMode = ViewMode::Card;
         ui->tableWidget->setVisible(false);
+        ui->tableWidget->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
         ui->cardScrollArea->setVisible(true);
+        ui->cardScrollArea->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
         ui->viewToggleBtn->setText("切换表格视图");
         if (mainLayout) {
             mainLayout->setStretchFactor(ui->tableWidget, 0);
@@ -341,7 +345,9 @@ void PageHome::onToggleView()
     } else {
         m_viewMode = ViewMode::Table;
         ui->cardScrollArea->setVisible(false);
+        ui->cardScrollArea->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Ignored);
         ui->tableWidget->setVisible(true);
+        ui->tableWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
         ui->viewToggleBtn->setText("切换卡片视图");
         if (mainLayout) {
             mainLayout->setStretchFactor(ui->cardScrollArea, 0);
