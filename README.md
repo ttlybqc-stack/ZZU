@@ -248,6 +248,7 @@ MIT License
    - 例如：`git add page_sentences.cpp sentencemanager.h`
    - 提交信息清晰描述修改内容
    - 推送前先拉取：`git pull` → 修改 → `git commit` → `git push`
+   - **推送前更新 README**：完成新功能开发后，必须将新功能添加到 README 的「已完成功能」列表中
 
 4. **新增文件原则**：
    - 新增文件时，只创建必要的文件
