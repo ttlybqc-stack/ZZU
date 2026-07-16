@@ -74,6 +74,7 @@ private:
     QLineEdit *m_passwordEdit; // 密码输入框
     QPushButton *m_togglePwdBtn; // 密码可见性切换按钮
     bool m_pwdVisible;         // 密码当前是否可见
+    bool m_loginInProgress = false; // 防止登录重复触发
 };
 
 #endif // LOGINDIALOG_H

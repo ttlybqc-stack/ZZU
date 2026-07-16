@@ -313,7 +313,7 @@ void LoginDialog::setupUI()
     connect(forgotLabel, &QPushButton::clicked, this, [this]() {
         QMessageBox msgBox(this);
         msgBox.setWindowTitle("重置密码");
-        msgBox.setText("请切换到注册页面，使用相同用户名重新注册即可覆盖旧密码。");
+        msgBox.setText("请联系管理员重置密码。");
         msgBox.setIcon(QMessageBox::Information);
         msgBox.setStyleSheet(
             "QMessageBox { background-color: white; border-radius: 8px; }"
@@ -526,6 +526,10 @@ void LoginDialog::applyStyle()
 // 登录按钮点击处理
 void LoginDialog::onLoginClicked()
 {
+    // 防止按键事件冒泡导致重复触发
+    if (m_loginInProgress) return;
+    m_loginInProgress = true;
+
     // 获取用户名和密码（去除首尾空格）
     QString username = m_usernameEdit->text().trimmed();
     QString password = m_passwordEdit->text();
@@ -541,6 +545,7 @@ void LoginDialog::onLoginClicked()
             "QMessageBox { background-color: white; border-radius: 8px; }"
             "QPushButton { padding: 6px 20px; border-radius: 6px; background-color: #6366f1; color: white; }");
         msgBox.exec();
+        m_loginInProgress = false;
         return;
     }
 
@@ -567,6 +572,7 @@ void LoginDialog::onLoginClicked()
         m_passwordEdit->clear();
         m_passwordEdit->setFocus();
     }
+    m_loginInProgress = false;
 }
 
 // ============================================================================
