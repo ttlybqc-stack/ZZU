@@ -4,6 +4,8 @@
 #include <QWidget>
 #include <QTimer>
 #include <QVector>
+#include <QStringList>
+#include <QPushButton>
 #include "databasemanager.h"
 
 class QStackedWidget;
@@ -15,6 +17,7 @@ class QComboBox;
 class QLineEdit;
 class QTableWidget;
 class CircularProgress;
+class FlowLayout;
 namespace Ui { class PageQuiz; }
 
 // PageQuiz — 单词测试页面
@@ -161,6 +164,12 @@ private:
     int m_timeRemaining = 0;         // 剩余秒数
     int m_timerSeconds = 15;         // 每题限时 15 秒
     int m_totalElapsedSeconds = 0;   // 本轮总用时
+
+    // ===== 词库选择 =====
+    QWidget *m_tagCard = nullptr;
+    QVector<QPushButton*> m_tagBtns;
+    QStringList m_selectedTags;        // 当前选中的词库标签
+    void syncSelectedTags();
 
     // 获取 API Key（用于 WordDetailDialog）
     QString m_apiKey;

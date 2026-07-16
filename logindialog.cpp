@@ -261,7 +261,7 @@ void LoginDialog::setupUI()
     // 忘记密码链接（仅登录态显示）
     QHBoxLayout *forgotLayout = new QHBoxLayout;
     forgotLayout->setContentsMargins(4, 0, 4, 0);
-    forgotLayout->addStretch();  // 左侧拉伸，使链接靠右
+    forgotLayout->addStretch();
     QPushButton *forgotLabel = new QPushButton("忘记密码?");
     forgotLabel->setObjectName("forgotLabel");
     forgotLabel->setCursor(Qt::PointingHandCursor);
@@ -289,31 +289,36 @@ void LoginDialog::setupUI()
 
     // 切换到登录模式
     connect(loginTab, &QPushButton::clicked, [this, loginTab, registerTab, submitBtn, forgotLabel]() {
-        loginTab->setObjectName("loginTab");           // 设置登录标签为激活状态
-        registerTab->setObjectName("registerTab");     // 设置注册标签为未激活状态
-        submitBtn->setText("登录");                     // 按钮文字改为"登录"
-        submitBtn->disconnect();                       // 断开之前的连接
-        // 连接到登录槽函数
+        loginTab->setObjectName("loginTab");
+        registerTab->setObjectName("registerTab");
+        submitBtn->setText("登录");
+        submitBtn->disconnect();
         connect(submitBtn, &QPushButton::clicked, this, &LoginDialog::onLoginClicked);
-        forgotLabel->setVisible(true);                 // 显示忘记密码链接
-        applyStyle();                                  // 重新应用样式
+        forgotLabel->setVisible(true);
+        applyStyle();
     });
 
     // 切换到注册模式
     connect(registerTab, &QPushButton::clicked, [this, loginTab, registerTab, submitBtn, forgotLabel]() {
-        loginTab->setObjectName("registerTab");        // 设置登录标签为未激活状态
-        registerTab->setObjectName("loginTab");        // 设置注册标签为激活状态
-        submitBtn->setText("注册");                     // 按钮文字改为"注册"
-        submitBtn->disconnect();                       // 断开之前的连接
-        // 连接到注册槽函数
+        loginTab->setObjectName("registerTab");
+        registerTab->setObjectName("loginTab");
+        submitBtn->setText("注册");
+        submitBtn->disconnect();
         connect(submitBtn, &QPushButton::clicked, this, &LoginDialog::onRegisterClicked);
-        forgotLabel->setVisible(false);                // 隐藏忘记密码链接（注册时不需要）
-        applyStyle();                                  // 重新应用样式
+        forgotLabel->setVisible(false);
+        applyStyle();
     });
 
-    // 忘记密码链接点击处理
+    // 忘记密码链接
     connect(forgotLabel, &QPushButton::clicked, this, [this]() {
-        QMessageBox::information(this, "提示", "请联系管理员重置密码，或重新注册一个账户。");
+        QMessageBox msgBox(this);
+        msgBox.setWindowTitle("重置密码");
+        msgBox.setText("请联系管理员重置密码。");
+        msgBox.setIcon(QMessageBox::Information);
+        msgBox.setStyleSheet(
+            "QMessageBox { background-color: white; border-radius: 8px; }"
+            "QPushButton { padding: 6px 20px; border-radius: 6px; background-color: #6366f1; color: white; }");
+        msgBox.exec();
     });
 
     // 密码框回车触发登录
@@ -488,9 +493,9 @@ void LoginDialog::applyStyle()
         /* 忘记密码链接 */
         #forgotLabel {
             font-size: 13px;
-            color: #4338CA;                                 /* 深紫色 */
-            text-decoration: underline;                     /* 下划线 */
-            background: transparent;                       /* 透明背景 */
+            color: #4338CA;
+            text-decoration: underline;
+            background: transparent;
             border: none;
         }
 
@@ -521,6 +526,10 @@ void LoginDialog::applyStyle()
 // 登录按钮点击处理
 void LoginDialog::onLoginClicked()
 {
+    // 防止按键事件冒泡导致重复触发
+    if (m_loginInProgress) return;
+    m_loginInProgress = true;
+
     // 获取用户名和密码（去除首尾空格）
     QString username = m_usernameEdit->text().trimmed();
     QString password = m_passwordEdit->text();
@@ -536,6 +545,7 @@ void LoginDialog::onLoginClicked()
             "QMessageBox { background-color: white; border-radius: 8px; }"
             "QPushButton { padding: 6px 20px; border-radius: 6px; background-color: #6366f1; color: white; }");
         msgBox.exec();
+        m_loginInProgress = false;
         return;
     }
 
@@ -562,6 +572,7 @@ void LoginDialog::onLoginClicked()
         m_passwordEdit->clear();
         m_passwordEdit->setFocus();
     }
+    m_loginInProgress = false;
 }
 
 // ============================================================================

@@ -4,6 +4,7 @@
 #include "wordmanager.h"
 #include "worddetaildialog.h"
 #include "circularprogress.h"
+#include "flowlayout.h"
 #include <QVBoxLayout>
 #include <QHBoxLayout>
 #include <QSqlQuery>
@@ -15,6 +16,7 @@
 #include <QHeaderView>
 #include <QKeyEvent>
 #include <QGraphicsDropShadowEffect>
+#include <QSettings>
 #include <algorithm>
 
 // ================================================================================
@@ -149,6 +151,126 @@ void PageQuiz::setupUI()
         w->setGraphicsEffect(shadow);
     };
     addShadow(ui->modeCard, 10);
+
+    // ===== 词库选择卡 =====
+    {
+        WordManager wm;
+        QStringList allTags = wm.getDistinctTags();
+        if (allTags.isEmpty()) {
+            allTags = {"基础", "四级", "六级", "考研", "高考", "托福", "雅思",
+                       "GRE", "SAT", "GMAT", "专四", "专八", "中考",
+                       "人教版初中", "人教版小学", "人教版高中",
+                       "北师大高中", "外研社初中", "BEC商务英语"};
+        }
+
+        auto *startLayout = qobject_cast<QVBoxLayout*>(ui->startPage->layout());
+        if (startLayout) {
+            // 查找开始按钮在布局中的位置
+            int insertPos = -1;
+            for (int i = 0; i < startLayout->count(); ++i) {
+                if (startLayout->itemAt(i)->widget() == ui->startBtn) {
+                    insertPos = i;
+                    break;
+                }
+            }
+
+            m_tagCard = new QWidget();
+            m_tagCard->setObjectName("tagCard");
+            m_tagCard->setStyleSheet(
+                "QWidget#tagCard {"
+                "  background-color: #ffffff;"
+                "  border: 1.5px solid #e2e8f0;"
+                "  border-radius: 14px;"
+                "}"
+            );
+            auto *cardLayout = new QVBoxLayout(m_tagCard);
+            cardLayout->setSpacing(10);
+            cardLayout->setContentsMargins(16, 12, 16, 12);
+
+            // 标题行
+            auto *headerLayout = new QHBoxLayout();
+            auto *tagTitleLabel = new QLabel("📚 选择词库");
+            tagTitleLabel->setStyleSheet("font-size: 14px; font-weight: 700; color: #1e293b;");
+            auto *selectAllBtn = new QPushButton("全选");
+            selectAllBtn->setFixedHeight(28);
+            selectAllBtn->setCursor(Qt::PointingHandCursor);
+            selectAllBtn->setStyleSheet(
+                "QPushButton {"
+                "  background-color: #eef2ff;"
+                "  color: #4f46e5;"
+                "  border: 1px solid #c7d2fe;"
+                "  border-radius: 8px;"
+                "  font-size: 12px;"
+                "  font-weight: 600;"
+                "  padding: 0 16px;"
+                "}"
+                "QPushButton:hover { background-color: #e0e7ff; }"
+            );
+            headerLayout->addWidget(tagTitleLabel);
+            headerLayout->addStretch();
+            headerLayout->addWidget(selectAllBtn);
+            cardLayout->addLayout(headerLayout);
+
+            // 标签流式布局
+            auto *flowWidget = new QWidget();
+            auto *flow = new FlowLayout(flowWidget, 0, 6, 6);
+            m_tagBtns.clear();
+            for (const QString &tag : allTags) {
+                auto *btn = new QPushButton(tag);
+                btn->setCheckable(true);
+                btn->setChecked(false);
+                btn->setCursor(Qt::PointingHandCursor);
+                btn->setStyleSheet(
+                    "QPushButton {"
+                    "  background-color: #f8fafc;"
+                    "  color: #475569;"
+                    "  border: 1.5px solid #e2e8f0;"
+                    "  border-radius: 10px;"
+                    "  font-size: 12px;"
+                    "  font-weight: 600;"
+                    "  padding: 6px 14px;"
+                    "}"
+                    "QPushButton:hover { border-color: #6366f1; color: #4f46e5; }"
+                    "QPushButton:checked {"
+                    "  background-color: #eef2ff;"
+                    "  border-color: #6366f1;"
+                    "  color: #4338ca;"
+                    "}"
+                );
+                m_tagBtns.append(btn);
+                flow->addWidget(btn);
+
+                connect(btn, &QPushButton::toggled, this, [this, selectAllBtn]() {
+                    int checked = 0;
+                    for (auto *b : m_tagBtns) {
+                        if (b->isChecked()) checked++;
+                    }
+                    selectAllBtn->setText(checked == m_tagBtns.size() ? "取消全选" : "全选");
+                    // 同步更新内存中的选择状态
+                    syncSelectedTags();
+                });
+            }
+            cardLayout->addWidget(flowWidget);
+            addShadow(m_tagCard, 10);
+
+            // 全选/取消全选逻辑
+            connect(selectAllBtn, &QPushButton::clicked, this, [this]() {
+                bool allChecked = true;
+                for (auto *b : m_tagBtns) {
+                    if (!b->isChecked()) { allChecked = false; break; }
+                }
+                for (auto *b : m_tagBtns) {
+                    b->setChecked(!allChecked);
+                }
+                syncSelectedTags();
+            });
+
+            if (insertPos >= 0) {
+                startLayout->insertWidget(insertPos, m_tagCard);
+            }
+        }
+    }
+
     addShadow(ui->wordCard, 14, QColor(100, 100, 140, 20));
     addShadow(ui->scoreCard, 10);
     addShadow(ui->accuracyCard, 10);
@@ -185,9 +307,27 @@ void PageQuiz::setupUI()
 
 void PageQuiz::refresh()
 {
+    // 如果答题已进行中（答题页或结果页），保持进度不重置
+    int cur = ui->stackedWidget->currentIndex();
+    if (cur == 1 || cur == 2) {
+        if (cur == 1) {
+            m_timerBar->setVisible(m_timer->isActive());
+            m_streakLabel->setVisible(true);
+        }
+        return;
+    }
+
     stopTimer();
     m_timerBar->setVisible(false);
     m_streakLabel->setVisible(false);
+
+    // 返回开始页时恢复词库选择状态
+    if (!m_tagBtns.isEmpty()) {
+        for (auto *btn : m_tagBtns) {
+            btn->setChecked(m_selectedTags.contains(btn->text()));
+        }
+    }
+
     ui->stackedWidget->setCurrentIndex(0);
 }
 
@@ -238,6 +378,20 @@ void PageQuiz::keyPressEvent(QKeyEvent *event)
 }
 
 // ================================================================================
+// 同步词库选中状态到内存变量 m_selectedTags
+// ================================================================================
+
+void PageQuiz::syncSelectedTags()
+{
+    m_selectedTags.clear();
+    for (const auto *btn : m_tagBtns) {
+        if (btn->isChecked()) {
+            m_selectedTags.append(btn->text());
+        }
+    }
+}
+
+// ================================================================================
 // 加载题目（优先出不认识的词，不够再从全部词库补）
 // ================================================================================
 
@@ -248,25 +402,69 @@ void PageQuiz::loadQuestions()
 
     WordManager wm;
 
-    // 优先获取用户不认识的单词
-    QVector<Word> unknownWords = wm.getUnknownWords(m_userId, m_totalQuestions);
+    // 判断是否全选（无过滤）
+    bool allSelected = (m_selectedTags.isEmpty() || m_selectedTags.size() == m_tagBtns.size());
 
-    // 如果不够，从全部词库随机补足
-    if (unknownWords.size() < m_totalQuestions) {
-        QVector<int> existingIds;
-        for (const Word &w : unknownWords) {
-            existingIds.append(w.id);
+    if (allSelected) {
+        // 原有逻辑：优先获取用户不认识的单词
+        QVector<Word> unknownWords = wm.getUnknownWords(m_userId, m_totalQuestions);
+
+        // 如果不够，从全部词库随机补足
+        if (unknownWords.size() < m_totalQuestions) {
+            QVector<int> existingIds;
+            for (const Word &w : unknownWords) {
+                existingIds.append(w.id);
+            }
+            int needCount = m_totalQuestions - unknownWords.size();
+            QVector<Word> extraWords = wm.getRandomWordsExclude(needCount, existingIds);
+            unknownWords.append(extraWords);
         }
-        int needCount = m_totalQuestions - unknownWords.size();
-        QVector<Word> extraWords = wm.getRandomWordsExclude(needCount, existingIds);
-        unknownWords.append(extraWords);
+
+        // 打乱顺序
+        std::shuffle(unknownWords.begin(), unknownWords.end(),
+                     *QRandomGenerator::global());
+
+        m_questions = unknownWords.mid(0, m_totalQuestions);
+    } else {
+        // 按选中词库过滤
+        QSet<int> usedIds;
+        QVector<Word> pooled;
+
+        // 从各选中词库收集不认识的单词
+        for (const QString &tag : m_selectedTags) {
+            wm.setTag(tag);
+            QVector<Word> tagWords = wm.getUnknownWords(m_userId, m_totalQuestions);
+            for (const Word &w : tagWords) {
+                if (!usedIds.contains(w.id)) {
+                    pooled.append(w);
+                    usedIds.insert(w.id);
+                }
+            }
+        }
+
+        // 如果不够，从选中词库随机补足
+        if (pooled.size() < m_totalQuestions) {
+            QVector<int> excludeIds;
+            for (int id : usedIds) excludeIds.append(id);
+            int need = m_totalQuestions - pooled.size();
+
+            for (const QString &tag : m_selectedTags) {
+                if (pooled.size() >= m_totalQuestions) break;
+                wm.setTag(tag);
+                QVector<Word> fillWords = wm.getRandomWordsExclude(need + 5, excludeIds);
+                for (const Word &w : fillWords) {
+                    if (!usedIds.contains(w.id)) {
+                        pooled.append(w);
+                        usedIds.insert(w.id);
+                        if (pooled.size() >= m_totalQuestions) break;
+                    }
+                }
+            }
+        }
+
+        std::shuffle(pooled.begin(), pooled.end(), *QRandomGenerator::global());
+        m_questions = pooled.mid(0, m_totalQuestions);
     }
-
-    // 打乱顺序
-    std::shuffle(unknownWords.begin(), unknownWords.end(),
-                 *QRandomGenerator::global());
-
-    m_questions = unknownWords.mid(0, m_totalQuestions);
 
     // 预生成每道题的选项
     for (int i = 0; i < m_questions.size(); ++i) {
@@ -789,6 +987,17 @@ void PageQuiz::onStartClicked()
 
     // 更新题型标签
     ui->quizTypeLabel->setText(m_isChoice ? "📝 选择题" : "✏️ 拼写题");
+
+    // 收集选中的词库标签
+    m_selectedTags.clear();
+    for (auto *btn : m_tagBtns) {
+        if (btn->isChecked()) {
+            m_selectedTags.append(btn->text());
+        }
+    }
+    // 保存偏好
+    QSettings settings("zzU", "PageQuiz");
+    settings.setValue("selectedTags", m_selectedTags);
 
     // 加载题目
     loadQuestions();
