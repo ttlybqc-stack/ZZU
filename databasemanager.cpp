@@ -94,16 +94,52 @@ bool DataBaseManager::createTables()
     // ========== 1. 创建单词表 words ==========
     // 字段说明：
     //   id       — 自增主键
-    //   word     — 英文单词（唯一约束，避免重复）
+    //   word     — 英文单词
     //   phonetic — 音标
     //   meaning  — 中文释义
     //   tag      — 单词等级标签（四级/六级/基础等）
+    //   UNIQUE(word, tag) 确保同一单词在每个词库中只出现一次
     ok = query.exec("CREATE TABLE IF NOT EXISTS words ("
                      "id INTEGER PRIMARY KEY AUTOINCREMENT,"
-                     "word TEXT NOT NULL UNIQUE,"
+                     "word TEXT NOT NULL,"
                      "phonetic TEXT,"
                      "meaning TEXT NOT NULL,"
-                     "tag TEXT)");
+                     "tag TEXT,"
+                     "UNIQUE(word, tag))");
+
+    // ===== 数据库迁移：旧版 UNIQUE(word) → UNIQUE(word, tag) =====
+    // 检查是否存在旧版唯一约束（通过尝试插入相同word不同tag来检测）
+    {
+        QSqlQuery chk;
+        chk.exec("PRAGMA index_list(words)");
+        bool hasOldSchema = false;
+        while (chk.next()) {
+            QString idx = chk.value(1).toString();
+            if (idx.contains("word") && !idx.contains("tag")) {
+                hasOldSchema = true;
+                break;
+            }
+        }
+        if (hasOldSchema) {
+            qDebug() << "检测到旧版 UNIQUE(word) 约束，执行迁移...";
+            QSqlDatabase db = QSqlDatabase::database();
+            db.transaction();
+            // 用新约束重建表
+            QSqlQuery m;
+            m.exec("CREATE TABLE words_new ("
+                   "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                   "word TEXT NOT NULL,"
+                   "phonetic TEXT,"
+                   "meaning TEXT NOT NULL,"
+                   "tag TEXT,"
+                   "UNIQUE(word, tag))");
+            m.exec("INSERT OR IGNORE INTO words_new SELECT id, word, phonetic, meaning, tag FROM words");
+            m.exec("DROP TABLE words");
+            m.exec("ALTER TABLE words_new RENAME TO words");
+            db.commit();
+            qDebug() << "迁移完成";
+        }
+    }
     if (!ok) qDebug() << "创建单词表失败：" << query.lastError().text();
 
     // ========== 2. 创建打卡表 checkins ==========
