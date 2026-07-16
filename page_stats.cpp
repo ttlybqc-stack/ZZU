@@ -165,7 +165,7 @@ void PageStats::updateWordCountChart(int days)
         int chunkIndex = 0;
         for (int start = 0; start < totalDays; start += chunkSize) {
             int end = qMin(start + chunkSize - 1, totalDays - 1);
-            QString label = dateKeys[start] + "~" + dateKeys[end];
+            QString label = dateKeys[start];
 
             int studySum = 0, reviewSum = 0;
             for (int i = start; i <= end; ++i) {
@@ -220,7 +220,7 @@ void PageStats::updateDurationChart(int days)
         int chunkIndex = 0;
         for (int start = 0; start < totalDays; start += chunkSize) {
             int end = qMin(start + chunkSize - 1, totalDays - 1);
-            QString label = dateKeys[start] + "~" + dateKeys[end];
+            QString label = dateKeys[start];
 
             int durationSum = 0;
             for (int i = start; i <= end; ++i) {
