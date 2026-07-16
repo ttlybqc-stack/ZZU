@@ -14,6 +14,7 @@ class PageReview;
 class PageStats;
 class PageSentences;
 class PageTagFilter;
+class PageEbbinghaus;
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -51,6 +52,7 @@ private:
     PageStats *m_pageStats;
     PageSentences *m_pageSentences;
     PageTagFilter *m_pageTagFilter;
+    PageEbbinghaus *m_pageEbbinghaus;
 };
 
 #endif // MAINWINDOW_H

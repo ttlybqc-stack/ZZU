@@ -208,3 +208,141 @@ void AIService::parseResponse(const QByteArray &data)
     // 解析成功，发出信号通知界面
     emit exampleReady(example);
 }
+
+// ================================================================================
+// 核心功能：生成 AI 语法测试题
+// ================================================================================
+
+// 构建语法测试题提示词（Prompt）
+// 参数：
+//   word    — 英文单词
+//   meaning — 中文释义
+// 返回：构建好的提示词字符串（要求 AI 以严格 JSON 返回）
+QString AIService::buildQuizPrompt(const QString &word, const QString &meaning) const
+{
+    return QString(
+        "你是一位严谨的英语语法老师。请针对单词 '%1'（释义：%2）出一道语法选择题，"
+        "考察学习者在真实语境中正确使用该词的能力（时态、语态、搭配、词性、句型等）。\n"
+        "要求：\n"
+        "1. 题干是一个包含 ___ 空格的英文句子或短语境\n"
+        "2. 提供 4 个选项，只有一个正确\n"
+        "3. 解析说明正确原因与常见错误\n"
+        "4. 额外给一个使用该词的正确例句（含中文翻译）\n"
+        "5. 只输出如下严格 JSON，不要任何额外文字或 Markdown 代码块：\n"
+        "{\n"
+        "  \"question\": \"...___...\",\n"
+        "  \"options\": [\"A 选项\",\"B 选项\",\"C 选项\",\"D 选项\"],\n"
+        "  \"answerIndex\": 0,\n"
+        "  \"explanation\": \"...\",\n"
+        "  \"example\": \"英文例句\\n中文翻译\"\n"
+        "}")
+        .arg(word, meaning);
+}
+
+// 对外提供的"生成语法测试题"入口函数
+// 参数与行为同 generateExample，区别是使用 JSON 模式并解析结构化结果
+void AIService::generateQuiz(const QString &word, const QString &meaning, const QString &apiKeyFromUi)
+{
+    const QString apiKey = apiKeyFromUi.trimmed().isEmpty()
+                               ? readDeepSeekApiKey()
+                               : apiKeyFromUi.trimmed();
+
+    if (apiKey.isEmpty()) {
+        emit errorOccurred("请先在主页面输入 DeepSeek API Key，或设置 DEEPSEEK_API_KEY 环境变量。");
+        return;
+    }
+
+    QNetworkRequest request(QUrl("https://api.deepseek.com/v1/chat/completions"));
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    request.setRawHeader("Authorization", QString("Bearer %1").arg(apiKey).toUtf8());
+
+    QJsonObject message;
+    message["role"] = "user";
+    message["content"] = buildQuizPrompt(word, meaning);
+
+    QJsonObject body;
+    body["model"] = "deepseek-chat";
+    body["messages"] = QJsonArray{message};
+    body["temperature"] = 0.3;
+    body["response_format"] = QJsonObject{{"type", "json_object"}};
+
+    QNetworkReply *reply = m_manager->post(request, QJsonDocument(body).toJson());
+
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() {
+        QByteArray data = reply->readAll();
+        if (reply->error() != QNetworkReply::NoError) {
+            emit errorOccurred(QString("生成测试题失败：%1").arg(reply->errorString()));
+            reply->deleteLater();
+            return;
+        }
+        parseQuizResponse(data);
+        reply->deleteLater();
+    });
+}
+
+// 解析语法测试题请求返回的 JSON 数据
+void AIService::parseQuizResponse(const QByteArray &data)
+{
+    QJsonParseError parseError;
+
+    QJsonDocument doc = QJsonDocument::fromJson(data, &parseError);
+    if (parseError.error != QJsonParseError::NoError || !doc.isObject()) {
+        emit errorOccurred("AI 返回内容不是有效的 JSON。");
+        return;
+    }
+
+    QJsonObject root = doc.object();
+    if (root.contains("error")) {
+        QJsonObject error = root["error"].toObject();
+        emit errorOccurred(error["message"].toString("AI 接口返回错误。"));
+        return;
+    }
+
+    QJsonArray choices = root["choices"].toArray();
+    if (choices.isEmpty()) {
+        emit errorOccurred("AI 没有返回测试题内容。");
+        return;
+    }
+
+    QJsonObject message = choices.first().toObject()["message"].toObject();
+    QString content = message["content"].toString().trimmed();
+    if (content.isEmpty()) {
+        emit errorOccurred("AI 返回的测试题为空。");
+        return;
+    }
+
+    // 解析 content 中的严格 JSON（题干 / 选项 / 答案 / 解析 / 例句）
+    // 容错：模型可能用 ```json 代码块包裹，或在 JSON 前后加了说明文字，
+    // 因此解析失败时尝试截取第一个 '{' 到最后一个 '}' 之间的内容再解析一次。
+    QJsonDocument quizDoc = QJsonDocument::fromJson(content.toUtf8(), &parseError);
+    if (parseError.error != QJsonParseError::NoError || !quizDoc.isObject()) {
+        int first = content.indexOf('{');
+        int last = content.lastIndexOf('}');
+        if (first != -1 && last > first) {
+            quizDoc = QJsonDocument::fromJson(content.mid(first, last - first + 1).toUtf8(), &parseError);
+        }
+    }
+    if (parseError.error != QJsonParseError::NoError || !quizDoc.isObject()) {
+        emit errorOccurred("AI 返回的测试题格式不正确（非 JSON）。");
+        return;
+    }
+
+    QJsonObject quiz = quizDoc.object();
+    QString question = quiz["question"].toString().trimmed();
+    QJsonArray opts = quiz["options"].toArray();
+    QStringList options;
+    for (const QJsonValue &v : opts) {
+        options.append(v.toString());
+    }
+    int answerIndex = quiz["answerIndex"].toInt(-1);
+    QString explanation = quiz["explanation"].toString().trimmed();
+    QString example = quiz["example"].toString().trimmed();
+
+    if (question.isEmpty() || options.size() < 2 ||
+        answerIndex < 0 || answerIndex >= options.size()) {
+        emit errorOccurred("AI 返回的测试题缺少必要字段或答案下标越界。");
+        return;
+    }
+
+    emit quizReady(question, options, answerIndex, explanation, example);
+}

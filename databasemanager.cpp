@@ -209,6 +209,29 @@ bool DataBaseManager::createTables()
     query.exec("ALTER TABLE study_log ADD COLUMN IF NOT EXISTS study_type INTEGER DEFAULT 0");
     query.exec("ALTER TABLE study_log ADD COLUMN IF NOT EXISTS duration INTEGER DEFAULT 0");
 
+    // ========== 5.5 创建艾宾浩斯复习计划表 review_schedule ==========
+    // 字段说明：
+    //   user_id       — 用户ID
+    //   word_id       — 单词ID（外键关联 words 表）
+    //   first_learned — 首次学习时间戳（秒）
+    //   last_review   — 上次复习时间戳（秒）
+    //   next_review   — 下次应复习时间戳（秒），由艾宾浩斯间隔推算
+    //   box           — 记忆箱等级 0..6，7 及以上视为已掌握(99)
+    //   review_count  — 复习次数
+    //   UNIQUE(user_id, word_id) 确保同一用户每个单词只有一条复习计划
+    ok = query.exec("CREATE TABLE IF NOT EXISTS review_schedule ("
+                    "id INTEGER PRIMARY KEY AUTOINCREMENT,"
+                    "user_id INTEGER NOT NULL,"
+                    "word_id INTEGER NOT NULL,"
+                    "first_learned INTEGER NOT NULL,"
+                    "last_review INTEGER,"
+                    "next_review INTEGER NOT NULL,"
+                    "box INTEGER NOT NULL DEFAULT 0,"
+                    "review_count INTEGER NOT NULL DEFAULT 0,"
+                    "UNIQUE(user_id, word_id),"
+                    "FOREIGN KEY(word_id) REFERENCES words(id))");
+    if (!ok) qDebug() << "创建复习计划表失败：" << query.lastError().text();
+
     // ========== 6. 创建收藏表 favorites ==========
     // 字段说明：
     //   id      — 自增主键

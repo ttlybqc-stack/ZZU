@@ -8,6 +8,7 @@
 #include "page_stats.h"
 #include "page_sentences.h"
 #include "page_tagfilter.h"
+#include "page_ebbinghaus.h"
 #include <QMessageBox>
 #include <QLabel>
 
@@ -117,14 +118,12 @@ void MainWindow::init()
     ui->pageDev2->layout()->setContentsMargins(0, 0, 0, 0);
     ui->pageDev2->layout()->addWidget(m_pageTagFilter);
 
-    // 待开发功能3（占位）
-    QVBoxLayout *layout3 = new QVBoxLayout(ui->pageDev3);
-    layout3->setContentsMargins(40, 40, 40, 40);
-    layout3->setAlignment(Qt::AlignCenter);
-    QLabel *label3 = new QLabel("🔧 待开发功能3", ui->pageDev3);
-    label3->setStyleSheet("color: #6b7280; font-size: 24px; font-weight: 600;");
-    label3->setAlignment(Qt::AlignCenter);
-    layout3->addWidget(label3);
+    // 待开发功能3：艾宾浩斯遗忘曲线 + AI 语法测试题
+    m_pageEbbinghaus = new PageEbbinghaus(m_currentUser.id, m_pageHome->getApiKey(), this);
+    ui->pageDev3->setLayout(new QVBoxLayout);
+    ui->pageDev3->layout()->setContentsMargins(0, 0, 0, 0);
+    ui->pageDev3->layout()->addWidget(m_pageEbbinghaus);
+    ui->navDev3Btn->setText("🧠 艾宾浩斯巩固");
 
     // 待开发功能4：长难句精读页面
     m_pageSentences = new PageSentences(ui->pageDev4);
@@ -311,6 +310,8 @@ void MainWindow::onNavButtonClicked(int index)
         m_pageQuiz->refresh();
     } else if (index == 6) {
         // 单词筛选页面无额外刷新逻辑
+    } else if (index == 7) {
+        m_pageEbbinghaus->refresh();
     }
 }
 

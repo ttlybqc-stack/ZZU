@@ -64,6 +64,9 @@ set(PROJECT_SOURCES
         # ===== 单词筛选 =====
         page_tagfilter.h
         page_tagfilter.cpp
+        # ===== 艾宾浩斯 + AI 语法测试题 =====
+        page_ebbinghaus.h
+        page_ebbinghaus.cpp
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
