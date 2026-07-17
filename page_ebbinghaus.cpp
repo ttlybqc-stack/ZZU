@@ -327,9 +327,43 @@ void PageEbbinghaus::refresh()
 {
     seedIfNeeded();    // 将新学单词纳入计划
     loadDueQueue();    // 加载到期复习队列
+    // 兜底：如果队列仍为空，说明是全新用户尚无任何学习记录
+    // 此时从未学单词中随机取一批纳入复习计划
+    if (m_queue.isEmpty()) {
+        seedFallback();
+        loadDueQueue();
+    }
     m_idx = 0;         // 从第一张开始
     updateStats();     // 刷新统计标签
     showCurrent();     // 显示当前卡片
+}
+
+// ============================================================================
+// seedFallback — 兜底播种
+// 【功能】当 review_schedule 为空（全新用户尚未学习任何单词）时，
+//         从 words 表中随机取最多 20 个单词纳入复习计划，
+//         初始等级 box=0，立即可以复习。
+//         确保用户首次打开页面时不会显示"复习完成"的空白状态。
+// ============================================================================
+void PageEbbinghaus::seedFallback()
+{
+    qint64 now = QDateTime::currentSecsSinceEpoch();
+    QSqlQuery q;
+    q.prepare("INSERT OR IGNORE INTO review_schedule "
+              "(user_id, word_id, first_learned, last_review, next_review, box, review_count) "
+              "SELECT ?, id, ?, ?, ?, 0, 0 FROM words "
+              "WHERE id NOT IN (SELECT word_id FROM review_schedule WHERE user_id = ?) "
+              "ORDER BY RANDOM() LIMIT 20");
+    q.addBindValue(m_userId);
+    q.addBindValue(now);
+    q.addBindValue(now);
+    q.addBindValue(now);
+    q.addBindValue(m_userId);
+    if (q.exec()) {
+        qDebug() << "[seedFallback] 从未学单词中补充" << q.numRowsAffected() << "个到复习队列";
+    } else {
+        qDebug() << "[seedFallback] 失败：" << q.lastError().text();
+    }
 }
 
 // ============================================================================

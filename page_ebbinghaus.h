@@ -76,6 +76,7 @@ private:
 
     // ---- 复习计划管理 ----
     void seedIfNeeded();                  // 播种：将已学单词纳入 review_schedule
+    void seedFallback();                  // 兜底：队列为空时从未学单词中随机取一批
     void loadDueQueue();                  // 加载到期复习队列到 m_queue
 
     // ---- 卡片状态机 ----

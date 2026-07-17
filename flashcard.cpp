@@ -223,10 +223,10 @@ void FlashCard::determineColors(const QString &tag)
 void FlashCard::applyCardStyle()
 {
     QString style = QString(R"(
-        /* 卡片整体样式：正面底色 + 灰色边框 + 圆角 */
+        /* 卡片整体样式：正面底色 + 无边框 + 圆角 */
         FlashCard {
             background-color: %1;       /* 正面底色（根据等级变化） */
-            border: 1.5px solid #e2e8f0;  /* 灰色边框 */
+            border: none;                /* 无边框，用阴影替代 */
             border-radius: 14px;        /* 圆角 */
         }
 
@@ -241,13 +241,13 @@ void FlashCard::applyCardStyle()
             border-radius: 14px;
         }
 
-        /* 等级标签：强调色文字 + 半透明白底 + 强调色边框 */
+        /* 等级标签：强调色文字 + 半透明白底 */
         #cardTag {
             font-size: 11px;
             font-weight: 600;
             color: %3;                   /* 强调色文字 */
             background-color: rgba(255,255,255,0.6);  /* 半透明白色背景 */
-            border: 1px solid %3;        /* 强调色边框 */
+            border: none;
             border-radius: 6px;
             padding: 2px 8px;
         }
@@ -351,11 +351,11 @@ void FlashCard::mouseDoubleClickEvent(QMouseEvent *event)
 //   这种方式比 CSS :hover 伪类更灵活，因为强调色是运行时动态决定的。
 void FlashCard::enterEvent(QEnterEvent *event)
 {
-    // 悬停时的样式：边框使用强调色
+    // 悬停时的样式：强调色边框（替代灰色边框）
     QString style = QString(R"(
         FlashCard {
             background-color: %1;
-            border: 1.5px solid %3;       /* 强调色边框（替代灰色） */
+            border: 1.5px solid %3;       /* 悬停时显示强调色边框 */
             border-radius: 14px;
         }
         #cardFront { background-color: transparent; }
@@ -366,7 +366,7 @@ void FlashCard::enterEvent(QEnterEvent *event)
         #cardTag {
             font-size: 11px; font-weight: 600; color: %3;
             background-color: rgba(255,255,255,0.6);
-            border: 1px solid %3; border-radius: 6px; padding: 2px 8px;
+            border: none; border-radius: 6px; padding: 2px 8px;
         }
         #cardWord { font-size: 20px; font-weight: 700; color: #2d3748; padding: 4px 0; }
         #cardPhonetic { font-size: 13px; color: #64748b; margin-bottom: 10px; }
