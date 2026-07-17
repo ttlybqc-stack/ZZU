@@ -158,5 +158,515 @@
     "en": "The reluctance of established institutions to embrace change, combined with a shortage of visionary leadership, explains why so many once-dominant companies have vanished from the marketplace.",
     "cn": "既有机构不愿拥抱变革，再加上缺乏有远见的领导，这解释了为何许多曾经主导市场的公司已从市场上消失。",
     "grammar": "主干：The reluctance..., combined with a shortage..., explains why...（不愿变革，加之缺乏…，解释了为何…）。of established institutions to embrace change 作后置定语修饰 reluctance；combined with... 过去分词短语作附加主语；why 引导宾语从句。"
+  },
+  {
+    "year": "2023.6",
+    "type": "CET-6",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "manipulate",
+    "en": "What is particularly worrying is that these discoveries are now being used to create targeted ads that can manipulate people's behavior in ways we are only beginning to understand.",
+    "cn": "尤为令人担忧的是，这些发现如今正被用于制作定向广告，这类广告能以我们才刚刚开始了解的方式操纵人们的行为。",
+    "grammar": "主干：What is worrying is that... 主语从句＋表语从句复合结构。What 引导主语从句；that 引导表语从句，其中包含 that 引导的定语从句修饰 ads；ways 后省略关系词的定语从句 we are only beginning to understand。"
+  },
+  {
+    "year": "2022.12",
+    "type": "CET-6",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "intervention",
+    "en": "Although the researchers admit that their study does not prove a cause-and-effect relationship between screen time and depression, they argue that the correlation is strong enough to suggest that reducing screen time could be a useful intervention.",
+    "cn": "尽管研究人员承认他们的研究并未证明屏幕使用时间与抑郁症之间存在因果关系，但他们认为这种相关性足够强，表明减少屏幕使用时间可能是一种有效的干预措施。",
+    "grammar": "主干：they argue that...（他们主张…）。Although 引导让步状语从句，其中 admit 后接 that 宾语从句；argue 后接 that 宾语从句，嵌套 suggest 后的 that 宾语从句，形成三层宾语从句嵌套；strong enough to suggest 为 enough to do 结构。"
+  },
+  {
+    "year": "2024.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "翻译",
+    "hard_word": "interaction",
+    "en": "The interaction between genes and environment, as many researchers have pointed out, is far more complex than previously assumed.",
+    "cn": "基因与环境之间的相互作用——正如许多研究者所指出的——远比之前认为的更复杂。",
+    "grammar": "主干：The interaction is far more complex（相互作用远比…更复杂）。as many researchers have pointed out 为 as 引导的插入语（非限制性定语从句的一种）；than previously assumed 为比较状语从句的省略形式（省略了 it was）。"
+  },
+  {
+    "year": "2024.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "翻译",
+    "hard_word": "environmental",
+    "en": "Behavior is thought to be influenced by environmental factors that shape individual development.",
+    "cn": "人们认为，行为受到塑造个体发展的环境因素的影响。",
+    "grammar": "主干：Behavior is thought to be influenced by factors（行为被认为受…因素影响）。is thought to be 为被动语态转主动翻译（译为“人们认为”）；that 引导定语从句修饰 factors，shape 在此译为“塑造”。"
+  },
+  {
+    "year": "2024.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "翻译",
+    "hard_word": "contend",
+    "en": "While some argue that genetic factors play a dominant role, others contend that environmental influences are equally significant.",
+    "cn": "虽然一些人认为遗传因素起主导作用，但另一些人主张环境影响同样重要。",
+    "grammar": "主干：others contend that...（另一些人主张…）。While 引导让步状语从句（译为“虽然”而非“当…时”）；argue 和 contend 后各接 that 宾语从句；play a dominant role 为固定搭配。"
+  },
+  {
+    "year": "2024.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "翻译",
+    "hard_word": "outcome",
+    "en": "What emerges from this research is that both genetic and environmental factors contribute to behavioral outcomes.",
+    "cn": "这项研究表明，遗传因素和环境因素共同促成行为结果。",
+    "grammar": "主干：What emerges... is that...（从…中得出的结论是…）。What 引导主语从句作主语；that 引导表语从句；contribute to 译为“促成/有助于”。"
+  },
+  {
+    "year": "2025.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "翻译",
+    "hard_word": "application",
+    "en": "Scientists have employed a variety of ways to engage the general public in their research, such as making data analysis into an online game or sample collection into a smartphone application.",
+    "cn": "科学家们采用了多种方式让公众参与他们的研究，例如将数据分析转化为在线游戏，或将样本收集转化为智能手机应用程序。",
+    "grammar": "主干：Scientists have employed a variety of ways（科学家采用了多种方法）。to engage... 不定式作目的状语修饰 ways；such as making... or ... 介词短语列举方式，making 和 collection 为并列宾语。"
+  },
+  {
+    "year": "2024.6",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "uniformity",
+    "en": "The concept of 'harmony without uniformity', advocated by Confucius, emphasizes coexistence amid diversity.",
+    "cn": "孔子倡导的“和而不同”理念强调在多样性中求共存。",
+    "grammar": "主干：The concept emphasizes coexistence（这一理念强调共存）。of 'harmony without uniformity' 介词短语作定语；advocated by Confucius 过去分词短语作后置定语；amid diversity 介词短语作状语。"
+  },
+  {
+    "year": "2021.12",
+    "type": "CET-6",
+    "paper": "第3套",
+    "section": "阅读理解",
+    "hard_word": "precisely",
+    "en": "The researchers are convinced that the elephants always know precisely where they are in relation to all the resources they need, and can therefore take shortcuts, as well as following familiar routes.",
+    "cn": "研究人员确信，大象总是精确地知道自身相对于所有所需资源的位置，因此既能抄近路，也能沿着熟悉的路线行进。",
+    "grammar": "主干：The researchers are convinced that...（研究人员确信…）。that 引导宾语从句，其中 where 引导宾语从句作 know 的宾语；they need 为省略关系词的定语从句修饰 resources；can take... as well as following... 并列谓语。"
+  },
+  {
+    "year": "2023.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "productivity",
+    "en": "The assumption that longer working hours necessarily lead to higher productivity has been challenged by studies showing that fatigue and burnout often undermine performance.",
+    "cn": "关于更长工作时间必然带来更高生产率的假设已受到研究质疑，这些研究表明疲劳与倦怠往往会损害工作表现。",
+    "grammar": "主干：The assumption has been challenged by studies（这一假设已受研究质疑）。that 引导同位语从句解释 assumption；showing... 现在分词作后置定语修饰 studies，其中 that 引导宾语从句。"
+  },
+  {
+    "year": "2022.6",
+    "type": "CET-4",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "financial",
+    "en": "Whether a student succeeds in college depends not only on their academic ability but also on how well they can manage their time, cope with stress, and maintain a healthy social life.",
+    "cn": "一个学生在大学里能否成功，不仅取决于他们的学术能力，还取决于他们能否良好地管理时间、应对压力并维持健康的社交生活。",
+    "grammar": "主干：Whether a student succeeds... depends on A and B（学生能否成功取决于A和B）。Whether 引导主语从句；not only... but also... 连接并列宾语；how well 引导宾语从句，其中 manage、cope、maintain 为三个并列不定式。"
+  },
+  {
+    "year": "2021.6",
+    "type": "CET-4",
+    "paper": "第2套",
+    "section": "写作",
+    "hard_word": "academic",
+    "en": "Given the increasing competition in the job market, it is essential that college graduates not only possess solid academic knowledge but also develop practical skills that employers value.",
+    "cn": "鉴于就业市场竞争日益激烈，大学毕业生不仅需要具备扎实的学术知识，还需要培养雇主看重的实践技能，这一点至关重要。",
+    "grammar": "主干：it is essential that...（…是至关重要的）。it 为形式主语，that 引导主语从句；从句中使用虚拟语气（possess 和 develop 均用动词原形）；not only... but also... 并列谓语；that employers value 定语从句修饰 skills。"
+  },
+  {
+    "year": "2020.9",
+    "type": "CET-4",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "independence",
+    "en": "The transition from adolescence to adulthood, which involves gaining financial independence and taking on new responsibilities, can be particularly challenging for young people who lack strong family support.",
+    "cn": "从青春期到成年的过渡——这涉及获得经济独立并承担新的责任——对于缺乏强大家庭支持的年轻人来说可能尤其具有挑战性。",
+    "grammar": "主干：The transition can be challenging for young people（这一过渡对年轻人可能具有挑战性）。from... to... 介词短语作定语修饰 transition；which 引导非限制性定语从句；who lack... 定语从句修饰 young people。"
+  },
+  {
+    "year": "2022.12",
+    "type": "CET-4",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "urbanization",
+    "en": "As urbanization continues to accelerate across the globe, cities are faced with the daunting task of providing adequate housing, transportation, and public services for rapidly growing populations.",
+    "cn": "随着全球城市化进程持续加速，城市面临着为快速增长的人口提供充足住房、交通和公共服务的艰巨任务。",
+    "grammar": "主干：cities are faced with the task（城市面临这一任务）。As 引导时间状语从句表“随着”；of providing A, B, and C 介词短语作后置定语修饰 task，providing 后接三个并列宾语。"
+  },
+  {
+    "year": "2019.6",
+    "type": "CET-6",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "enthusiast",
+    "en": "Far from being a mere hobby for technology enthusiasts, artificial intelligence has evolved into a transformative force that is reshaping industries ranging from healthcare to finance.",
+    "cn": "人工智能远非仅仅是科技爱好者的业余爱好，它已演变成一股变革性力量，正在重塑从医疗到金融等各行各业。",
+    "grammar": "主干：artificial intelligence has evolved into a force（AI已演变为一股力量）。Far from being... 介词短语作状语表“远非”；that is reshaping... 定语从句修饰 force；ranging from... to... 现在分词作后置定语修饰 industries。"
+  },
+  {
+    "year": "2021.6",
+    "type": "CET-6",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "documentary",
+    "en": "For hundreds of millions of years, turtles have struggled out of the sea to lay their eggs on sandy beaches, long before there were nature documentaries to celebrate them, or GPS satellites to track them.",
+    "cn": "数以亿年来，海龟一直挣扎着从海中爬出在沙滩上产卵，远在还没有自然纪录片来记录它们、没有GPS卫星来追踪它们的时候便是如此。",
+    "grammar": "主干：turtles have struggled out of the sea to lay eggs（海龟挣扎出海产卵）。For hundreds... 介词短语作时间状语；long before 引导时间状语从句，从句为 there be 句型，or 连接两个并列主语；celebrate 译为“记录/歌颂”。"
+  },
+  {
+    "year": "2024.6",
+    "type": "CET-6",
+    "paper": "第3套",
+    "section": "阅读理解",
+    "hard_word": "algorithm",
+    "en": "Online platforms increasingly rely on algorithms that prioritize content likely to generate strong emotional reactions, whether positive or negative, because such content keeps users engaged longer.",
+    "cn": "在线平台越来越依赖那些优先推送可能引发强烈情绪反应（无论是正面还是负面）内容的算法，因为这类内容能让用户保持更长时间的参与。",
+    "grammar": "主干：platforms rely on algorithms（平台依赖算法）。that prioritize... 定语从句修饰 algorithms；likely to generate... 形容词短语作后置定语修饰 content；whether positive or negative 为让步状语从句的省略形式；because 引导原因状语从句。"
+  },
+  {
+    "year": "2023.6",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "翻译",
+    "hard_word": "democratisation",
+    "en": "The democratisation of science, whereby ordinary citizens participate in data collection and analysis, has the potential to transform not only how research is conducted but also how the public perceives scientific inquiry.",
+    "cn": "科学的民主化——即普通公民参与数据收集与分析——不仅有潜力改变研究的开展方式，也有潜力改变公众对科学探究的认知方式。",
+    "grammar": "主干：The democratisation has the potential to transform A and B。whereby 引导定语从句（相当于 by which）修饰 democratisation；not only how... but also how... 为 not only... but also... 连接两个并列的 how 宾语从句。"
+  },
+  {
+    "year": "2020.12",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "speculation",
+    "en": "Much of what passes for economic analysis is little more than speculation dressed up in statistical language, which gives it an undeserved air of authority.",
+    "cn": "许多被当作经济分析的东西，不过是用统计语言包装起来的猜测，这赋予了它一种不应有的权威感。",
+    "grammar": "主干：Much is little more than speculation（许多东西不过是猜测）。what passes for... 名词性从句作 of 的宾语；dressed up... 过去分词作后置定语修饰 speculation；which 引导非限制性定语从句，修饰前面整个句子。"
+  },
+  {
+    "year": "2022.12",
+    "type": "CET-4",
+    "paper": "第3套",
+    "section": "写作",
+    "hard_word": "landscape",
+    "en": "No matter how the employment landscape changes, the ability to adapt quickly to new circumstances and acquire new skills will always remain valuable.",
+    "cn": "无论就业形势如何变化，快速适应新环境并掌握新技能的能力将始终具有价值。",
+    "grammar": "主干：the ability will remain valuable（这一能力将始终具有价值）。No matter how 引导让步状语从句；to adapt... and acquire... 两个并列不定式作后置定语修饰 ability。"
+  },
+  {
+    "year": "2021.12",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "profound",
+    "en": "It was not until the advent of the internet that the average person gained access to the vast repository of human knowledge that had previously been confined to libraries and academic institutions.",
+    "cn": "直到互联网的出现，普通人才能获取到此前仅限于图书馆和学术机构的人类庞大知识库。",
+    "grammar": "主干：It was not until... that... 为强调句型，被强调的是时间状语 not until the advent of the internet；that 引导定语从句修饰 knowledge；had been confined to 过去完成时被动语态。"
+  },
+  {
+    "year": "2019.12",
+    "type": "CET-6",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "substitute",
+    "en": "Despite the widespread belief that technology can substitute for human interaction in education, evidence suggests that face-to-face instruction remains irreplaceable when it comes to developing critical thinking skills.",
+    "cn": "尽管人们普遍认为技术可以在教育中替代人际互动，但证据表明在培养批判性思维技能方面，面对面教学仍然不可替代。",
+    "grammar": "主干：evidence suggests that...（证据表明…）。Despite 引导让步状语，其中 that 引导同位语从句修饰 belief；suggests 后 that 引导宾语从句；when it comes to... 固定句式表“当涉及/说到…”。"
+  },
+  {
+    "year": "2023.12",
+    "type": "CET-4",
+    "paper": "第2套",
+    "section": "翻译",
+    "hard_word": "intangible",
+    "en": "With the rapid development of mobile payment technology, an increasing number of Chinese consumers are choosing to pay for goods and services through their smartphones rather than with cash.",
+    "cn": "随着移动支付技术的快速发展，越来越多的中国消费者选择通过智能手机而非现金来支付商品和服务费用。",
+    "grammar": "主干：consumers are choosing to pay（消费者正选择支付）。With 引导伴随状语表“随着”；through smartphones rather than with cash 为 rather than 比较结构连接两个介词短语作方式状语。"
+  },
+  {
+    "year": "2024.6",
+    "type": "CET-4",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "misleading",
+    "en": "Consumers often find themselves overwhelmed by the sheer volume of choices available, which, paradoxically, makes them less satisfied with whatever they eventually decide to purchase.",
+    "cn": "消费者常常发现自己被大量可选项所淹没，而矛盾的是，这反而使他们对最终决定购买的任何商品都更不满意。",
+    "grammar": "主干：Consumers find themselves overwhelmed（消费者发现自己应接不暇）。by the volume of choices 介词短语表示原因；available 后置定语修饰 choices；which 引导非限制性定语从句；paradoxically 插入语；whatever 引导宾语从句。"
+  },
+  {
+    "year": "2022.6",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "disruptive",
+    "en": "Had it not been for the generous funding provided by private foundations, many of the groundbreaking discoveries that we now take for granted would never have been made.",
+    "cn": "若非有私人基金会提供的慷慨资助，许多我们现在认为理所当然的突破性发现永远不可能被做出。",
+    "grammar": "主干：many discoveries would never have been made（许多发现永远不可能被做出）。Had it not been for... 为省略 if 的虚拟语气倒装句（= If it had not been for...）；that 引导定语从句修饰 discoveries；take for granted 固定搭配。"
+  },
+  {
+    "year": "2020.12",
+    "type": "CET-4",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "nutrition",
+    "en": "The idea that simply providing people with information about nutrition will automatically lead to healthier eating habits ignores the powerful influence of food marketing and cultural traditions.",
+    "cn": "仅仅向人们提供营养信息就能自动带来更健康饮食习惯的想法，忽视了食品营销和文化传统的强大影响。",
+    "grammar": "主干：The idea ignores the influence（这一想法忽视了影响）。that 引导同位语从句解释 idea，从句中 providing... 动名词短语作主语，will lead to 为谓语；of food marketing and traditions 介词短语作后置定语修饰 influence。"
+  },
+  {
+    "year": "2023.6",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "翻译",
+    "hard_word": "cognitive",
+    "en": "The fact that children can acquire a second language with relative ease, while adults often struggle for years with limited success, has puzzled linguists for decades.",
+    "cn": "儿童能够相对轻松地习得第二语言，而成年人往往苦学多年却收效甚微，这一事实已困扰语言学家数十年。",
+    "grammar": "主干：The fact has puzzled linguists（这一事实困扰语言学家）。that 引导同位语从句解释 fact，从句中包含 while 引导的对比状语从句表“而”；with limited success 介词短语作伴随状语。"
+  },
+  {
+    "year": "2021.12",
+    "type": "CET-4",
+    "paper": "第1套",
+    "section": "写作",
+    "hard_word": "precisely",
+    "en": "It is precisely because traditional classroom education has its limitations that we should embrace online learning as a supplement rather than viewing it as a complete replacement.",
+    "cn": "正是因为传统课堂教育有其局限性，我们才应将在线学习作为一种补充来拥抱，而非将其视为完全替代。",
+    "grammar": "主干：It is... that... 强调句，强调原因状语 because... has its limitations；rather than viewing... 对比结构；as a supplement 和 as a complete replacement 为介词短语作宾语补足语。"
+  },
+  {
+    "year": "2022.12",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "curriculum",
+    "en": "The question of whether universities should prioritize vocational training over liberal arts education is one that has sparked heated debate among educators, employers, and policymakers alike.",
+    "cn": "大学是否应将职业培训置于通识教育之上的问题，已在教育者、雇主和政策制定者中引发了激烈争论。",
+    "grammar": "主干：The question is one（这个问题是一个）。whether 引导同位语从句解释 question；that has sparked... 定语从句修饰 one（= a question）；among... alike 介词短语表“在…中”。"
+  },
+  {
+    "year": "2024.12",
+    "type": "CET-6",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "autonomous",
+    "en": "So rapidly has the development of autonomous driving technology progressed that regulators are struggling to keep pace with the need for updated safety standards and legal frameworks.",
+    "cn": "自动驾驶技术的发展如此迅速，以至于监管机构正艰难地跟上更新安全标准和法律框架的需求。",
+    "grammar": "主干：So rapidly has... progressed that... 为 so... that... 结构的倒装形式。So + 副词置于句首引起部分倒装（has progressed）；that 引导结果状语从句，其中 the need for... 为 keep pace with 的宾语。"
+  },
+  {
+    "year": "2023.12",
+    "type": "CET-4",
+    "paper": "第3套",
+    "section": "阅读理解",
+    "hard_word": "minimal",
+    "en": "One reason why people find it difficult to save money, even when they earn a decent income, is that they tend to adjust their spending upward as their earnings increase, a phenomenon known as lifestyle inflation.",
+    "cn": "人们即使在收入不错的情况下仍觉得难以存钱的一个原因是：他们往往随着收入增加而上调支出，这一现象被称为“生活方式通胀”。",
+    "grammar": "主干：One reason is that...（一个原因是…）。why 引导定语从句修饰 reason，其中 even when 引导让步状语从句；that 引导表语从句，其中 as 引导时间状语从句；a phenomenon known as... 为同位语总结前面内容。"
+  },
+  {
+    "year": "2021.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "翻译",
+    "hard_word": "claimant",
+    "en": "What motivated him, we were to understand, was his zeal for fundamental fairness — protecting the taxpayer, controlling spending and ensuring that only the most deserving claimants received their benefits.",
+    "cn": "我们要明白，激励他的是他对「基本公平」的热忱——保护纳税人、控制开支，并确保只有最符合条件的申领者才能获得福利。",
+    "grammar": "主干：What motivated him was his zeal（激励他的是他的热忱）。What 引导主语从句；we were to understand 为插入语；破折号后 protecting, controlling and ensuring 三个并列动名词短语作同位语解释 fairness；ensuring 后 that 引导宾语从句。"
+  },
+  {
+    "year": "2022.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "spark",
+    "en": "The idea that plants have intelligence, a notion that was once dismissed as pure fantasy, has sparked heated debate among scientists for decades.",
+    "cn": "植物拥有智力这一观点——一个曾被视为纯粹幻想的概念——数十年来一直在科学界引发激烈争论。",
+    "grammar": "主干：The idea has sparked debate（这一观点引发了争论）。that plants have intelligence 为同位语从句解释 idea；a notion that was once dismissed... 为同位语（进一步解释 idea），其中 that 引导定语从句修饰 notion；among scientists 和 for decades 均为状语。"
+  },
+  {
+    "year": "2023.6",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "respiratory",
+    "en": "Children who were exposed to high concentrations of air pollution during their early years, long before they developed any awareness of environmental issues, were found to be significantly more likely to suffer from respiratory diseases in adulthood.",
+    "cn": "那些在早年——远在他们对环境问题有任何意识之前——就接触高浓度空气污染的儿童，被发现在成年后患上呼吸系统疾病的可能性显著更高。",
+    "grammar": "主干：Children were found to be more likely to suffer（儿童被发现更可能患上…）。who 引导定语从句修饰 Children；long before 引导时间状语从句修饰 exposed；in adulthood 时间状语。"
+  },
+  {
+    "year": "2025.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "pervasive",
+    "en": "So pervasive has this phenomenon become that it can now be observed in everything from casual mobile-phone photographs to official federal government publications.",
+    "cn": "这一现象已变得如此普遍，以至于从随意的手机照片到联邦政府的官方出版物中都能观察到它。",
+    "grammar": "主干：So pervasive has this phenomenon become that...（这一现象如此普遍以至于…）。So + 形容词置于句首引起倒装（has this phenomenon become）；that 引导结果状语从句；from... to... 介词短语表范围。"
+  },
+  {
+    "year": "2021.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "infrastructure",
+    "en": "In this new system, people would be able to complete online transactions with confidence, trusting both the identity of the other party and the security of the infrastructure on which the transaction was conducted.",
+    "cn": "在这一新体系中，人们能放心完成线上交易，既信任对方身份，也信任交易所在基础设施的安全性。",
+    "grammar": "主干：people would be able to complete transactions（人们能完成交易）。In this system 地点状语；trusting... 现在分词作伴随状语，其中 both A and B 并列结构；on which 引导定语从句修饰 infrastructure。"
+  },
+  {
+    "year": "2021.12",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "liability",
+    "en": "While such warnings are both appropriate and necessary, they may not, by themselves, be sufficient to protect the seller from legal liability should a product cause injury.",
+    "cn": "尽管此类警示说明既恰当又必要，但它们本身可能不足以在产品造成伤害时免除卖方的法律责任。",
+    "grammar": "主干：they may not be sufficient to protect the seller（它们可能不足以保护卖方）。While 引导让步状语从句；by themselves 插入语；should a product cause injury 为省略 if 的虚拟语气条件状语从句（= if a product should cause injury）。"
+  },
+  {
+    "year": "2023.12",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "catastrophic",
+    "en": "If we fail to take immediate and decisive action to reduce greenhouse gas emissions, climate change will, according to virtually all scientific projections, bring about catastrophic and irreversible consequences within this century.",
+    "cn": "如果我们未能采取即刻且果断的行动来减少温室气体排放，根据几乎所有科学预测，气候变化将在本世纪内带来灾难性且不可逆转的后果。",
+    "grammar": "主干：climate change will bring about consequences（气候变化将带来后果）。If 引导条件状语从句，其中 to reduce... 不定式作目的状语修饰 action；according to... 插入语作状语表依据；within this century 时间状语。"
+  },
+  {
+    "year": "2021.6",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "翻译",
+    "hard_word": "dedicated",
+    "en": "They wear jeans and sandals, eat buns for breakfast and sleep on the flagstones outside the theatre, all for the sake of securing a ticket to a performance they have dedicated months to following.",
+    "cn": "他们身穿牛仔裤和凉鞋，早餐吃小面包，夜晚睡在剧院外的石板上，这一切都是为了确保买到一张他们花了数月追随的演出的门票。",
+    "grammar": "主干：They wear..., eat... and sleep...（他们穿着…、吃…和睡…）。三个并列谓语；all for the sake of... 名词短语作状语总结前面内容；they have dedicated months to following 为省略关系词的定语从句修饰 performance。"
+  },
+  {
+    "year": "2024.12",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "unintended",
+    "en": "Not only did the policy fail to achieve its stated objectives, but it also produced a series of unintended negative consequences that, ironically, were far more damaging than the problems it was designed to solve.",
+    "cn": "该政策不仅未能实现其既定目标，反而还产生了一系列意想不到的负面后果——讽刺的是，这些后果远比它要解决的问题更具破坏性。",
+    "grammar": "主干：Not only did the policy fail, but it produced consequences（政策不仅失败了，还产生了后果）。Not only 置于句首引起倒装（did the policy fail）；that 引导定语从句修饰 consequences；ironically 插入副词作状语。"
+  },
+  {
+    "year": "2022.6",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "翻译",
+    "hard_word": "neuron",
+    "en": "Plants, recent research suggests, possess neuron-like cells that can form a nervous system remarkably similar to that found in animals, complete with neurotransmitters that facilitate electrical signaling throughout the organism.",
+    "cn": "近期研究表明，植物拥有类神经元细胞，可以形成与动物体内发现的神经系统极为相似的神经系统，并配备了在整个生物体内传导电信号的神经递质。",
+    "grammar": "主干：Plants possess cells（植物拥有细胞）。recent research suggests 为插入语；that 引导定语从句修饰 cells，其中 similar to that found in animals 为形容词短语修饰 system；complete with... 形容词短语作伴随状语，其中 that 引导定语从句修饰 neurotransmitters。"
+  },
+  {
+    "year": "2023.12",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "complexity",
+    "en": "Given the sheer complexity of the problem, which involves not only technical challenges but also deeply entrenched political and economic interests, we need at least several months to arrive at a solution that is both effective and politically viable.",
+    "cn": "鉴于问题本身的复杂性——这不仅涉及技术挑战，还涉及根深蒂固的政治与经济利益——我们至少需要数月才能找到一个既有效又在政治上可行的解决方案。",
+    "grammar": "主干：we need several months to arrive at a solution（我们需要数月找到一个解决方案）。Given... 介词短语作原因状语；which 引导非限制性定语从句修饰 complexity，其中 not only... but also... 并列结构；that is... and... 定语从句修饰 solution。"
+  },
+  {
+    "year": "2019.6",
+    "type": "CET-6",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "disoriented",
+    "en": "For hundreds of millions of years, turtles have struggled out of the sea to lay their eggs on sandy beaches, long before there were nature documentaries to celebrate them or volunteers to hand-carry the hatchlings down to the water's edge lest they become disoriented by headlights.",
+    "cn": "数亿年来，海龟一直挣扎着从海中爬出在沙滩上产卵，远在自然纪录片来歌颂它们之前，也远在志愿者用手托着小海龟走到水边以免它们被车灯迷惑之前。",
+    "grammar": "主干：turtles have struggled out of the sea to lay eggs（海龟挣扎出海产卵）。For hundreds... 时间状语；long before 引导时间状语从句，从句为 there be 句型，or 连接两个并列主语；lest 引导目的状语从句（用虚拟语气，become 用动词原形）。"
+  },
+  {
+    "year": "2020.12",
+    "type": "CET-6",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "testify",
+    "en": "Anyone who has toiled through the grueling process of preparing for a standardized test will testify that test-taking skill, whether it involves knowing when to make an educated guess or recognizing which questions are better left unanswered, matters at least as much as subject knowledge.",
+    "cn": "任何经历过标准化考试艰辛备考过程的人都会证明，应试技巧——无论是知道何时做出合理猜测，还是识别哪些问题最好不回答——至少与学科知识同样重要。",
+    "grammar": "主干：Anyone will testify that...（任何人都会证明…）。who 引导定语从句修饰 Anyone；that 引导宾语从句，从句主干为 skill matters；whether it involves A or B 为让步状语从句插入语，其中 knowing when... 和 recognizing which... 为并列动名词作 involves 的宾语。"
+  },
+  {
+    "year": "2024.6",
+    "type": "CET-4",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "sedentary",
+    "en": "The study, which followed more than 1,000 adults over a period of twelve years, found that those who maintained an active lifestyle had a dramatically lower risk of developing chronic health conditions compared with their sedentary counterparts.",
+    "cn": "这项追踪了1000多名成年人长达十二年的研究发现，那些保持积极生活方式的人与久坐不动的同龄人相比，患上慢性健康问题的风险显著更低。",
+    "grammar": "主干：The study found that...（研究发现…）。which 引导非限制性定语从句修饰 study；that 引导宾语从句，从句中 who 引导定语从句修饰 those；compared with... 过去分词短语作比较状语。"
+  },
+  {
+    "year": "2022.12",
+    "type": "CET-4",
+    "paper": "第1套",
+    "section": "写作",
+    "hard_word": "tuition",
+    "en": "Whether a university education is worth the ever-increasing cost of tuition depends, to a large extent, on whether students make full use of the resources available to them, including libraries, laboratories, and most importantly, the expertise of their professors.",
+    "cn": "大学教育是否值得不断上涨的学费，在很大程度上取决于学生是否充分利用了可用资源，包括图书馆、实验室，以及最重要的——教授的专业知识。",
+    "grammar": "主干：Whether... depends on whether...（是否…取决于是否…）。Whether 引导主语从句；to a large extent 插入语；on whether 后 whether 引导宾语从句；including... 现在分词作后置定语修饰 resources。"
+  },
+  {
+    "year": "2023.6",
+    "type": "CET-4",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "algorithm",
+    "en": "The recommendation algorithms that determine what content we see on social media platforms are designed, first and foremost, to maximize user engagement rather than to inform or educate, which explains why sensational and polarizing content so often dominates our feeds.",
+    "cn": "决定我们在社交媒体平台上看到什么内容的推荐算法，其首要设计目的是最大化用户参与度，而非告知或教育，这就解释了为什么耸人听闻和两极分化的内容如此频繁地占据我们的信息流。",
+    "grammar": "主干：The algorithms are designed to maximize engagement（算法被设计来最大化参与度）。that 引导定语从句修饰 algorithms，其中 what 引导宾语从句作 determine 的宾语；first and foremost 插入语；rather than to inform... 对比结构；which 引导非限制性定语从句修饰前面整个句子，其中 why 引导宾语从句。"
+  },
+  {
+    "year": "2024.12",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "翻译",
+    "hard_word": "steer",
+    "en": "Much of the language that central bankers use to describe monetary policy, such as 'steering the economy to a soft landing' or 'applying a gentle touch on the brakes', makes it sound like a precise science, yet nothing could be further from the truth.",
+    "cn": "央行行长用来描述货币政策的大部分措辞——比如「引导经济软着陆」或「轻踩刹车」——听着像一门精密科学，但事实远非如此。",
+    "grammar": "主干：Much of the language makes it sound like a science, yet nothing could be further from the truth（大部分措辞听着像科学，但事实远非如此）。that 引导定语从句修饰 language；such as... 介词短语列举；makes it sound like 中 it 为形式宾语，sound like... 为宾补。"
+  },
+  {
+    "year": "2025.6",
+    "type": "考研",
+    "paper": "第1套",
+    "section": "阅读理解",
+    "hard_word": "democratisation",
+    "en": "Nowhere is the tension between technological innovation and regulatory oversight more evident than in the field of artificial intelligence, where breakthroughs that could transform entire industries are racing ahead of laws that were written for a pre-AI era.",
+    "cn": "技术创新与监管之间的紧张关系在人工智能领域体现得淋漓尽致：能彻底改变整个行业的突破性进展，正快速超越那些为前AI时代制定的法律。",
+    "grammar": "主干：Nowhere is the tension more evident than in the field（紧张关系在任何地方都不如在…领域更明显）。Nowhere 否定词置于句首引起倒装（is the tension）；where 引导定语从句修饰 field，其中 that could transform... 定语从句修饰 breakthroughs；that were written... 定语从句修饰 laws。"
+  },
+  {
+    "year": "2022.6",
+    "type": "考研",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "chronic",
+    "en": "I believe that the kinds of stress that women are disproportionately exposed to tend to be not only more chronic in nature but also more deeply intertwined with their social roles, making them far more difficult to simply walk away from than the episodic stressors that men more commonly encounter.",
+    "cn": "我认为，女性不成比例地面临的那种压力，往往不仅本质上更具长期性，而且与她们的社会角色更深层地交织在一起，使得她们远比面对男性更常遇到的偶发性压力时更难简单地抽身。",
+    "grammar": "主干：I believe that...（我认为…）。that 引导宾语从句，从句主干为 the kinds of stress tend to be chronic and intertwined；that women are exposed to 为定语从句修饰 stress；not only... but also... 并列表语；making... 现在分词作结果状语，其中 more difficult... than... 比较结构。"
+  },
+  {
+    "year": "2023.12",
+    "type": "CET-6",
+    "paper": "第2套",
+    "section": "阅读理解",
+    "hard_word": "counterintuitive",
+    "en": "What scientists are increasingly discovering, somewhat counterintuitively, is that periods of deliberate rest and disengagement from work are not only beneficial but absolutely essential for the kind of creative breakthroughs that have historically driven human progress.",
+    "cn": "科学家们越来越发现——这多少有些反直觉——有意的休息和脱离工作的时期不仅有益，而且对于历史上推动人类进步的那种创造性突破绝对不可或缺。",
+    "grammar": "主干：What scientists are discovering is that...（科学家发现的是…）。What 引导主语从句；somewhat counterintuitively 插入副词作状语；that 引导表语从句，其中 not only... but also... 连接表语；that have driven... 定语从句修饰 breakthroughs。"
   }
 ]

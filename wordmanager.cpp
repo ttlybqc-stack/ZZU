@@ -1,3 +1,16 @@
+// ================================================================================
+// 文件功能概述：
+//   WordManager 实现文件 — 词库的增删改查、导入导出、搜索分页、打卡统计
+//   所属模块：业务逻辑层
+//   核心技术：
+//     - QSqlQuery 参数化绑定（防御 SQL 注入）
+//     - 数据库事务（保证导入/替换操作的原子性）
+//     - 动态 SQL 构建（根据条件拼接 WHERE 子句）
+//     - QJsonDocument 解析 JSON 词库文件
+//     - QTextStream 解析 TXT 词库文件
+//     - SQLite RANDOM() 实现随机抽取
+// ================================================================================
+
 #include "wordmanager.h"
 #include <QSqlQuery>
 #include <QSqlError>
@@ -11,20 +24,30 @@
 #include <QTextStream>
 #include <QDebug>
 
-// ============================================================================
-// ======================== 词库分类筛选 ======================================
-// ============================================================================
+// ================================================================================
+// 词库分类筛选
+// ================================================================================
 
+// 【功能】设置当前词库标签
+// 【参数】tag — 等级标签（如 "四级"、"六级"、"基础"，空=全部）
+// 【核心逻辑】直接赋值给成员变量，通过 m_currentTag 隐式影响所有后续查询
 void WordManager::setTag(const QString &tag)
 {
     m_currentTag = tag;
 }
 
+// 【功能】获取当前选中的标签
+// 【返回值】当前标签字符串，空=全部
 QString WordManager::currentTag() const
 {
     return m_currentTag;
 }
 
+// 【功能】获取所有不同的标签
+// 【参数】无
+// 【返回值】去重排序后的标签列表
+// 【核心逻辑】使用 SELECT DISTINCT 查询去重，ORDER BY 排序，
+//            过滤掉 NULL 和空字符串，确保 UI 下拉框选项干净可用
 QStringList WordManager::getDistinctTags()
 {
     QStringList tags;
@@ -35,12 +58,18 @@ QStringList WordManager::getDistinctTags()
     return tags;
 }
 
-// ============================================================================
-// ======================== 单词 CRUD 操作 ====================================
-// ============================================================================
+// ================================================================================
+// 单词 CRUD 操作
+// ================================================================================
 
-// 插入单个单词到数据库
-// 使用 INSERT OR IGNORE 避免重复插入（words 表有 UNIQUE 约束）
+// 【功能】插入单个单词到数据库
+// 【参数】word — 要插入的 Word 对象
+// 【返回值】true = 插入成功（或已存在而跳过），false = SQL 执行错误
+// 【核心逻辑】
+//   - 使用 INSERT OR IGNORE：如果 words 表的 UNIQUE(word, tag) 约束触发冲突，
+//     SQLite 不会报错，只会静默跳过。这样无论单词是否已存在，返回值都是 true，
+//     简化了调用方的错误处理逻辑。
+//   - 使用参数化绑定（prepare + bindValue）：防止 SQL 注入，处理特殊字符转义
 bool WordManager::insertWord(const Word &word)
 {
     QSqlQuery query;
@@ -53,9 +82,14 @@ bool WordManager::insertWord(const Word &word)
     return query.exec();
 }
 
-// 从 JSON 文件导入单词（追加模式）
-// JSON 文件格式要求：数组格式，每个元素包含 word, phonetic, meaning, tag 字段
-// 返回值：成功返回导入数量，失败返回 0
+// 【功能】从 JSON 文件导入单词（追加模式）
+// 【参数】filePath — JSON 文件路径
+// 【返回值】成功返回导入的单词数量，失败返回 0
+// 【核心逻辑】
+//   - 打开文件 → 解析 JSON 数组 → 遍历每个元素 → 调用 insertWord
+//   - 使用 insertWord 而非直接 INSERT，利用了 INSERT OR IGNORE 的去重特性
+//   - 返回实际插入的单词数（已存在被跳过的单词不计入 count）
+// 【为什么不使用事务】追加模式通常数据量小，不需要事务。如需要大容量追加，应使用替换模式
 int WordManager::importFromJson(const QString &filePath)
 {
     QFile file(filePath);
@@ -65,7 +99,8 @@ int WordManager::importFromJson(const QString &filePath)
         return 0;
     }
 
-    // 读取文件内容并解析为 JSON 文档
+    // 读取文件全部内容并解析为 JSON 文档
+    // readAll() 一次性读取全部内容，适合较小的词库文件
     QJsonDocument doc = QJsonDocument::fromJson(file.readAll());
     file.close();
 
@@ -78,7 +113,7 @@ int WordManager::importFromJson(const QString &filePath)
         w.phonetic = obj["phonetic"].toString();
         w.meaning  = obj["meaning"].toString();
         w.tag      = obj["tag"].toString();
-        // 插入单词，成功则计数+1
+        // 调用 insertWord，利用 INSERT OR IGNORE 避免重复
         if (insertWord(w)) count++;
     }
 
@@ -86,15 +121,19 @@ int WordManager::importFromJson(const QString &filePath)
     return count;
 }
 
-// 从 JSON 文件导入单词（替换模式）
-// 步骤：
-//   1. 打开并验证 JSON 文件
-//   2. 开启数据库事务
-//   3. 清空当前词库（DELETE FROM words）
-//   4. 重置自增序列（DELETE FROM sqlite_sequence）
-//   5. 导入新单词
-//   6. 提交事务
-// 返回值：成功返回导入数量，失败返回 -1
+// 【功能】从 JSON 文件导入单词（替换模式）
+// 【参数】filePath — JSON 文件路径
+// 【返回值】成功返回导入的单词数量，失败返回 -1
+// 【核心逻辑】
+//   1. 验证 JSON 文件格式（必须是数组，否则返回 -1）
+//   2. 开启数据库事务（transaction）
+//   3. 清空 words 表（DELETE FROM words）
+//   4. 重置自增序列（DELETE FROM sqlite_sequence WHERE name='words'）
+//   5. 遍历 JSON 逐条 INSERT（跳过 word/meaning 为空的无效数据）
+//   6. 提交事务（commit）
+//   7. 任何步骤失败都回滚（rollback），返回 -1
+// 【为何需要重置 sqlite_sequence】DELETE 不会重置自增计数器，下次 INSERT 的 id
+//   会接着之前的最大值继续递增。重置后 id 从 1 开始，保持整洁。
 int WordManager::replaceWordsFromJson(const QString &filePath)
 {
     QFile file(filePath);
@@ -103,32 +142,35 @@ int WordManager::replaceWordsFromJson(const QString &filePath)
         return -1;
     }
 
-    // 解析 JSON 并检查格式
+    // 解析 JSON 并严格检查格式 — 必须是数组，否则拒绝导入
+    // 使用 QJsonParseError 可以获取详细的错误信息用于调试
     QJsonParseError parseError;
     QJsonDocument doc = QJsonDocument::fromJson(file.readAll(), &parseError);
     file.close();
 
-    // 验证 JSON 格式是否正确
+    // 验证 JSON 格式是否正确、顶层是否为数组
     if (parseError.error != QJsonParseError::NoError || !doc.isArray()) {
         qDebug() << "JSON格式错误：" << parseError.errorString();
         return -1;
     }
 
-    // 开启数据库事务，保证数据一致性
+    // 开启数据库事务 — 确保"清空旧数据"和"导入新数据"两步的原子性
+    // 如果中途断电或出错，数据库能回滚到操作前的状态
     QSqlDatabase db = QSqlDatabase::database();
     if (!db.transaction()) {
         qDebug() << "开启事务失败：" << db.lastError().text();
         return -1;
     }
 
-    // 清空当前词库
+    // 步骤1：清空当前词库
     QSqlQuery clearQuery;
     if (!clearQuery.exec("DELETE FROM words")) {
         qDebug() << "清空旧词库失败：" << clearQuery.lastError().text();
-        db.rollback();  // 回滚事务
+        db.rollback();  // 回滚事务 — 保证数据库恢复到操作前状态
         return -1;
     }
-    // 重置 words 表的自增序列，使新导入的单词 ID 从 1 开始
+    // 步骤2：重置 words 表的自增序列，使新导入的单词 ID 从 1 开始
+    //        sqlite_sequence 是 SQLite 的内部表，记录自增字段的当前最大值
     clearQuery.exec("DELETE FROM sqlite_sequence WHERE name='words'");
 
     int count = 0;
@@ -136,17 +178,18 @@ int WordManager::replaceWordsFromJson(const QString &filePath)
     for (const QJsonValue &val : array) {
         QJsonObject obj = val.toObject();
         Word w;
-        w.word     = obj["word"].toString().trimmed();   // 去除首尾空格
+        w.word     = obj["word"].toString().trimmed();     // 去除首尾空格，避免脏数据
         w.phonetic = obj["phonetic"].toString().trimmed();
         w.meaning  = obj["meaning"].toString().trimmed();
         w.tag      = obj["tag"].toString().trimmed();
 
-        // 跳过无效数据（单词或释义为空）
+        // 过滤无效数据：单词或释义为空的行直接跳过
         if (w.word.isEmpty() || w.meaning.isEmpty()) continue;
         if (insertWord(w)) count++;
     }
 
-    // 提交事务
+    // 步骤3：提交事务
+    // commit() 失败也 rollback，确保一致性
     if (!db.commit()) {
         qDebug() << "提交词库替换失败：" << db.lastError().text();
         db.rollback();
@@ -157,13 +200,17 @@ int WordManager::replaceWordsFromJson(const QString &filePath)
     return count;
 }
 
-// 从 TXT 文件导入单词（追加模式）
-// TXT 文件格式要求：每行一个单词，格式为 "单词|音标|释义|标签"
-// 返回值：成功返回导入数量，失败返回 -1
+// 【功能】从 TXT 文件导入单词（追加模式）
+// 【参数】filePath — TXT 文件路径
+// 【返回值】成功返回导入的单词数量，失败返回 -1
+// 【TXT 文件格式】每行一个单词，字段用竖线 "|" 分隔：
+//   格式：单词|音标|释义|标签
+//   示例：abandon|/əˈbændən/|放弃|四级
+// 【核心逻辑】逐行读取 → 按 "|" 分割 → 至少需要单词和释义两个字段 → 调用 insertWord
 int WordManager::importFromTxt(const QString &filePath)
 {
     QFile file(filePath);
-    // 以只读文本方式打开文件
+    // 以只读 + 文本模式打开 — QIODevice::Text 会处理 Windows 的 \r\n 换行符
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
         qDebug() << "打不开TXT文件：" << filePath;
         return -1;
@@ -171,24 +218,24 @@ int WordManager::importFromTxt(const QString &filePath)
 
     int count = 0;
     QTextStream in(&file);
-    // 逐行读取文件
+    // 逐行读取，适合处理大型 TXT 文件（不需要整个文件读入内存）
     while (!in.atEnd()) {
         QString line = in.readLine().trimmed();
-        // 跳过空行
+        // 跳过空行（如文件末尾的空行）
         if (line.isEmpty()) continue;
 
-        // 按 "|" 分隔每行内容
+        // 按竖线 "|" 分隔每行内容
         QStringList parts = line.split('|');
         // 至少需要单词和释义两个字段
         if (parts.size() < 2) continue;
 
         Word w;
-        w.word     = parts.value(0).trimmed();   // 第1个字段：单词
+        w.word     = parts.value(0).trimmed();   // 第1个字段：英文单词
         w.phonetic = parts.value(1).trimmed();   // 第2个字段：音标
         w.meaning  = parts.value(2).trimmed();   // 第3个字段：释义
         w.tag      = parts.value(3).trimmed();   // 第4个字段：标签（可选）
 
-        // 跳过无效数据
+        // 过滤无效数据
         if (w.word.isEmpty() || w.meaning.isEmpty()) continue;
         if (insertWord(w)) count++;
     }
@@ -198,8 +245,11 @@ int WordManager::importFromTxt(const QString &filePath)
     return count;
 }
 
-// 从 TXT 文件导入单词（替换模式）
-// 逻辑与 replaceWordsFromJson 类似，区别在于解析方式
+// 【功能】从 TXT 文件导入单词（替换模式）
+// 【参数】filePath — TXT 文件路径
+// 【返回值】成功返回导入的单词数量，失败返回 -1
+// 【核心逻辑】与 replaceWordsFromJson 完全一致，只是数据源格式不同（TXT vs JSON）
+//   事务保护流程：开启事务 → 清空词库 → 重置序列 → 逐行导入 → 提交事务
 int WordManager::replaceWordsFromTxt(const QString &filePath)
 {
     QFile file(filePath);
@@ -257,28 +307,35 @@ int WordManager::replaceWordsFromTxt(const QString &filePath)
     return count;
 }
 
-// ============================================================================
-// ======================== 搜索 + 分页功能 ===================================
-// ============================================================================
+// ================================================================================
+// 搜索 + 分页功能
+// ================================================================================
 
-// 根据关键词搜索单词（不分页）
-// 搜索范围：单词和中文释义
-// 参数：keyword — 搜索关键词
-// 返回值：匹配的单词列表
+// 【功能】根据关键词搜索单词（不分页，返回所有匹配）
+// 【参数】keyword — 搜索关键词
+// 【返回值】匹配的单词列表
+// 【核心逻辑】
+//   - 使用 LIKE 进行模糊搜索，%keyword% 匹配任意位置包含关键词的字符串
+//   - 同时在 word（英文）和 meaning（中文）两个字段上搜索
+//   - 如果设置了 m_currentTag，添加 tag = :tag 条件缩小范围
+//   - 使用参数化绑定 % + keyword + % 防止 SQL 注入（LIKE 中的 % 只是通配符）
 QVector<Word> WordManager::searchWords(const QString &keyword)
 {
     QVector<Word> list;
     QSqlQuery query;
+
+    // 根据 m_currentTag 是否为空，构建不同的 SQL 语句
     if (m_currentTag.isEmpty()) {
         query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE word LIKE :keyword OR meaning LIKE :keyword");
     } else {
         query.prepare("SELECT id,word,phonetic,meaning,tag FROM words WHERE (word LIKE :keyword OR meaning LIKE :keyword) AND tag = :tag");
         query.bindValue(":tag", m_currentTag);
     }
+    // LIKE 模糊匹配：% 是 SQL 通配符，表示任意字符序列
     query.bindValue(":keyword", "%" + keyword + "%");
     query.exec();
 
-    // 将查询结果转换为 Word 对象列表
+    // 将查询结果逐行转换为 Word 结构体
     while (query.next()) {
         Word w;
         w.id       = query.value(0).toInt();
@@ -292,8 +349,10 @@ QVector<Word> WordManager::searchWords(const QString &keyword)
     return list;
 }
 
-// 获取单词总数
-// 返回值：数据库中单词的总数量
+// 【功能】获取单词总数
+// 【参数】无（隐式使用 m_currentTag 过滤）
+// 【返回值】单词总数
+// 【核心逻辑】根据 m_currentTag 决定是否加 WHERE 条件
 int WordManager::getWordCount()
 {
     if (m_currentTag.isEmpty()) {
@@ -310,11 +369,16 @@ int WordManager::getWordCount()
     return 0;
 }
 
+// 【功能】获取词库总单词数（语义别名）
 int WordManager::getTotalWordCount()
 {
     return getWordCount();
 }
 
+// 【功能】获取用户已掌握单词数（标记 is_known=1 的去重单词数）
+// 【参数】userId — 用户 ID
+// 【返回值】已掌握单词数
+// 【核心逻辑】COUNT(DISTINCT word_id) 确保同一单词多次标记只算一次
 int WordManager::getLearnedWordCount(int userId)
 {
     QSqlQuery query;
@@ -326,6 +390,9 @@ int WordManager::getLearnedWordCount(int userId)
     return 0;
 }
 
+// 【功能】获取用户收藏单词数
+// 【参数】userId — 用户 ID
+// 【返回值】收藏单词数量
 int WordManager::getFavoriteCount(int userId)
 {
     QSqlQuery query;
@@ -337,12 +404,19 @@ int WordManager::getFavoriteCount(int userId)
     return 0;
 }
 
-// ============================================================================
-// ======================== 测试功能 ==========================================
-// ============================================================================
+// ================================================================================
+// 测试功能 — 随机抽取
+// ================================================================================
 
-// 从 words 表随机获取 count 个单词
-// 使用 SQLite 的 ORDER BY RANDOM() 实现随机抽取
+// 【功能】从 words 表随机获取 count 个单词
+// 【参数】count — 需要的单词数量
+// 【返回值】随机单词列表
+// 【核心逻辑】
+//   - 使用 SQLite 的 ORDER BY RANDOM() 实现随机排序
+//   - 通过 LIMIT 限制返回数量
+//   - RANDOM() 是 SQLite 内置函数，返回伪随机数（每次查询结果不同）
+// 【性能注意】ORDER BY RANDOM() 在大型表上较慢（需要全表扫描 + 排序），
+//   但对于 10 万级别的单词表，SQLite 处理速度足够快
 QVector<Word> WordManager::getRandomWords(int count)
 {
     QVector<Word> list;
@@ -368,24 +442,49 @@ QVector<Word> WordManager::getRandomWords(int count)
     return list;
 }
 
-// 获取用户不认识的单词（study_log 中 is_known=0 的单词）
-// 通过子查询从 study_log 中找出用户标记为不认识且最近未标记为认识的单词
+// 【功能】获取用户不认识的单词（用于复习测验）
+// 【参数】userId — 用户 ID
+// 【参数】count  — 需要的单词数量
+// 【返回值】用户不认识的单词列表（随机排序）
+// 【核心逻辑】这是一个复杂子查询，用于精确判断用户是否"已经认识"某个单词：
+//
+//   排除条件：word_id NOT IN (以下子查询)
+//   子查询逻辑（关键！）：
+//     SELECT sl2.word_id FROM study_log sl2
+//     WHERE sl2.user_id = :uid1
+//       AND sl2.is_known = 1                    -- 用户标记为"认识"的记录
+//       AND sl2.id = (                          -- 只取该单词的最新一条记录
+//         SELECT MAX(sl3.id) FROM study_log sl3
+//         WHERE sl3.word_id = sl2.word_id
+//           AND sl3.user_id = :uid2
+//       )
+//
+//   为什么需要 MAX(id) 这个子查询：
+//   用户的学习流程可能是：标记认识 → 过几天忘了 → 标记不认识 → 重新学习 → 标志认识
+//   如果只简单地排除 is_known=1 的所有记录，之前标记认识但后来标记不认识的单词
+//   也会被排除。用 MAX(id) 取最新记录可以确保只根据"最近一次"的判断来决定。
 QVector<Word> WordManager::getUnknownWords(int userId, int count)
 {
     QVector<Word> list;
     QSqlQuery query;
+
+    // 构建 SQL：先从 words 表排除用户最近认识过的单词，再随机排序取 count 条
     QString baseSql =
         "SELECT w.id, w.word, w.phonetic, w.meaning, w.tag FROM words w "
-        "WHERE w.id NOT IN ("
+        "WHERE w.id NOT IN ("           // 排除条件开始
         "  SELECT sl2.word_id FROM study_log sl2 "
         "  WHERE sl2.user_id = :uid1 "
-        "  AND sl2.is_known = 1 "
-        "  AND sl2.id = (SELECT MAX(sl3.id) FROM study_log sl3 "
+        "  AND sl2.is_known = 1 "       // 标记为认识
+        "  AND sl2.id = (SELECT MAX(sl3.id) FROM study_log sl3 "  // 取该词最新记录
         "                WHERE sl3.word_id = sl2.word_id AND sl3.user_id = :uid2)"
-        ") ";
+        ") ";                          // 排除条件结束
+
+    // 如果有词库标签限制，追加 AND w.tag = :tag
     if (!m_currentTag.isEmpty()) {
         baseSql += " AND w.tag = :tag ";
     }
+
+    // 随机排序 + 限制数量
     baseSql += " ORDER BY RANDOM() LIMIT :limit";
 
     query.prepare(baseSql);
@@ -409,39 +508,60 @@ QVector<Word> WordManager::getUnknownWords(int userId, int count)
     return list;
 }
 
-// 从 words 表随机获取 count 个单词，排除指定 ID 列表
-// 用于生成选择题的干扰项：保证干扰项与正确答案不同
+// 【功能】随机获取单词但排除指定 ID 列表
+// 【参数】count      — 需要的单词数量
+// 【参数】excludeIds — 要排除的单词 ID 列表
+// 【返回值】不包含排除 ID 的随机单词列表
+// 【核心逻辑】
+//   - 动态构建 WHERE id NOT IN (:ex0, :ex1, :ex2, ...) 子句
+//   - 每个占位符独立命名（:ex0, :ex1...），因为 QSqlQuery 不支持数组绑定
+//   - 使用参数化绑定而非字符串拼接，防止 SQL 注入
+//   - 为什么需要排除功能：生成选择题时，正确答案已经作为选项 A，干扰项（B/C/D）
+//     不能和正确答案重复，所以需要从候选中排除正确答案的 ID
 QVector<Word> WordManager::getRandomWordsExclude(int count, const QVector<int> &excludeIds)
 {
     QVector<Word> list;
-    if (count <= 0) return list;
+    if (count <= 0) return list;  // 边界检查
 
     QSqlQuery query;
-    // 构建排除条件
+
+    // 动态构建 SQL：根据排除列表大小生成对应数量的占位符
     QString sql = "SELECT id,word,phonetic,meaning,tag FROM words";
     QStringList conditions;
+
+    // 如果排除列表非空，构建 id NOT IN (:ex0, :ex1, ...) 条件
     if (!excludeIds.isEmpty()) {
         QStringList placeholders;
         for (int i = 0; i < excludeIds.size(); ++i) {
-            placeholders << QString(":ex%1").arg(i);
+            placeholders << QString(":ex%1").arg(i);  // 生成 :ex0, :ex1, :ex2...
         }
         conditions << ("id NOT IN (" + placeholders.join(",") + ")");
     }
+
+    // 如果当前有标签过滤，添加 tag 条件
     if (!m_currentTag.isEmpty()) {
         conditions << "tag = :tag";
     }
+
+    // 用 AND 连接所有条件
     if (!conditions.isEmpty()) {
         sql += " WHERE " + conditions.join(" AND ");
     }
+
     sql += " ORDER BY RANDOM() LIMIT :limit";
 
     query.prepare(sql);
+
+    // 绑定所有排除 ID 的参数
     for (int i = 0; i < excludeIds.size(); ++i) {
         query.bindValue(QString(":ex%1").arg(i), excludeIds[i]);
     }
+
+    // 绑定标签参数（如果有）
     if (!m_currentTag.isEmpty()) {
         query.bindValue(":tag", m_currentTag);
     }
+
     query.bindValue(":limit", count);
     query.exec();
 
@@ -457,9 +577,9 @@ QVector<Word> WordManager::getRandomWordsExclude(int count, const QVector<int> &
     return list;
 }
 
-// 获取搜索结果数量
-// 参数：keyword — 搜索关键词
-// 返回值：匹配的单词数量
+// 【功能】获取搜索结果数量
+// 【参数】keyword — 搜索关键词
+// 【返回值】匹配的单词数量
 int WordManager::getSearchCount(const QString &keyword)
 {
     QSqlQuery query;
@@ -475,11 +595,12 @@ int WordManager::getSearchCount(const QString &keyword)
     return 0;
 }
 
-// 获取分页单词列表（无搜索条件）
-// 参数：
-//   offset — 起始偏移量（从 0 开始）
-//   limit  — 每页数量
-// 返回值：当前页的单词列表
+// 【功能】获取分页单词列表（无搜索条件）
+// 【参数】offset — 起始偏移量（第一页 = 0）
+// 【参数】limit  — 每页数量
+// 【返回值】当前页的单词列表
+// 【核心逻辑】LIMIT :limit OFFSET :offset 是 SQL 标准分页语法，
+//            SQLite 原生支持，无需额外处理
 QVector<Word> WordManager::getWordsPaged(int offset, int limit)
 {
     QVector<Word> list;
@@ -507,16 +628,15 @@ QVector<Word> WordManager::getWordsPaged(int offset, int limit)
     return list;
 }
 
-// ============================================================================
-// ======================== 按标签筛选 ========================================
-// ============================================================================
+// ================================================================================
+// 按标签筛选
+// ================================================================================
 
-// 按标签获取分页单词列表
-// 参数：
-//   tag    — 单词等级标签（"基础"/"四级"/"六级"，空字符串表示全部）
-//   offset — 起始偏移量
-//   limit  — 每页数量
-// 返回值：当前页的单词列表
+// 【功能】按标签获取分页单词列表
+// 【参数】tag    — 等级标签（空=全部）
+// 【参数】offset — 起始偏移量
+// 【参数】limit  — 每页数量
+// 【返回值】指定标签下当前页的单词列表
 QVector<Word> WordManager::getWordsByTag(const QString &tag, int offset, int limit)
 {
     QVector<Word> list;
@@ -544,9 +664,9 @@ QVector<Word> WordManager::getWordsByTag(const QString &tag, int offset, int lim
     return list;
 }
 
-// 按标签统计单词数量
-// 参数：tag — 单词等级标签（空字符串表示全部）
-// 返回值：符合条件的单词数量
+// 【功能】按标签统计单词数量
+// 【参数】tag — 等级标签（空=全部）
+// 【返回值】符合条件的单词数量
 int WordManager::getWordsByTagCount(const QString &tag)
 {
     QSqlQuery query;
@@ -561,16 +681,15 @@ int WordManager::getWordsByTagCount(const QString &tag)
     return 0;
 }
 
-// ============================================================================
-// ======================== 搜索 + 分页功能 ===================================
-// ============================================================================
+// ================================================================================
+// 搜索 + 分页功能
+// ================================================================================
 
-// 搜索并分页获取单词列表
-// 参数：
-//   keyword — 搜索关键词
-//   offset  — 起始偏移量
-//   limit   — 每页数量
-// 返回值：搜索结果的当前页单词列表
+// 【功能】搜索并分页获取单词列表
+// 【参数】keyword — 搜索关键词（LIKE 模糊匹配 word 和 meaning 字段）
+// 【参数】offset  — 起始偏移量
+// 【参数】limit   — 每页数量
+// 【返回值】搜索结果的当前页单词列表
 QVector<Word> WordManager::searchWordsPaged(const QString &keyword, int offset, int limit)
 {
     QVector<Word> list;
@@ -599,15 +718,15 @@ QVector<Word> WordManager::searchWordsPaged(const QString &keyword, int offset, 
     return list;
 }
 
-// ============================================================================
-// ======================== 单词查询功能 =======================================
-// ============================================================================
+// ================================================================================
+// 单词查询功能
+// ================================================================================
 
-// 根据 ID 查询单词
-// 参数：
-//   id   — 单词 ID
-//   word — 输出参数，存储查询结果
-// 返回值：true 表示查询成功，false 表示未找到
+// 【功能】根据 ID 精确查询单词
+// 【参数】id   — 单词 ID（主键）
+// 【参数】word — 输出参数，存储查询到的单词数据
+// 【返回值】true = 找到该 ID 的单词，false = 未找到
+// 【核心逻辑】使用主键查询，速度最快（O(log n) 或 O(1)，取决于 B-Tree 索引）
 bool WordManager::getWordById(int id, Word &word)
 {
     QSqlQuery query;
@@ -625,8 +744,10 @@ bool WordManager::getWordById(int id, Word &word)
     return false;
 }
 
-// 获取所有单词（用于导出 PDF）
-// 返回值：数据库中所有单词的列表，按 ID 排序
+// 【功能】获取所有单词（用于 PDF 导出）
+// 【参数】无（隐式使用 m_currentTag 过滤）
+// 【返回值】数据库中所有单词的列表，按 ID 升序排列
+// 【使用场景】用户点击"导出 PDF"时调用，一次性获取全部单词数据
 QVector<Word> WordManager::getAllWords()
 {
     QVector<Word> words;
@@ -652,20 +773,29 @@ QVector<Word> WordManager::getAllWords()
     return words;
 }
 
-// ============================================================================
-// ======================== 打卡功能 ==========================================
-// ============================================================================
+// ================================================================================
+// 打卡功能
+// ================================================================================
 
-// 用户今日打卡
-// 使用 INSERT OR IGNORE 确保同一用户同一天只能打卡一次
-// 参数：userId — 用户 ID
-// 返回值：true 表示打卡成功，false 表示今日已打卡或失败
+// 【功能】用户今日打卡
+// 【参数】userId — 用户 ID
+// 【返回值】true = 打卡成功（今日首次），false = 今日已打卡或 SQL 错误
+// 【核心逻辑】
+//   1. 使用 INSERT OR IGNORE 插入打卡记录
+//   2. checkins 表的 UNIQUE(user_id, checkin_date) 约束确保同天只能一条记录
+//   3. 如果今日已打卡，INSERT 会被静默忽略（numRowsAffected() = 0）
+//   4. 如果今日未打卡，INSERT 成功（numRowsAffected() = 1）
+// 【设计考量】
+//   使用 numRowsAffected() > 0 判断是否新增，比先 SELECT 再 INSERT 少一次查询。
+//   这是利用数据库唯一约束实现"UPSERT"语义的简洁方式。
 bool WordManager::checkInToday(int userId)
 {
     QSqlQuery query;
+    // INSERT OR IGNORE：利用 UNIQUE 约束实现去重打卡
     query.prepare("INSERT OR IGNORE INTO checkins (user_id, checkin_date) VALUES (:uid, :date)");
     query.bindValue(":uid", userId);
-    // 使用当前日期格式 "yyyy-MM-dd"
+    // 使用 QDate::currentDate() 获取当前系统日期，格式化为 "yyyy-MM-dd"
+    // 注意：格式必须与数据库中的 checkin_date 字段格式一致
     query.bindValue(":date", QDate::currentDate().toString("yyyy-MM-dd"));
 
     if (!query.exec()) {
@@ -673,14 +803,14 @@ bool WordManager::checkInToday(int userId)
         return false;
     }
 
-    // numRowsAffected() > 0 表示插入成功（即今日未打卡）
-    // numRowsAffected() == 0 表示今日已打卡（UNIQUE 约束导致插入被忽略）
+    // numRowsAffected() > 0 → 插入成功（今日首次打卡）
+    // numRowsAffected() == 0 → 被 IGNORE 跳过（今日已打卡）
     return query.numRowsAffected() > 0;
 }
 
-// 获取用户累计打卡天数
-// 参数：userId — 用户 ID
-// 返回值：用户累计打卡的天数
+// 【功能】获取用户累计打卡天数
+// 【参数】userId — 用户 ID
+// 【返回值】用户所有历史打卡天数的总和
 int WordManager::getCheckinCount(int userId)
 {
     QSqlQuery query;
@@ -692,18 +822,22 @@ int WordManager::getCheckinCount(int userId)
     return 0;
 }
 
-// ============================================================================
-// ======================== 学习统计 ==========================================
-// ============================================================================
+// ================================================================================
+// 学习统计
+// ================================================================================
 
-// 获取用户今日学习单词数
-// 统计 study_log 表中今日用户标记认识/不认识的不同单词数量
-// 参数：userId — 用户 ID
-// 返回值：用户今日学习的单词数量
+// 【功能】获取用户今日学习单词数
+// 【参数】userId — 用户 ID
+// 【返回值】今日学习的去重单词数量
+// 【核心逻辑】
+//   - 使用 DATE(study_time) = DATE('now') 匹配今天的学习记录
+//   - 使用 COUNT(DISTINCT word_id) 去重计数，同一单词今天标记多次只算一次
+//   - DATE('now') 是 SQLite 内置函数，返回当前 UTC 日期；
+//     与 QDate::currentDate() 可能存在时区差异，但同一天内不会有问题
 int WordManager::getTodayStudyCount(int userId)
 {
     QSqlQuery query;
-    // 使用 DISTINCT word_id 避免同一单词多次标记导致重复计数
+    // DISTINCT word_id 确保同一单词多次标记只计为一次学习
     query.prepare("SELECT COUNT(DISTINCT word_id) FROM study_log "
                   "WHERE user_id = :user_id AND DATE(study_time) = DATE('now')");
     query.bindValue(":user_id", userId);
