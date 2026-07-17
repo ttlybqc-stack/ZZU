@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(xiaoxueqi791 VERSION 0.1 LANGUAGES CXX)
+project(demo02 VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
@@ -70,35 +70,36 @@ set(PROJECT_SOURCES
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
-    qt_add_executable(xiaoxueqi791
+    qt_add_executable(demo02
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         100.json
         long_sentences.json
+        app.rc
         resources.qrc
     )
 else()
     if(ANDROID)
-        add_library(xiaoxueqi791 SHARED
+        add_library(demo02 SHARED
             ${PROJECT_SOURCES}
         )
     else()
-        add_executable(xiaoxueqi791
+        add_executable(demo02
             ${PROJECT_SOURCES}
         )
     endif()
 endif()
 
-target_link_libraries(xiaoxueqi791 PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::Charts)
+target_link_libraries(demo02 PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::Sql Qt${QT_VERSION_MAJOR}::Network Qt${QT_VERSION_MAJOR}::PrintSupport Qt${QT_VERSION_MAJOR}::Charts)
 
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/100.json DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/long_sentences.json DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/word_banks DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
 
 if(${QT_VERSION} VERSION_LESS 6.1.0)
-  set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.xiaoxueqi791)
+  set(BUNDLE_ID_OPTION MACOSX_BUNDLE_GUI_IDENTIFIER com.example.demo02)
 endif()
-set_target_properties(xiaoxueqi791 PROPERTIES
+set_target_properties(demo02 PROPERTIES
     ${BUNDLE_ID_OPTION}
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
@@ -107,12 +108,12 @@ set_target_properties(xiaoxueqi791 PROPERTIES
 )
 
 include(GNUInstallDirs)
-install(TARGETS xiaoxueqi791
+install(TARGETS demo02
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
 if(QT_VERSION_MAJOR EQUAL 6)
-    qt_finalize_executable(xiaoxueqi791)
+    qt_finalize_executable(demo02)
 endif()

@@ -15,6 +15,7 @@
 #include "wordmanager.h"
 #include "logindialog.h"
 #include <QApplication>
+#include <QIcon>
 
 // ================================================================================
 // main() — 程序入口函数
@@ -55,6 +56,7 @@ int main(int argc, char *argv[])
     // 创建 Qt 应用程序实例
     // QApplication 是 Qt GUI 程序的基石，管理事件循环和全局设置
     QApplication a(argc, argv);
+    a.setWindowIcon(QIcon(":/app_icon.ico"));
 
     // ===== 初始化数据库连接 =====
     // 获取 DataBaseManager 单例并建立 SQLite 数据库连接
