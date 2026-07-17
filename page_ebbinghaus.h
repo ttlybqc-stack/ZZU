@@ -1,125 +1,152 @@
-// ============================================================================
-// 文件名：page_ebbinghaus.h
-// 功能概述：艾宾浩斯遗忘曲线复习页面头文件 —— 基于记忆箱等级系统管理
-//          单词复习计划。核心设计：
-//          1. 维护 review_schedule 表（记忆箱等级 box / 下次复习日期 next_review）
-//          2. 集成 AIService 生成 AI 语法测验题（DeepSeek API）
-//          3. API 不可用时自动回退到手动"记得/忘记"判断模式
-//          4. 答对→升级记忆箱，答错→归零，按艾宾浩斯间隔计算下次复习时间
-// ============================================================================
-
 #ifndef PAGE_EBBINGHAUS_H
 #define PAGE_EBBINGHAUS_H
 
 #include <QWidget>
 #include <QVariantMap>
 #include <QList>
+#include <QHash>
+#include <QStringList>
 
-class AIService;       // 前向声明 AI 服务类
+class AIService;
 class QLabel;
 class QPushButton;
 class QButtonGroup;
+class QStackedWidget;
+class QScrollArea;
 
-// PageEbbinghaus 类 —— 艾宾浩斯遗忘曲线 + AI 语法测试题 复习页
+// 单个单词的语法题缓存
+struct QuizItem {
+    bool requested = false;     // 是否已发起请求
+    bool ready = false;         // 是否已就绪（成功或降级）
+    bool fallback = false;      // 是否降级为手动回忆
+    QString fallbackReason;     // 降级原因
+    QString question;
+    QStringList options;
+    int answerIndex = -1;
+    QString explanation;
+    QString example;
+};
+
+// 艾宾浩斯遗忘曲线绘制控件：概念曲线（无复习灰虚线 + 按间隔复习橙实线）
+// + 当前单词在曲线上的位置标记（随记忆箱 box 左右移动，升级后间隔变长→右移）
+class ForgettingCurveWidget : public QWidget
+{
+    Q_OBJECT
+public:
+    explicit ForgettingCurveWidget(QWidget *parent = nullptr);
+    // box<0 隐藏标记；>=7 视为已掌握。nextReview 为该单词下次复习时间戳(秒)，
+    // 传入后标记文案用"真实剩余时间"，到期/逾期显示"现在该巩固"；<0 时退回按档位间隔估算。
+    void setCurrentBox(int box, qint64 nextReview = -1);
+
+protected:
+    void paintEvent(QPaintEvent *event) override;
+
+private:
+    int m_currentBox = -1;
+    bool m_mastered = false;
+    qint64 m_nextReview = -1;
+};
+
+// PageEbbinghaus — 艾宾浩斯遗忘曲线 + AI 语法测试题 复习页
 // 设计：
 //   1. 复习计划表 review_schedule 记录每个单词的记忆箱等级(box)与下次复习时间
 //   2. 打开页面时，把"已学会"的单词(is_known=1)纳入计划，并取出所有到期单词
-//   3. 每张卡片先显示单词，点击"AI 出语法题"调用 DeepSeek 生成语法选择题
+//   3. 进入复习即自动为这些单词确定语法题（程序运行时请求 DeepSeek 并缓存），无需手动点按钮
 //   4. 用户作答后按对错更新 box（对→升级，错→归零），并写入下次复习时间
-//   5. 无 API Key / 网络失败时，自动退化为"手动回忆"模式，功能始终可用
+//   5. 无 API Key / 网络失败时，对应单词自动退化为"手动回忆"模式，功能始终可用
 class PageEbbinghaus : public QWidget
 {
     Q_OBJECT
 public:
-    // 构造函数：传入用户 ID 和 API Key，初始化 UI 和 AIService
-    // @param userId 当前登录用户主键
-    // @param apiKey DeepSeek / OpenAI API 密钥
-    // @param parent 父级 Widget
     explicit PageEbbinghaus(int userId, const QString &apiKey, QWidget *parent = nullptr);
-
-    // 刷新整页：播种新单词 → 加载到期队列 → 展示第一张卡片
     void refresh();
 
 private slots:
-    // "AI 出语法题"按钮点击：异步调用 AIService 生成题目
-    void onGenerateClicked();
-
-    // AI 题目生成成功回调：接收题目数据并展示
-    // @param question     题目文本
-    // @param options      4 个选项
-    // @param answerIndex  正确答案索引
-    // @param explanation  解析文本
-    // @param example      例句
     void onQuizReady(const QString &question, const QStringList &options, int answerIndex,
                      const QString &explanation, const QString &example);
-
-    // AI 服务错误回调：切换到手动回忆模式
-    // @param message 错误描述信息
     void onAiError(const QString &message);
-
-    // 选项按钮点击：判断对错并展示结果
-    // @param index 被点击选项索引（0~3）
     void onOptionClicked(int index);
-
-    // "下一张"按钮点击：保存当前结果，切换到下一张卡片（AI 模式）
     void onNextClicked();
-
-    // "我记得了"按钮点击：手动模式下写入正确结果并切换（手动模式）
     void onRememberedClicked();
-
-    // "没记住"按钮点击：手动模式下写入错误结果并切换（手动模式）
     void onForgotClicked();
+    void onStartReviewClicked();   // 列表模式：开始巩固（复习所有到期单词）
+    void onBackToList();           // 复习模式：返回列表
 
 private:
-    // ---- UI 构建 ----
-    void setupUi();                       // 纯代码构建完整卡片 UI
+    void setupUi();
+    void seedIfNeeded();
+    void loadDueQueue();
+    void showCurrent();
+    void showQuiz();
+    void showResult(bool remembered);
+    void applyResult(bool remembered);
+    void updateStats();
+    void resetCard();
 
-    // ---- 复习计划管理 ----
-    void seedIfNeeded();                  // 播种：将已学单词纳入 review_schedule
-    void seedFallback();                  // 兜底：队列为空时从未学单词中随机取一批
-    void loadDueQueue();                  // 加载到期复习队列到 m_queue
+    // 列表模式：已知单词清单 + 选中词曲线/倒计时
+    void loadWordList();          // 加载该用户所有已知单词（按下次复习时间排序）
+    void buildList();             // 重建已知单词列表控件
+    void selectWord(int index);   // 选中某词，刷新顶部曲线与倒计时
+    void updateStartButton();     // 更新"开始巩固"文案与可用状态
 
-    // ---- 卡片状态机 ----
-    void showCurrent();                   // 展示当前卡片（单词+进度+记忆箱等级）
-    void showQuiz();                      // 展示 AI 语法题目和选项
-    void showFallback(const QString &reason); // 回退到手动回忆模式
-    void showResult(bool remembered);     // 展示答题结果和解析
-    void applyResult(bool remembered);    // 艾宾浩斯核心：根据对错更新记忆箱等级
-    void updateStats();                   // 更新顶部统计标签（已学/待巩固/已掌握）
-    void resetCard();                     // 重置卡片 UI 状态
+    // 自动出题管线：进入复习时为所有到期单词请求并缓存语法题
+    void ensureQuizGeneratedAll();
+    void pumpGeneration();
+    void displayQuiz(const QuizItem &q);
+    void displayFallback(const QuizItem &q);
 
-    // ---- 成员变量 ----
-    int m_userId;                         // 当前用户 ID
-    QString m_apiKey;                     // AI API 密钥（可运行时从 QSettings 更新）
-    AIService *m_ai;                      // AI 服务对象（DeepSeek API 异步调用）
+    int m_userId;
+    QString m_apiKey;
+    AIService *m_ai;
 
-    QList<QVariantMap> m_queue;           // 到期复习队列（word_id, word, meaning, phonetic, box）
-    int m_idx = -1;                       // 当前卡片在队列中的索引
+    QList<QVariantMap> m_queue;
+    int m_idx = -1;
 
-    // ---- 当前题目状态 ----
-    QString m_curQuestion;                // 当前题目文本
-    QStringList m_curOptions;             // 当前选项列表（4 个）
-    int m_curAnswer = -1;                 // 正确答案索引（0~3）
-    QString m_curExplanation;             // 答案解析
-    QString m_curExample;                 // 例句
-    bool m_answered = false;              // 是否已作答（防止重复点击）
-    bool m_fallback = false;              // 是否处于手动回忆回退模式
-    bool m_lastRemembered = false;        // 上一张卡片的对错结果
+    // 语法题缓存（key = word_id）与生成队列
+    QHash<int, QuizItem> m_quizCache;
+    QList<int> m_genQueue;       // 待请求的 word_id
+    bool m_genInFlight = false;  // 是否有请求在途
+    int m_pendingWordId = -1;    // 当前在途请求对应的 word_id
 
-    // ---- UI 组件（纯代码创建） ----
-    QLabel *m_statsLabel;                 // 顶部统计条（已学/待巩固/已掌握）
-    QLabel *m_wordLabel;                  // 英文单词大字显示
-    QLabel *m_phoneticLabel;              // 音标显示
-    QLabel *m_meaningLabel;               // 中文释义（仅在手动模式可见）
-    QPushButton *m_generateBtn;           // "AI 出语法题"按钮
-    QLabel *m_statusLabel;                // 状态提示（进度/记忆箱等级/错误信息）
-    QLabel *m_questionLabel;              // 题目文本标签
-    QList<QPushButton*> m_optionBtns;     // 4 个选项按钮列表
-    QButtonGroup *m_optionGroup;          // 选项按钮组（互斥选中管理）
-    QLabel *m_explainLabel;               // 解析/例句标签（富文本）
-    QPushButton *m_nextBtn;               // "下一张"按钮
-    QPushButton *m_rememberedBtn;         // "我记得了"按钮（手动模式用）
-    QPushButton *m_forgotBtn;             // "没记住"按钮（手动模式用）
+    // 当前题目状态
+    QString m_curQuestion;
+    QStringList m_curOptions;
+    int m_curAnswer = -1;
+    QString m_curExplanation;
+    QString m_curExample;
+    bool m_answered = false;
+    bool m_fallback = false;
+    bool m_lastRemembered = false;
+
+    // UI 组件
+    QLabel *m_statsLabel;
+    ForgettingCurveWidget *m_curve;
+    QLabel *m_wordLabel;
+    QLabel *m_phoneticLabel;
+    QLabel *m_meaningLabel;
+    QLabel *m_statusLabel;
+    QLabel *m_questionLabel;
+    QList<QPushButton*> m_optionBtns;
+    QButtonGroup *m_optionGroup;
+    QLabel *m_explainLabel;
+    QPushButton *m_nextBtn;
+    QPushButton *m_rememberedBtn;
+    QPushButton *m_forgotBtn;
+
+    // 列表模式组件
+    QStackedWidget *m_stack = nullptr;
+    QWidget *m_listPage = nullptr;
+    QWidget *m_reviewPage = nullptr;
+    QScrollArea *m_listScroll = nullptr;
+    QWidget *m_listContainer = nullptr;
+    ForgettingCurveWidget *m_listCurve = nullptr;
+    QLabel *m_listWordLabel = nullptr;
+    QLabel *m_countdownLabel = nullptr;
+    QPushButton *m_startBtn = nullptr;
+    QPushButton *m_backBtn = nullptr;
+    QList<QPushButton*> m_listButtons;
+    QList<QVariantMap> m_wordList;
+    int m_selectedIndex = -1;
 };
 
 #endif // PAGE_EBBINGHAUS_H

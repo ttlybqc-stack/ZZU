@@ -1,15 +1,3 @@
-// ============================================================================
-// 文件名：page_ebbinghaus.cpp
-// 功能概述：艾宾浩斯遗忘曲线复习页面实现 —— 基于记忆箱（box）等级系统
-//          和间隔复习策略，自动管理单词复习计划。核心机制：
-//          1. 维护 review_schedule 表，记录每个已学单词的记忆箱等级和下次复习时间
-//          2. 每次打开页面，自动筛选到期的单词形成复习队列
-//          3. 每张卡片优先调用 AIService 生成 AI 语法测验题
-//          4. API 不可用时自动回退到手动"记得/忘记"模式
-//          5. 答对则升级记忆箱（box+1），答错则归零（box=0），
-//             分别计算下一次复习时间并写入数据库
-// ============================================================================
-
 #include "page_ebbinghaus.h"
 
 #include <QVBoxLayout>
@@ -24,33 +12,31 @@
 #include <QDateTime>
 #include <QSettings>
 #include <QDebug>
+#include <QPainter>
+#include <QPaintEvent>
+#include <QPainterPath>
+#include <QStackedWidget>
 
-#include "aiservice.h"          // AI 服务（DeepSeek API 调用，生成语法题）
-#include "databasemanager.h"    // 数据库管理（获取数据库连接）
+#include "aiservice.h"
+#include "databasemanager.h"
 
 // ===================== 艾宾浩斯间隔常量 =====================
 // box 等级对应的"下次复习前等待时长"（秒）。
-// box=0: 刚学完/忘记后，20 分钟后即可复习
-// box=1: 1 小时后复习
-// box=2: 9 小时后复习
-// box=3: 1 天后
-// box=4: 2 天后
-// box=5: 6 天后
-// box=6: 15 天后
-// box=7: 30 天后（视为长期记忆，再往上升为已掌握）
+// 0->20分钟(刚学完立即复习用)，1->1小时，2->9小时，3->1天，
+// 4->2天，5->6天，6->15天，7->30天（视为长期记忆）。
 static const qint64 kIntervalsSec[8] = {
-    20 * 60,        // box=0 → 20 分钟
-    60 * 60,        // box=1 → 1 小时
-    9 * 60 * 60,    // box=2 → 9 小时
-    86400,          // box=3 → 1 天
-    2 * 86400,      // box=4 → 2 天
-    6 * 86400,      // box=5 → 6 天
-    15 * 86400,     // box=6 → 15 天
-    30 * 86400      // box=7 → 30 天
+    20 * 60,        // 0
+    60 * 60,        // 1
+    9 * 60 * 60,    // 2
+    86400,          // 3 -> 1 天
+    2 * 86400,      // 4 -> 2 天
+    6 * 86400,      // 5 -> 6 天
+    15 * 86400,     // 6 -> 15 天
+    30 * 86400      // 7 -> 30 天
 };
-static const int kMasteredBox = 99;  // box >= 99 视为已掌握，不再出现在复习队列中
+static const int kMasteredBox = 99;  // box >= 99 视为已掌握，不再出现
 
-// ===================== 样式常量（浅色卡片，适配本应用整体主题） =====================
+// ===================== 样式常量（浅色卡片，适配本应用主题） =====================
 static const char *kCardStyle =
     "background:#ffffff; border:1px solid #e5e7eb; border-radius:14px;";
 static const char *kPrimaryBtn =
@@ -73,59 +59,245 @@ static const char *kGreenBtn =
 static const char *kRedBtn =
     "QPushButton{background:#ef4444;color:#ffffff;border:none;border-radius:8px;"
     "padding:10px 22px;font-size:14px;} QPushButton:hover{background:#dc2626;}";
+static const char *kListItem =
+    "QPushButton{background:#ffffff;color:#1f2937;border:1px solid #e5e7eb;"
+    "border-left:4px solid #e5e7eb;border-radius:10px;padding:8px 14px;"
+    "font-size:14px;text-align:left;} QPushButton:hover{background:#f9fafb;}";
+static const char *kListItemSel =
+    "QPushButton{background:#fff7f3;color:#141413;border:1px solid #f3c9b8;"
+    "border-left:4px solid #D97757;border-radius:10px;padding:8px 14px;"
+    "font-size:14px;text-align:left;}";
+static const char *kListItemDue =
+    "QPushButton{background:#fff7f3;color:#9a3412;border:1px solid #f3c9b8;"
+    "border-left:4px solid #D97757;border-radius:10px;padding:8px 14px;"
+    "font-size:14px;text-align:left;} QPushButton:hover{background:#ffede4;}";
 
-// ============================================================================
-// 构造函数
-// 【功能】初始化艾宾浩斯复习页面：创建 AIService 实例、构建 UI、绑定信号槽
-// 【参数】
-//   userId  — 当前登录用户 ID
-//   apiKey  — DeepSeek / OpenAI API 密钥
-//   parent  — 父级 Widget
-// 【关键信号槽】
-//   AIService::quizReady    → onQuizReady（AI 出题成功）
-//   AIService::errorOccurred → onAiError（AI 失败，回退到手动模式）
-// ============================================================================
+// 间隔秒数 -> 中文标签（与 kIntervalsSec 对应）
+static QString formatInterval(qint64 sec)
+{
+    if (sec >= 30 * 86400) return "长期记忆";
+    if (sec >= 15 * 86400) return "30天";
+    if (sec >= 6 * 86400)  return "15天";
+    if (sec >= 2 * 86400)  return "6天";
+    if (sec >= 1 * 86400)  return "2天";
+    if (sec >= 9 * 3600)   return "1天";
+    if (sec >= 3600)       return "9小时";
+    if (sec >= 20 * 60)    return "1小时";
+    return "20分钟";
+}
+
+// 距离下次复习的倒计时文案（用于列表页顶部）
+static QString formatCountdown(qint64 secs)
+{
+    if (secs <= 0) return "现在";
+    qint64 d = secs / 86400;
+    qint64 h = (secs % 86400) / 3600;
+    qint64 m = (secs % 3600) / 60;
+    if (d > 0) return QString("%1 天 %2 小时").arg(d).arg(h);
+    if (h > 0) return QString("%1 小时 %2 分").arg(h).arg(m);
+    if (m > 0) return QString("%1 分钟").arg(m);
+    return QString("%1 秒").arg(secs);
+}
+
+ForgettingCurveWidget::ForgettingCurveWidget(QWidget *parent)
+    : QWidget(parent)
+{
+    setMinimumHeight(190);
+    setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+}
+
+void ForgettingCurveWidget::setCurrentBox(int box, qint64 nextReview)
+{
+    if (box < 0) {
+        m_currentBox = -1;
+        m_mastered = false;
+    } else if (box >= 7) {
+        m_currentBox = 7;
+        m_mastered = true;
+    } else {
+        m_currentBox = box;
+        m_mastered = false;
+    }
+    m_nextReview = nextReview;
+    update();
+}
+
+void ForgettingCurveWidget::paintEvent(QPaintEvent *event)
+{
+    Q_UNUSED(event);
+    QPainter p(this);
+    p.setRenderHint(QPainter::Antialiasing);
+
+    const int left = 46, right = width() - 16, top = 18, bottom = height() - 30;
+    auto xAt = [&](int i) { return left + (right - left) * i / 7.0; };
+    auto yAt = [&](double r) { return bottom - (bottom - top) * (r / 100.0); };
+
+    // 背景卡片
+    p.fillRect(rect(), QColor("#F9FAFB"));
+    p.setPen(QPen(QColor("#E5E7EB"), 1));
+    p.drawRoundedRect(rect().adjusted(0, 0, -1, -1), 10, 10);
+
+    // 坐标轴
+    p.setPen(QPen(QColor("#D1D5DB"), 1));
+    p.drawLine(left, top, left, bottom);
+    p.drawLine(left, bottom, right, bottom);
+
+    // Y 轴标签
+    p.setPen(QColor("#9CA3AF"));
+    p.setFont(QFont("sans-serif", 10));
+    p.drawText(8, yAt(100) + 4, "100%");
+    p.drawText(16, yAt(50) + 4, "50%");
+    p.drawText(24, yAt(0) + 4, "0%");
+
+    // X 轴标签（8 个间隔）
+    QStringList xLabels = {"20m","1h","9h","1d","2d","6d","15d","30d"};
+    for (int i = 0; i < 8; ++i)
+        p.drawText(xAt(i) - 10, bottom + 16, xLabels[i]);
+
+    // 灰虚线：无复习自然遗忘
+    QPainterPath decay;
+    decay.moveTo(xAt(0), yAt(96));
+    decay.cubicTo(xAt(2), yAt(58), xAt(5), yAt(24), xAt(7), yAt(7));
+    p.setPen(QPen(QColor("#9CA3AF"), 1.5, Qt::DashLine));
+    p.drawPath(decay);
+
+    // 橙实线：按间隔复习（每次复习回拉到 ~96%，再缓慢衰减）
+    QPainterPath review;
+    const double peak = 96, dip = 46;
+    review.moveTo(xAt(0), yAt(peak));
+    for (int i = 1; i <= 7; ++i) {
+        double mid = (xAt(i - 1) + xAt(i)) / 2.0;
+        review.lineTo(mid, yAt(dip));
+        review.lineTo(xAt(i), yAt(peak));
+    }
+    p.setPen(QPen(QColor("#D97757"), 2));
+    p.drawPath(review);
+
+    // 8 个复习触发点
+    p.setBrush(QColor("#D97757"));
+    p.setPen(Qt::NoPen);
+    for (int i = 0; i < 8; ++i)
+        p.drawEllipse(QPointF(xAt(i), yAt(peak)), 3, 3);
+
+    // 当前单词在曲线上的位置标记
+    if (m_currentBox >= 0) {
+        int bx = qMin(m_currentBox, 7);
+        double mx = xAt(bx), my = yAt(peak);
+        QColor accent = m_mastered ? QColor("#788C5D") : QColor("#D97757");
+        p.setPen(QPen(accent, 1, Qt::DashLine));
+        p.drawLine(mx, my, mx, bottom);
+        p.setPen(QPen(m_mastered ? QColor("#788C5D") : QColor("#141413"), 2));
+        p.setBrush(Qt::NoBrush);
+        p.drawEllipse(QPointF(mx, my), 6, 6);
+        p.setPen(QColor("#141413"));
+        p.setFont(QFont("sans-serif", 10));
+        QString label;
+        if (m_mastered) {
+            label = "已掌握 · 长期记忆";
+        } else {
+            qint64 now = QDateTime::currentSecsSinceEpoch();
+            if (m_nextReview >= 0 && m_nextReview <= now)
+                label = QString("当前 L%1 · 现在该巩固").arg(m_currentBox);
+            else if (m_nextReview >= 0)
+                label = QString("当前 L%1 · 下次 %2").arg(m_currentBox)
+                            .arg(formatCountdown(m_nextReview - now));
+            else
+                label = QString("当前 L%1 · 下次 %2").arg(m_currentBox)
+                            .arg(formatInterval(kIntervalsSec[qMin(m_currentBox, 7)]));
+        }
+        int tw = p.fontMetrics().horizontalAdvance(label);
+        int lx = qBound(left, int(mx - tw / 2), right - tw);
+        p.drawText(lx, top - 4, label);
+    }
+}
+
 PageEbbinghaus::PageEbbinghaus(int userId, const QString &apiKey, QWidget *parent)
     : QWidget(parent)
     , m_userId(userId)
     , m_apiKey(apiKey)
-    , m_ai(new AIService(this))       // 创建 AI 服务子对象
+    , m_ai(new AIService(this))
 {
-    setupUi();  // 纯代码构建 UI 布局
-
-    // AIService 异步信号绑定
+    setupUi();
     connect(m_ai, &AIService::quizReady, this, &PageEbbinghaus::onQuizReady);
     connect(m_ai, &AIService::errorOccurred, this, &PageEbbinghaus::onAiError);
 }
 
-// ============================================================================
-// setupUi — 构建 UI 布局
-// 【功能】纯代码构建艾宾浩斯复习页面的完整 UI：
-//    顶部统计条 → 滚动区域（卡片容器） → 卡片内容：
-//    单词展示 → 音标 → 释义 → AI出题按钮 → 状态提示 →
-//    题目 → 4 个选项按钮 → 解析标签 → 底部操作栏（记得/忘记/下一张）
-// 【核心组件】
-//   滚动区域包裹卡片，卡片内垂直排列所有控件
-//   4 个选项按钮由 QButtonGroup 管理互斥选中
-//   底部有"我记得了"(绿)、"没记住"(红)、"下一张"(紫) 三个按钮
-// ============================================================================
+// ===================== UI 构建 =====================
+// 双区布局：QStackedWidget 切换「列表模式」与「复习模式」。
 void PageEbbinghaus::setupUi()
 {
     auto *root = new QVBoxLayout(this);
     root->setContentsMargins(32, 24, 32, 24);
     root->setSpacing(16);
 
-    // ===== 顶部统计条 =====
     m_statsLabel = new QLabel("📚 已学 0 词　|　⏳ 待巩固 0 词　|　✅ 已掌握 0 词", this);
     m_statsLabel->setStyleSheet("color:#6b7280; font-size:13px;");
     root->addWidget(m_statsLabel);
 
-    // ===== 滚动区域（防止卡片内容过多溢出） =====
-    auto *scroll = new QScrollArea(this);
+    m_stack = new QStackedWidget(this);
+    root->addWidget(m_stack, 1);
+
+    // ================= 列表模式（上方曲线 + 下方已知单词列表） =================
+    m_listPage = new QWidget(m_stack);
+    auto *lp = new QVBoxLayout(m_listPage);
+    lp->setContentsMargins(0, 0, 0, 0);
+    lp->setSpacing(14);
+
+    auto *topCard = new QFrame(m_listPage);
+    topCard->setStyleSheet(kCardStyle);
+    auto *tc = new QVBoxLayout(topCard);
+    tc->setContentsMargins(24, 22, 24, 22);
+    tc->setSpacing(10);
+
+    m_listCurve = new ForgettingCurveWidget(topCard);
+    tc->addWidget(m_listCurve);
+
+    m_listWordLabel = new QLabel("选择一个单词，查看它的遗忘曲线", topCard);
+    m_listWordLabel->setStyleSheet("color:#111827; font-size:20px; font-weight:700;");
+    m_listWordLabel->setWordWrap(true);
+    tc->addWidget(m_listWordLabel);
+
+    m_countdownLabel = new QLabel(topCard);
+    m_countdownLabel->setStyleSheet("color:#6366f1; font-size:14px;");
+    m_countdownLabel->setWordWrap(true);
+    tc->addWidget(m_countdownLabel);
+
+    m_startBtn = new QPushButton("▶ 开始巩固", this);
+    m_startBtn->setStyleSheet(kPrimaryBtn);
+    m_startBtn->setCursor(Qt::PointingHandCursor);
+    connect(m_startBtn, &QPushButton::clicked, this, &PageEbbinghaus::onStartReviewClicked);
+    auto *startRow = new QHBoxLayout;
+    startRow->addStretch(1);
+    startRow->addWidget(m_startBtn);
+    tc->addLayout(startRow);
+
+    lp->addWidget(topCard);
+
+    m_listScroll = new QScrollArea(m_listPage);
+    m_listScroll->setWidgetResizable(true);
+    m_listScroll->setStyleSheet("QScrollArea{border:none;background:transparent;}");
+    m_listContainer = new QWidget(m_listScroll);
+    m_listScroll->setWidget(m_listContainer);
+    lp->addWidget(m_listScroll, 1);
+
+    m_stack->addWidget(m_listPage);
+
+    // ================= 复习模式（现有复习卡片流程） =================
+    m_reviewPage = new QWidget(m_stack);
+    auto *rp = new QVBoxLayout(m_reviewPage);
+    rp->setContentsMargins(0, 0, 0, 0);
+    rp->setSpacing(12);
+
+    m_backBtn = new QPushButton("← 返回列表", m_reviewPage);
+    m_backBtn->setStyleSheet("QPushButton{background:transparent;color:#6366f1;border:none;"
+                             "font-size:13px;} QPushButton:hover{color:#4f46e5;}");
+    m_backBtn->setCursor(Qt::PointingHandCursor);
+    connect(m_backBtn, &QPushButton::clicked, this, &PageEbbinghaus::onBackToList);
+    rp->addWidget(m_backBtn, 0, Qt::AlignLeft);
+
+    auto *scroll = new QScrollArea(m_reviewPage);
     scroll->setWidgetResizable(true);
     scroll->setStyleSheet("QScrollArea{border:none;background:transparent;}");
-
-    // 卡片容器（QFrame，白色圆角卡片样式）
     auto *card = new QFrame(scroll);
     card->setStyleSheet(kCardStyle);
     auto *cardL = new QVBoxLayout(card);
@@ -133,111 +305,84 @@ void PageEbbinghaus::setupUi()
     cardL->setSpacing(14);
     cardL->setAlignment(Qt::AlignTop);
 
-    // 单词标签（大字加粗）
-    m_wordLabel = new QLabel(this);
+    m_curve = new ForgettingCurveWidget(card);
+
+    m_wordLabel = new QLabel(card);
     m_wordLabel->setStyleSheet("color:#111827; font-size:30px; font-weight:700;");
     m_wordLabel->setWordWrap(true);
-
-    // 音标标签（灰色小字）
-    m_phoneticLabel = new QLabel(this);
+    m_phoneticLabel = new QLabel(card);
     m_phoneticLabel->setStyleSheet("color:#6b7280; font-size:15px;");
-
-    // 释义标签（默认隐藏，仅在手动回忆模式下可见）
-    m_meaningLabel = new QLabel(this);
+    m_meaningLabel = new QLabel(card);
     m_meaningLabel->setStyleSheet("color:#374151; font-size:15px;");
     m_meaningLabel->setWordWrap(true);
 
-    // "AI 出语法题"按钮
-    m_generateBtn = new QPushButton("🤖 AI 出语法题", this);
-    m_generateBtn->setStyleSheet(kPrimaryBtn);
-    m_generateBtn->setCursor(Qt::PointingHandCursor);
-    connect(m_generateBtn, &QPushButton::clicked, this, &PageEbbinghaus::onGenerateClicked);
-
-    // 状态提示标签（如 "第 3 / 10 张 · 记忆箱 L2"）
-    m_statusLabel = new QLabel(this);
+    m_statusLabel = new QLabel(card);
     m_statusLabel->setStyleSheet("color:#9ca3af; font-size:13px;");
     m_statusLabel->setWordWrap(true);
 
-    // 题目标签（AI 生成的语法选择题题目）
-    m_questionLabel = new QLabel(this);
+    m_questionLabel = new QLabel(card);
     m_questionLabel->setStyleSheet("color:#111827; font-size:16px; font-weight:500;");
     m_questionLabel->setWordWrap(true);
 
-    // 选项按钮组（4 个 QPushButton，互斥选中）
-    m_optionGroup = new QButtonGroup(this);
-    m_optionGroup->setExclusive(true);  // 互斥：同一时间只能选一个
+    m_optionGroup = new QButtonGroup(card);
+    m_optionGroup->setExclusive(true);
     for (int i = 0; i < 4; ++i) {
-        auto *b = new QPushButton(this);
-        b->setVisible(false);           // 初始隐藏，AI 出题后才显示
+        auto *b = new QPushButton(card);
+        b->setVisible(false);
         b->setStyleSheet(kOptionBtn);
         b->setCursor(Qt::PointingHandCursor);
         m_optionBtns.append(b);
-        m_optionGroup->addButton(b, i); // ID 对应选项索引
-        cardL->addWidget(b);            // 将按钮添加到卡片布局
+        m_optionGroup->addButton(b, i);
     }
-    // 选项按钮点击 → 判定对错
     connect(m_optionGroup, QOverload<int>::of(&QButtonGroup::idClicked),
             this, &PageEbbinghaus::onOptionClicked);
 
-    // 解析/反馈标签（AI 返回的解析和例句，默认隐藏）
-    m_explainLabel = new QLabel(this);
+    m_explainLabel = new QLabel(card);
     m_explainLabel->setStyleSheet("color:#4b5563; font-size:13px; background:#f9fafb;"
                                   "border-radius:8px; padding:10px 12px;");
     m_explainLabel->setWordWrap(true);
 
-    // "下一张"按钮（紫色主色）
-    m_nextBtn = new QPushButton("→ 下一张", this);
+    m_nextBtn = new QPushButton("→ 下一张", card);
     m_nextBtn->setStyleSheet(kPrimaryBtn);
     m_nextBtn->setCursor(Qt::PointingHandCursor);
     connect(m_nextBtn, &QPushButton::clicked, this, &PageEbbinghaus::onNextClicked);
 
-    // "我记得了"按钮（绿色），仅在回退手动模式可见
-    m_rememberedBtn = new QPushButton("✓ 我记住了", this);
+    m_rememberedBtn = new QPushButton("✓ 我记住了", card);
     m_rememberedBtn->setStyleSheet(kGreenBtn);
     m_rememberedBtn->setCursor(Qt::PointingHandCursor);
     connect(m_rememberedBtn, &QPushButton::clicked, this, &PageEbbinghaus::onRememberedClicked);
 
-    // "没记住"按钮（红色），仅在回退手动模式可见
-    m_forgotBtn = new QPushButton("✗ 没记住", this);
+    m_forgotBtn = new QPushButton("✗ 没记住", card);
     m_forgotBtn->setStyleSheet(kRedBtn);
     m_forgotBtn->setCursor(Qt::PointingHandCursor);
     connect(m_forgotBtn, &QPushButton::clicked, this, &PageEbbinghaus::onForgotClicked);
 
-    // 按顺序添加控件到卡片布局
+    cardL->addWidget(m_curve);
     cardL->addWidget(m_wordLabel);
     cardL->addWidget(m_phoneticLabel);
     cardL->addWidget(m_meaningLabel);
-    cardL->addWidget(m_generateBtn);
     cardL->addWidget(m_statusLabel);
     cardL->addWidget(m_questionLabel);
-    // 注意：4 个选项按钮已在循环中添加到 cardL
+    for (auto *b : m_optionBtns)
+        cardL->addWidget(b);
     cardL->addWidget(m_explainLabel);
 
-    // 底部操作按钮行
     auto *btnRow = new QHBoxLayout;
     btnRow->addWidget(m_rememberedBtn);
     btnRow->addWidget(m_forgotBtn);
-    btnRow->addStretch(1);          // 弹性空间
+    btnRow->addStretch(1);
     btnRow->addWidget(m_nextBtn);
     cardL->addLayout(btnRow);
 
-    cardL->addStretch(1);           // 底部弹性空间
+    cardL->addStretch(1);
 
     scroll->setWidget(card);
-    root->addWidget(scroll, 1);     // 滚动区域占满剩余空间
+    rp->addWidget(scroll, 1);
+
+    m_stack->addWidget(m_reviewPage);
 }
 
-// ===================== 复习计划管理 =====================
-
-// ============================================================================
-// seedIfNeeded — 播种复习计划
-// 【功能】将用户标记为"已学会"(is_known=1) 的单词纳入 review_schedule 表，
-//         如果该单词已经在计划中（INSERT OR IGNORE）则跳过。
-//         初始等级 box=0，下次复习时间=now（立即可以复习）。
-// 【核心逻辑】
-//   SQL: INSERT OR IGNORE INTO review_schedule
-//        从 study_log 中选出 is_known=1 且尚未在 review_schedule 中的单词
-// ============================================================================
+// ===================== 复习计划：播种 / 取到期 / 统计 =====================
 void PageEbbinghaus::seedIfNeeded()
 {
     qint64 now = QDateTime::currentSecsSinceEpoch();
@@ -250,30 +395,23 @@ void PageEbbinghaus::seedIfNeeded()
               "AND NOT EXISTS (SELECT 1 FROM review_schedule rs "
               "                WHERE rs.user_id = sl.user_id AND rs.word_id = sl.word_id)");
     q.addBindValue(m_userId);
-    q.addBindValue(now);   // first_learned = 首次学习时间
-    q.addBindValue(now);   // last_review = 上次复习时间
+    q.addBindValue(now);
+    q.addBindValue(now);   // last_review
     q.addBindValue(now);   // next_review = now（立即可复习）
     q.addBindValue(m_userId);
     if (!q.exec())
         qDebug() << "seed review_schedule 失败：" << q.lastError().text();
 }
 
-// ============================================================================
-// loadDueQueue — 加载到期复习队列
-// 【功能】从 review_schedule 表中查询所有 box<99（未掌握）且 next_review<=now
-//        （已到期）的单词，按 next_review 升序排列，存入 m_queue
-// 【核心逻辑】
-//   查询结果为 QVariantMap 列表，每个元素包含：word_id, word, meaning, phonetic, box
-// ============================================================================
 void PageEbbinghaus::loadDueQueue()
 {
-    m_queue.clear();                              // 清空旧队列
+    m_queue.clear();
     qint64 now = QDateTime::currentSecsSinceEpoch();
     QSqlQuery q;
-    q.prepare("SELECT rs.word_id, w.word, w.meaning, w.phonetic, rs.box "
+    q.prepare("SELECT rs.word_id, w.word, w.meaning, w.phonetic, rs.box, rs.next_review "
               "FROM review_schedule rs JOIN words w ON w.id = rs.word_id "
               "WHERE rs.user_id = ? AND rs.box < 99 AND rs.next_review <= ? "
-              "ORDER BY rs.next_review ASC");    // 按到期时间排序，越早到期的越先复习
+              "ORDER BY rs.next_review ASC");
     q.addBindValue(m_userId);
     q.addBindValue(now);
     if (q.exec()) {
@@ -283,7 +421,8 @@ void PageEbbinghaus::loadDueQueue()
             m["word"] = q.value(1);
             m["meaning"] = q.value(2);
             m["phonetic"] = q.value(3);
-            m["box"] = q.value(4);               // 当前记忆箱等级
+            m["box"] = q.value(4);
+            m["next_review"] = q.value(5);
             m_queue.append(m);
         }
     } else {
@@ -291,11 +430,6 @@ void PageEbbinghaus::loadDueQueue()
     }
 }
 
-// ============================================================================
-// updateStats — 更新统计标签
-// 【功能】查询 review_schedule 表，更新顶部统计条的三个数字：
-//        已学（总数）、待巩固（box<99 且已到期）、已掌握（box>=99）
-// ============================================================================
 void PageEbbinghaus::updateStats()
 {
     int total = 0, due = 0, mastered = 0;
@@ -311,276 +445,391 @@ void PageEbbinghaus::updateStats()
         due = q.value(1).toInt();
         mastered = q.value(2).toInt();
     }
-    // 格式化统计信息
     m_statsLabel->setText(QString("📚 已学 %1 词　|　⏳ 待巩固 %2 词　|　✅ 已掌握 %3 词")
                               .arg(total).arg(due).arg(mastered));
 }
 
 // ===================== 卡片状态机 =====================
-
-// ============================================================================
-// refresh — 刷新整个复习页面
-// 【功能】三步初始化：播种新单词 → 加载到期队列 → 展示第一张卡片
-//         外部（如 MainWindow 切页时）调用此方法启动/更新复习
-// ============================================================================
 void PageEbbinghaus::refresh()
 {
-    seedIfNeeded();    // 将新学单词纳入计划
-    loadDueQueue();    // 加载到期复习队列
-    // 兜底：如果队列仍为空，说明是全新用户尚无任何学习记录
-    // 此时从未学单词中随机取一批纳入复习计划
-    if (m_queue.isEmpty()) {
-        seedFallback();
-        loadDueQueue();
+    seedIfNeeded();
+    loadWordList();          // 列表模式：载入全部已知单词
+    updateStats();
+    m_stack->setCurrentWidget(m_listPage);
+    buildList();
+    if (!m_wordList.isEmpty())
+        selectWord(0);       // 默认选中最紧迫（下次复习最近）的单词
+    else {
+        m_selectedIndex = -1;
+        m_listCurve->setCurrentBox(-1);
+        m_listWordLabel->setText("还没有已认识的单词");
+        m_countdownLabel->setText("去单词本里点\"认识\"，它们会出现在这里～");
     }
-    m_idx = 0;         // 从第一张开始
-    updateStats();     // 刷新统计标签
-    showCurrent();     // 显示当前卡片
+    updateStartButton();
 }
 
-// ============================================================================
-// seedFallback — 兜底播种
-// 【功能】当 review_schedule 为空（全新用户尚未学习任何单词）时，
-//         从 words 表中随机取最多 20 个单词纳入复习计划，
-//         初始等级 box=0，立即可以复习。
-//         确保用户首次打开页面时不会显示"复习完成"的空白状态。
-// ============================================================================
-void PageEbbinghaus::seedFallback()
+// ===================== 列表模式：已知单词清单 =====================
+void PageEbbinghaus::loadWordList()
 {
-    qint64 now = QDateTime::currentSecsSinceEpoch();
+    m_wordList.clear();
     QSqlQuery q;
-    q.prepare("INSERT OR IGNORE INTO review_schedule "
-              "(user_id, word_id, first_learned, last_review, next_review, box, review_count) "
-              "SELECT ?, id, ?, ?, ?, 0, 0 FROM words "
-              "WHERE id NOT IN (SELECT word_id FROM review_schedule WHERE user_id = ?) "
-              "ORDER BY RANDOM() LIMIT 20");
-    q.addBindValue(m_userId);
-    q.addBindValue(now);
-    q.addBindValue(now);
-    q.addBindValue(now);
+    q.prepare("SELECT rs.word_id, w.word, w.meaning, w.phonetic, rs.box, rs.next_review "
+              "FROM review_schedule rs JOIN words w ON w.id = rs.word_id "
+              "WHERE rs.user_id = ? ORDER BY rs.next_review ASC");
     q.addBindValue(m_userId);
     if (q.exec()) {
-        qDebug() << "[seedFallback] 从未学单词中补充" << q.numRowsAffected() << "个到复习队列";
+        while (q.next()) {
+            QVariantMap m;
+            m["word_id"]     = q.value(0);
+            m["word"]        = q.value(1);
+            m["meaning"]     = q.value(2);
+            m["phonetic"]    = q.value(3);
+            m["box"]         = q.value(4);
+            m["next_review"] = q.value(5);
+            m_wordList.append(m);
+        }
     } else {
-        qDebug() << "[seedFallback] 失败：" << q.lastError().text();
+        qDebug() << "loadWordList 失败：" << q.lastError().text();
     }
 }
 
-// ============================================================================
-// resetCard — 重置卡片状态
-// 【功能】将所有卡片控件恢复到初始隐藏状态，清除当前题目相关变量
-//         为展示下一张卡片做准备
-// ============================================================================
+// 列表项右侧状态文案（紧凑）
+static QString listStatusText(int box, qint64 nextReview, qint64 now)
+{
+    if (box >= 99) return "已掌握 · 长期记忆";
+    if (nextReview <= now) return "待巩固";
+    qint64 d = nextReview - now;
+    if (d < 3600)       return QString("%1 分钟后").arg(d / 60);
+    if (d < 86400)      return QString("%1 小时后").arg(d / 3600);
+    if (d < 30 * 86400) return QString("%1 天后").arg(d / 86400);
+    return "长期记忆";
+}
+
+void PageEbbinghaus::buildList()
+{
+    // 清空旧的列表控件
+    if (QLayout *old = m_listContainer->layout()) {
+        while (auto *child = old->takeAt(0)) {
+            if (auto *w = child->widget()) delete w;
+            delete child;
+        }
+        delete old;
+    }
+    auto *lay = new QVBoxLayout(m_listContainer);
+    lay->setContentsMargins(0, 0, 0, 0);
+    lay->setSpacing(8);
+
+    qint64 now = QDateTime::currentSecsSinceEpoch();
+    m_listButtons.clear();
+    for (int i = 0; i < m_wordList.size(); ++i) {
+        const QVariantMap &m = m_wordList[i];
+        int box = m["box"].toInt();
+        qint64 nr = m["next_review"].toLongLong();
+        bool due = (nr <= now) && (box < 99);
+
+        QString word = m["word"].toString();
+        QString ph   = m["phonetic"].toString();
+        QString sub  = QString("%1　·　L%2　·　%3")
+                          .arg(ph)
+                          .arg(box >= 99 ? "∞" : QString::number(box))
+                          .arg(listStatusText(box, nr, now));
+        auto *b = new QPushButton(QString("%1\n%2").arg(word, sub), m_listContainer);
+        b->setCursor(Qt::PointingHandCursor);
+        b->setMinimumHeight(52);
+        b->setProperty("due", due);
+        b->setStyleSheet(due ? kListItemDue : kListItem);
+        connect(b, &QPushButton::clicked, this, [this, i]() { selectWord(i); });
+        lay->addWidget(b);
+        m_listButtons.append(b);
+    }
+    lay->addStretch(1);
+
+    // 重新应用选中高亮
+    if (m_selectedIndex >= 0 && m_selectedIndex < m_listButtons.size())
+        m_listButtons[m_selectedIndex]->setStyleSheet(kListItemSel);
+}
+
+void PageEbbinghaus::selectWord(int index)
+{
+    if (index < 0 || index >= m_wordList.size()) return;
+    m_selectedIndex = index;
+    const QVariantMap &m = m_wordList[index];
+    int box = m["box"].toInt();
+    qint64 nr = m["next_review"].toLongLong();
+    qint64 now = QDateTime::currentSecsSinceEpoch();
+
+    m_listCurve->setCurrentBox(box, nr);
+    m_listWordLabel->setText(QString("<b>%1</b>　%2")
+                                 .arg(m["word"].toString(), m["phonetic"].toString()));
+    if (box >= 99)
+        m_countdownLabel->setText("✅ 已掌握 · 长期记忆");
+    else if (nr <= now)
+        m_countdownLabel->setText("⏰ 现在就该巩固啦！点\"开始巩固\"一起复习");
+    else
+        m_countdownLabel->setText("🕒 距下次复习还有 " + formatCountdown(nr - now));
+
+    // 高亮选中项；其余项保留"待巩固"橙标
+    for (int j = 0; j < m_listButtons.size(); ++j) {
+        if (j == index)
+            m_listButtons[j]->setStyleSheet(kListItemSel);
+        else
+            m_listButtons[j]->setStyleSheet(m_listButtons[j]->property("due").toBool()
+                                            ? kListItemDue : kListItem);
+    }
+}
+
+void PageEbbinghaus::updateStartButton()
+{
+    int due = 0;
+    QSqlQuery q;
+    q.prepare("SELECT COUNT(*) FROM review_schedule "
+              "WHERE user_id = ? AND box < 99 AND next_review <= ?");
+    q.addBindValue(m_userId);
+    q.addBindValue(QDateTime::currentSecsSinceEpoch());
+    if (q.exec() && q.next()) due = q.value(0).toInt();
+
+    if (due > 0) {
+        m_startBtn->setText(QString("▶ 开始巩固（%1）").arg(due));
+        m_startBtn->setEnabled(true);
+    } else {
+        m_startBtn->setText("✓ 暂无待巩固单词");
+        m_startBtn->setEnabled(false);
+    }
+}
+
+void PageEbbinghaus::onStartReviewClicked()
+{
+    loadDueQueue();
+    if (m_queue.isEmpty()) { updateStartButton(); return; }
+    m_idx = 0;
+    m_quizCache.clear();
+    m_genQueue.clear();
+    m_genInFlight = false;
+    m_pendingWordId = -1;
+    m_stack->setCurrentWidget(m_reviewPage);
+    updateStats();
+    showCurrent();
+    ensureQuizGeneratedAll();   // 为所有到期单词确定语法题
+}
+
+void PageEbbinghaus::onBackToList()
+{
+    refresh();                  // 重新载入列表与统计，回到列表模式
+}
+
 void PageEbbinghaus::resetCard()
 {
-    m_answered = false;        // 未作答
-    m_fallback = false;        // 非回退模式
-    m_lastRemembered = false;  // 上次结果重置
-    m_curAnswer = -1;          // 当前正确答案索引
-    m_curOptions.clear();      // 清空选项列表
-    m_curQuestion.clear();     // 清空题目
-    m_curExplanation.clear();  // 清空解析
-    m_curExample.clear();      // 清空例句
+    m_answered = false;
+    m_fallback = false;
+    m_lastRemembered = false;
+    m_curAnswer = -1;
+    m_curOptions.clear();
+    m_curQuestion.clear();
+    m_curExplanation.clear();
+    m_curExample.clear();
 
-    // 隐藏仅在有题目/有结果时才显示的控件
-    m_meaningLabel->setVisible(false);   // 释义（手动模式才显示）
-    m_questionLabel->setVisible(false);  // 题目文本
-    m_explainLabel->setVisible(false);   // 解析
-    m_nextBtn->setVisible(false);        // 下一张
-    m_rememberedBtn->setVisible(false);  // 记住了（手动模式）
-    m_forgotBtn->setVisible(false);      // 没记住（手动模式）
-
-    // 重置选项按钮
+    m_meaningLabel->setVisible(false);
+    m_questionLabel->setVisible(false);
+    m_explainLabel->setVisible(false);
+    m_nextBtn->setVisible(false);
+    m_rememberedBtn->setVisible(false);
+    m_forgotBtn->setVisible(false);
     for (auto *b : m_optionBtns) {
         b->setVisible(false);
         b->setEnabled(true);
-        b->setStyleSheet(kOptionBtn);    // 恢复默认样式
+        b->setStyleSheet(kOptionBtn);
     }
-
-    // 重置 AI 出题按钮
-    m_generateBtn->setEnabled(true);
-    m_generateBtn->setVisible(true);
-    m_generateBtn->setText("🤖 AI 出语法题");
-    m_statusLabel->clear();              // 清空状态提示
+    m_statusLabel->clear();
 }
 
-// ============================================================================
-// showCurrent — 显示当前卡片
-// 【功能】渲染当前索引 m_idx 对应的单词卡片：
-//        单词、音标、进度（第 X/Y 张）、记忆箱等级
-//        如果队列为空，显示"复习完成"提示
-// ============================================================================
 void PageEbbinghaus::showCurrent()
 {
-    resetCard();  // 先重置所有状态
-
-    // 队列遍历完毕
+    resetCard();
     if (m_idx < 0 || m_idx >= m_queue.size()) {
         m_wordLabel->clear();
         m_phoneticLabel->clear();
         m_statusLabel->setText("🎉 本轮复习完成，休息一下吧！");
-        m_generateBtn->setVisible(false);  // 隐藏出题按钮
+        m_curve->setCurrentBox(-1);
         return;
     }
-
     QVariantMap m = m_queue[m_idx];
-    m_wordLabel->setText(m["word"].toString());            // 显示英文单词
-    m_phoneticLabel->setText(m["phonetic"].toString());    // 显示音标
-    // 状态提示：第几张 / 共几张  · 记忆箱等级
+    int wid = m["word_id"].toInt();
+    m_wordLabel->setText(m["word"].toString());
+    m_phoneticLabel->setText(m["phonetic"].toString());
     m_statusLabel->setText(QString("第 %1 / %2 张　·　记忆箱 L%3")
                                .arg(m_idx + 1).arg(m_queue.size()).arg(m["box"].toInt()));
-    m_generateBtn->setVisible(true);                       // 显示 AI 出题按钮
+    m_curve->setCurrentBox(m["box"].toInt(), m["next_review"].toLongLong());
+
+    // 若本题已就绪则直接展示；否则显示"出题中"，待响应到达后自动填入
+    if (m_quizCache.contains(wid)) {
+        const QuizItem &q = m_quizCache[wid];
+        if (q.ready && !q.fallback)
+            displayQuiz(q);
+        else if (q.ready && q.fallback)
+            displayFallback(q);
+        else
+            m_statusLabel->setText("🤖 AI 正在出题…");
+    } else {
+        m_statusLabel->setText("🤖 AI 正在出题…");
+    }
 }
 
-// ============================================================================
-// onGenerateClicked — "AI 出语法题"按钮点击
-// 【功能】调用 AIService::generateQuiz 异步请求 DeepSeek API 生成语法选择题
-// 【核心逻辑】
-//   1. 检查队列边界
-//   2. 禁用出题按钮，显示"AI 正在出题…"
-//   3. 从 QSettings 实时读取 API Key（解决构造函数传入时可能为空的时序问题）
-//   4. 异步调用 AI 服务，结果通过 quizReady 信号返回
-// ============================================================================
-void PageEbbinghaus::onGenerateClicked()
+// 为所有到期单词排队请求语法题（仅在尚未请求过时入队）
+void PageEbbinghaus::ensureQuizGeneratedAll()
 {
-    if (m_idx < 0 || m_idx >= m_queue.size()) return;
-    QVariantMap m = m_queue[m_idx];
-    m_generateBtn->setEnabled(false);                // 禁用按钮防止重复点击
-    m_statusLabel->setText("🤖 AI 正在出题…");
+    for (const QVariantMap &m : m_queue) {
+        int wid = m["word_id"].toInt();
+        if (!m_quizCache.contains(wid))
+            m_quizCache.insert(wid, QuizItem());
+        if (!m_quizCache[wid].requested)
+            m_genQueue.append(wid);
+    }
+    pumpGeneration();
+}
 
-    // 读取最新 API Key：构造时传入的 m_apiKey 可能还是空的，
-    // 因此实时从 QSettings 读取；读到了就缓存起来供后续卡片复用
+// 串行发起下一个请求，避免多请求并发导致响应与单词错配
+void PageEbbinghaus::pumpGeneration()
+{
+    if (m_genInFlight) return;
+    if (m_genQueue.isEmpty()) return;
+
+    int wid = m_genQueue.takeFirst();
+    m_pendingWordId = wid;
+    m_quizCache[wid].requested = true;
+    m_genInFlight = true;
+
+    // 读取最新 Key：构造时传入的 m_apiKey 可能还是空的（当时用户尚未在首页输入），
+    // 因此实时从首页持久化位置（QSettings）读取；读到了就缓存起来供后续卡片复用。
     QString key = m_apiKey;
     if (key.isEmpty()) {
         QSettings settings("EnglishVocabularyHelper", "xiaoxueqi791");
         key = settings.value("deepseek/apiKey").toString().trimmed();
-        m_apiKey = key;                               // 缓存到成员变量
+        m_apiKey = key;
     }
-    // 调用 AI 服务生成题目（异步，结果通过信号返回）
-    m_ai->generateQuiz(m["word"].toString(), m["meaning"].toString(), key);
+
+    // 取出该 word 的原文与释义
+    QString word, meaning;
+    for (const QVariantMap &m : m_queue) {
+        if (m["word_id"].toInt() == wid) {
+            word = m["word"].toString();
+            meaning = m["meaning"].toString();
+            break;
+        }
+    }
+    m_ai->generateQuiz(word, meaning, key);
 }
 
-// ============================================================================
-// onQuizReady — AI 题目生成成功回调
-// 【功能】接收 AIService 返回的题目数据，保存到成员变量并展示
-// 【参数】
-//   question     — 题目文本
-//   options      — 4 个选项的字符串列表
-//   answerIndex  — 正确答案的索引（0~3）
-//   explanation  — 答案解析
-//   example      — 例句
-// ============================================================================
 void PageEbbinghaus::onQuizReady(const QString &question, const QStringList &options,
                                  int answerIndex, const QString &explanation,
                                  const QString &example)
 {
-    m_curQuestion = question;
-    m_curOptions = options;
-    m_curAnswer = answerIndex;
-    m_curExplanation = explanation;
-    m_curExample = example;
-    showQuiz();  // 渲染题目和选项
+    int wid = m_pendingWordId;
+    QuizItem &q = m_quizCache[wid];
+
+    // 去除选项文本自身可能携带的 "A." / "A)" 前缀，避免与下方统一加的 "A. " 重复。
+    // 循环剥离可处理 "A. A. xxx" 这类双重前缀（部分模型会重复输出）。
+    QStringList cleaned;
+    cleaned.reserve(options.size());
+    for (const QString &o : options) {
+        QString s = o.trimmed();
+        while (s.size() >= 2 && s[0].isLetter() && (s[1] == '.' || s[1] == ')'))
+            s = s.mid(2).trimmed();
+        cleaned.append(s);
+    }
+
+    q.question = question;
+    q.options = cleaned;
+    q.answerIndex = answerIndex;
+    q.explanation = explanation;
+    q.example = example;
+    q.ready = true;
+    q.fallback = false;
+    m_genInFlight = false;
+
+    // 若响应属于当前卡片，直接展示
+    if (m_idx >= 0 && m_idx < m_queue.size() && m_queue[m_idx]["word_id"].toInt() == wid)
+        displayQuiz(q);
+
+    pumpGeneration();   // 继续为剩余单词出题
 }
 
-// ============================================================================
-// showQuiz — 展示 AI 语法题
-// 【功能】将当前题目、4 个选项渲染到 UI 上，隐藏非相关控件
-//         选项按钮显示为 "A. xxx"、"B. xxx" 等格式
-// ============================================================================
 void PageEbbinghaus::showQuiz()
 {
-    m_questionLabel->setText(m_curQuestion);         // 显示题目
+    m_questionLabel->setText(m_curQuestion);
     m_questionLabel->setVisible(true);
-
-    // 设置 4 个选项按钮的文本和可见性
     for (int i = 0; i < m_optionBtns.size(); ++i) {
         if (i < m_curOptions.size()) {
             m_optionBtns[i]->setText(QString("%1. %2").arg(QChar('A' + i)).arg(m_curOptions[i]));
             m_optionBtns[i]->setVisible(true);
             m_optionBtns[i]->setEnabled(true);
-            m_optionBtns[i]->setStyleSheet(kOptionBtn);  // 默认白色样式
+            m_optionBtns[i]->setStyleSheet(kOptionBtn);
         } else {
-            m_optionBtns[i]->setVisible(false);           // 选项不足 4 个时隐藏多余的
+            m_optionBtns[i]->setVisible(false);
         }
     }
-
-    m_explainLabel->setVisible(false);   // 隐藏解析
-    m_nextBtn->setVisible(false);        // 隐藏下一张按钮
-    m_generateBtn->setVisible(false);    // 隐藏出题按钮
-    m_answered = false;                  // 标记为未作答状态
+    m_explainLabel->setVisible(false);
+    m_nextBtn->setVisible(false);
+    m_answered = false;
     m_statusLabel->clear();
 }
 
-// ============================================================================
-// onOptionClicked — 用户点击选项按钮
-// 【功能】判断用户选择是否正确，更新按钮样式（正确绿色/错误红色），
-//         展示答题结果解析
-// 【参数】index — 被点击选项的索引（0~3）
-// 【核心逻辑】
-//   1. 防止重复作答（m_answered 标记）
-//   2. 所有按钮禁用，正确答案按钮变绿，用户选择的（若错误）变红
-//   3. 调用 showResult 展示详细的解析文案
-// ============================================================================
 void PageEbbinghaus::onOptionClicked(int index)
 {
-    if (m_answered) return;  // 已作答，忽略后续点击
+    if (m_answered) return;
     m_answered = true;
-    m_lastRemembered = (index == m_curAnswer);  // 记录对错结果
+    m_lastRemembered = (index == m_curAnswer);
 
-    // 设置选项按钮样式：正确答案绿色，错误选择红色，其他保持禁用
     for (int i = 0; i < m_optionBtns.size(); ++i) {
-        m_optionBtns[i]->setEnabled(false);            // 全部禁用
+        m_optionBtns[i]->setEnabled(false);
         if (i == m_curAnswer)
-            m_optionBtns[i]->setStyleSheet(kOptionCorrect);   // 正确答案：绿色
+            m_optionBtns[i]->setStyleSheet(kOptionCorrect);
         else if (i == index)
-            m_optionBtns[i]->setStyleSheet(kOptionWrong);     // 用户选错：红色
+            m_optionBtns[i]->setStyleSheet(kOptionWrong);
     }
-    showResult(m_lastRemembered);  // 展示解析
+    showResult(m_lastRemembered);
 }
 
-// ============================================================================
-// onAiError — AI 服务调用失败回调
-// 【功能】当 AI API 因无 Key、网络错误、解析失败等原因不可用时，
-//         自动回退到手动回忆模式，显示单词释义由用户自行判断
-// 【参数】message — AI 错误信息（展示给用户）
-// ============================================================================
 void PageEbbinghaus::onAiError(const QString &message)
 {
-    showFallback(message);  // 任何 AI 失败都退化为手动回忆模式
+    // 任何 AI 失败（无 Key / 网络 / 解析）都退化为手动回忆模式（针对当前在途单词）
+    int wid = m_pendingWordId;
+    if (m_quizCache.contains(wid)) {
+        m_quizCache[wid].fallback = true;
+        m_quizCache[wid].fallbackReason = message;
+        m_quizCache[wid].ready = true;
+    }
+    m_genInFlight = false;
+    if (m_idx >= 0 && m_idx < m_queue.size() && m_queue[m_idx]["word_id"].toInt() == wid)
+        displayFallback(m_quizCache[wid]);
+    pumpGeneration();   // 继续为剩余单词出题
 }
 
-// ============================================================================
-// showFallback — 切换到手动回忆模式
-// 【功能】当 AI 不可用时，显示单词释义，让用户凭印象点击"记得/忘记"
-// 【参数】reason — 回退原因（如 "API Key 未配置" 或网络错误信息）
-// 【核心逻辑】
-//   1. 显示单词释义（m_meaningLabel）
-//   2. 隐藏 AI 相关控件（出题按钮、题目、选项）
-//   3. 显示手动判断按钮（"记住了"/"没记住"）
-//   4. 状态栏提示回退原因
-// ============================================================================
-void PageEbbinghaus::showFallback(const QString &reason)
+void PageEbbinghaus::displayQuiz(const QuizItem &q)
+{
+    m_curQuestion = q.question;
+    m_curOptions = q.options;
+    m_curAnswer = q.answerIndex;
+    m_curExplanation = q.explanation;
+    m_curExample = q.example;
+    showQuiz();
+}
+
+void PageEbbinghaus::displayFallback(const QuizItem &q)
 {
     m_fallback = true;
     m_answered = true;
     m_lastRemembered = false;
     if (m_idx >= 0 && m_idx < m_queue.size())
         m_meaningLabel->setText("释义：" + m_queue[m_idx]["meaning"].toString());
-    m_meaningLabel->setVisible(true);        // 显示释义
-    m_generateBtn->setVisible(false);        // 隐藏 AI 出题按钮
-    m_questionLabel->setVisible(false);      // 隐藏题目
-    for (auto *b : m_optionBtns) b->setVisible(false); // 隐藏选项
-    m_explainLabel->setVisible(false);       // 隐藏解析
-    m_statusLabel->setText(reason + "（已切换为手动回忆模式：凭印象判断是否记住）");
-    m_rememberedBtn->setVisible(true);       // 显示"记住了"
-    m_forgotBtn->setVisible(true);           // 显示"没记住"
+    m_meaningLabel->setVisible(true);
+    m_questionLabel->setVisible(false);
+    for (auto *b : m_optionBtns) b->setVisible(false);
+    m_explainLabel->setVisible(false);
+    m_statusLabel->setText(q.fallbackReason + "（已切换为手动回忆模式：凭印象判断是否记住）");
+    m_rememberedBtn->setVisible(true);
+    m_forgotBtn->setVisible(true);
 }
 
-// ============================================================================
-// showResult — 展示答题/回忆结果
-// 【功能】显示答题结果解析（答对鼓励 / 答错强化），以及 AI 提供的例句
-// 【参数】remembered — true: 答对; false: 答错
-// ============================================================================
 void PageEbbinghaus::showResult(bool remembered)
 {
     QString html = QString("<p style='margin:0 0 6px'><b>%1</b></p><p style='margin:0'>%2</p>")
@@ -588,73 +837,42 @@ void PageEbbinghaus::showResult(bool remembered)
         .arg(m_curExplanation.toHtmlEscaped());
     if (!m_curExample.isEmpty())
         html += QString("<p style='margin:8px 0 0'><b>例句：</b>%1</p>").arg(m_curExample.toHtmlEscaped());
-    m_explainLabel->setText(html);           // 设置富文本解析
-    m_explainLabel->setVisible(true);        // 显示解析区域
-    m_nextBtn->setVisible(true);             // 显示"下一张"按钮
+    m_explainLabel->setText(html);
+    m_explainLabel->setVisible(true);
+    m_nextBtn->setVisible(true);
 }
 
-// ============================================================================
-// onNextClicked — "下一张"按钮点击（AI 模式）
-// 【功能】将当前卡片结果写入数据库，索引 +1，刷新统计并展示下一张卡片
-// 【核心逻辑】
-//   1. applyResult 根据对错更新记忆箱等级和下次复习时间
-//   2. m_idx++ 移到下一张
-//   3. updateStats 更新顶部统计数字
-//   4. showCurrent 渲染下一张卡片
-// ============================================================================
 void PageEbbinghaus::onNextClicked()
 {
-    applyResult(m_lastRemembered);  // 写入对错结果到数据库
-    m_idx++;                         // 下一张
-    updateStats();                   // 刷新统计
-    showCurrent();                   // 显示下一张
-}
-
-// ============================================================================
-// onRememberedClicked — "我记得了"按钮点击（手动模式）
-// 【功能】手动模式下用户认为记住了，写入正确结果，移到下一张
-// ============================================================================
-void PageEbbinghaus::onRememberedClicked()
-{
-    applyResult(true);  // 记为答对
+    applyResult(m_lastRemembered);
     m_idx++;
     updateStats();
     showCurrent();
 }
 
-// ============================================================================
-// onForgotClicked — "没记住"按钮点击（手动模式）
-// 【功能】手动模式下用户认为没记住，写入错误结果，移到下一张
-// ============================================================================
+void PageEbbinghaus::onRememberedClicked()
+{
+    applyResult(true);
+    m_idx++;
+    updateStats();
+    showCurrent();
+}
+
 void PageEbbinghaus::onForgotClicked()
 {
-    applyResult(false); // 记为答错
+    applyResult(false);
     m_idx++;
     updateStats();
     showCurrent();
 }
 
 // ===================== 艾宾浩斯核心：根据对错更新记忆箱 =====================
-
-// ============================================================================
-// applyResult — 艾宾浩斯核心算法：根据对错更新记忆箱等级
-// 【功能】读取当前单词的 box 等级，根据对错计算新等级和下次复习时间
-// 【参数】remembered — true: 答对/记住; false: 答错/忘记
-// 【核心逻辑】
-//   答对：
-//     box + 1（升级），若 newBox > 6 则标记为 kMasteredBox(99) 已掌握
-//     下次复习时间 = now + kIntervalsSec[newBox]
-//   答错：
-//     box 归零（0），下次复习时间 = now + 20 分钟
-//   写入数据库：UPDATE review_schedule SET box, last_review, next_review, review_count+1
-// ============================================================================
 void PageEbbinghaus::applyResult(bool remembered)
 {
     if (m_idx < 0 || m_idx >= m_queue.size()) return;
     int wordId = m_queue[m_idx]["word_id"].toInt();
     qint64 now = QDateTime::currentSecsSinceEpoch();
 
-    // 读取当前记忆箱等级
     int box = 0;
     QSqlQuery sel;
     sel.prepare("SELECT box FROM review_schedule WHERE user_id = ? AND word_id = ?");
@@ -666,29 +884,25 @@ void PageEbbinghaus::applyResult(bool remembered)
     int newBox;
     qint64 nextReview;
     if (remembered) {
-        // ===== 答对：升级记忆箱 =====
         newBox = box + 1;
-        if (newBox > 6) {
-            // box 超过 6 级 → 已掌握（box=99），但仍需 30 天后巩固
+        if (newBox > 6) {                 // 6 -> 升到 7 视为长期记忆(99)
             newBox = kMasteredBox;
-            nextReview = now + kIntervalsSec[7];  // 30 天后再巩固一次
+            nextReview = now + kIntervalsSec[7];
         } else {
-            nextReview = now + kIntervalsSec[newBox]; // 按对应间隔计算
+            nextReview = now + kIntervalsSec[newBox];
         }
     } else {
-        // ===== 答错：记忆箱归零，20 分钟后重来 =====
-        newBox = 0;
-        nextReview = now + kIntervalsSec[0];     // 20 分钟
+        newBox = 0;                       // 忘记 -> 记忆箱归零，20 分钟后重来
+        nextReview = now + kIntervalsSec[0];
     }
 
-    // 写入数据库
     QSqlQuery up;
     up.prepare("UPDATE review_schedule SET box = ?, last_review = ?, next_review = ?, "
                "review_count = review_count + 1 "
                "WHERE user_id = ? AND word_id = ?");
     up.addBindValue(newBox);
-    up.addBindValue(now);         // last_review = 当前时间
-    up.addBindValue(nextReview);  // 下次复习时间戳
+    up.addBindValue(now);
+    up.addBindValue(nextReview);
     up.addBindValue(m_userId);
     up.addBindValue(wordId);
     if (!up.exec())
